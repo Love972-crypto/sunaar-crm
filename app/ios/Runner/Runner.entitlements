@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- D198 — APNs environment for FCM push. 'development' targets the APNs sandbox
+	     for locally development-signed builds. TestFlight and App Store builds use
+	     production APNs; TestFlight is not a sandbox environment. Do not assume Xcode
+	     rewrites this checked-in file. Before distributing an archive, inspect the
+	     signed Runner.app entitlements and provisioning profile and require the final
+	     aps-environment to be 'production'. If it is still 'development', correct the
+	     Release signing/capability configuration on the Mac before upload.
+	     This file is wired into the Runner target. In Xcode → Runner target → Signing &
+	     Capabilities, ensure "Push Notifications" is enabled and "Background Modes" →
+	     "Remote notifications" is ticked. Then upload the APNs Auth Key (.p8) to Firebase
+	     Console → Project settings → Cloud Messaging → Apple app config.
+	     See docs/IOS-RELEASE-RUNBOOK.md. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:crm.anvatrix.org</string>
+	</array>
+</dict>
+</plist>

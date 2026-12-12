@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Anvatrix CRM — Day 8 Customers (/v1)",
+    "description": "Day-8 customer CRUD endpoints (apptask Day 8 / Finalblueprint §7.3, §7.5, §7.12.1).\n\nHOW TO USE:\n1. Import this file into Postman (File > Import).\n2. Open the '0. Login' request, put your BOOTSTRAP_EMAIL / BOOTSTRAP_PASSWORD (the super_admin you seeded) in the body, hit Send. The access_token is saved automatically into a collection variable.\n3. Run '1. Create customer' — its customer_id is saved automatically, so requests 2-5 just work.\n4. '6. Create — REPLAY' re-sends request 1 with the SAME Idempotency-Key to prove the §7.12.1 dedupe (look for the 'Idempotent-Replayed: true' response header).\n\nEdit the {{base_url}} collection variable if your server isn't on http://localhost:3000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "access_token", "value": "" },
+    { "key": "customer_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0. Login (saves access_token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test('login 200', () => pm.response.to.have.status(200));",
+              "if (json.access_token) {",
+              "  pm.collectionVariables.set('access_token', json.access_token);",
+              "  console.log('access_token saved (', json.access_token.length, 'chars )');",
+              "} else {",
+              "  console.log('NO access_token in response — check email/password');",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@anvatrix.org\",\n  \"password\": \"REPLACE_WITH_YOUR_BOOTSTRAP_PASSWORD\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "login"]
+        },
+        "description": "Cross-tenant login. Replace email/password with the super_admin you seeded (BOOTSTRAP_EMAIL / BOOTSTRAP_PASSWORD in .env). Saves access_token automatically."
+      }
+    },
+    {
+      "name": "1. Create customer (saves customer_id)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('created (201) or deduped (200)', () => pm.expect([200, 201]).to.include(pm.response.code));",
+              "const json = pm.response.json();",
+              "if (json.customer && json.customer.id) {",
+              "  pm.collectionVariables.set('customer_id', json.customer.id);",
+              "  console.log('customer_id =', json.customer.id, '| deduped:', json.deduped);",
+              "}",
+              "if (json.dedup_warning) console.log('dedup_warning:', JSON.stringify(json.dedup_warning));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "day8-postman-001", "description": "Re-sending the SAME key replays the first response (§7.12.1)." }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Sharma\",\n  \"phone\": \"9876543210\",\n  \"email\": \"asha.sharma@gmail.com\",\n  \"city\": \"Pune\",\n  \"temperature\": \"warm\",\n  \"tags\": [\"website\", \"postman-demo\"],\n  \"source\": { \"source\": \"manual\", \"utm_source\": \"postman\" }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers"]
+        },
+        "description": "Create a lead. phone is normalized to +91 E.164 and dedup runs (§7.3). The Idempotency-Key makes a retry safe (§7.12.1)."
+      }
+    },
+    {
+      "name": "2. List customers (filter + paginate)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/customers?stage=lead&search=Asha&page=1&limit=25",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers"],
+          "query": [
+            { "key": "stage", "value": "lead" },
+            { "key": "assigned_to", "value": "me", "disabled": true },
+            { "key": "search", "value": "Asha" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "25" }
+          ]
+        },
+        "description": "Compact-card list. Returns { data, page, limit, total }. assigned_to=me filters to your own leads (toggle it on)."
+      }
+    },
+    {
+      "name": "3. Get customer 360 (by id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}"]
+        },
+        "description": "Full profile: customer + sources + stage_transitions. tasks[] and recent_communications[] are placeholders (land Day 9 / Phase 2)."
+      }
+    },
+    {
+      "name": "4. Update customer (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"temperature\": \"hot\",\n  \"lifecycle_stage\": \"opportunity\",\n  \"notes\": \"Called — very interested. Follow up next week.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}"]
+        },
+        "description": "Partial update — only whitelisted columns. Send null to clear a nullable field. Empty patch → 400 empty_patch."
+      }
+    },
+    {
+      "name": "5. Delete customer (soft)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}"]
+        },
+        "description": "Soft delete (deleted_at = now()). Row disappears from list/get but stays in the DB. Returns { ok: true, id }."
+      }
+    },
+    {
+      "name": "6. Create — REPLAY (same Idempotency-Key)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('replayed from cache', () => {",
+              "  pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.eql('true');",
+              "});",
+              "console.log('Idempotent-Replayed:', pm.response.headers.get('Idempotent-Replayed'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "day8-postman-001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Sharma\",\n  \"phone\": \"9876543210\",\n  \"email\": \"asha.sharma@gmail.com\",\n  \"city\": \"Pune\",\n  \"temperature\": \"warm\",\n  \"tags\": [\"website\", \"postman-demo\"],\n  \"source\": { \"source\": \"manual\", \"utm_source\": \"postman\" }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers"]
+        },
+        "description": "Identical to request 1 (same Idempotency-Key + same body). Should NOT create a second row — it replays the stored response with header 'Idempotent-Replayed: true'. Run this AFTER request 1, BEFORE the delete."
+      }
+    }
+  ]
+}

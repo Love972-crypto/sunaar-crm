@@ -1,0 +1,10 @@
+{
+  "_note": "Public Firebase Web SDK config + VAPID public key. Safe to commit / bundle in client builds. NOT secrets. Used by Flutter's web target to register for FCM Web Push.",
+  "apiKey": "AIzaSyCuu2WbT8EDxgyFAv7aJaW2T5wi9IePuR8",
+  "authDomain": "anvatrix-crm.firebaseapp.com",
+  "projectId": "anvatrix-crm",
+  "storageBucket": "anvatrix-crm.firebasestorage.app",
+  "messagingSenderId": "428790526300",
+  "appId": "1:428790526300:web:807b542208fdeb12e39199",
+  "vapidKey": "BG8MXRi2pklRzi70jdLmxZupddykp1EA_VnZvBb6JIHYMcLhqXCAyzn06k-1NbcmdHWpDGaLjY-trgCYCGXh1Qk"
+}

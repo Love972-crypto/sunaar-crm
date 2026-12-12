@@ -1,0 +1,44 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "anvatrix-backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/dev-server-loop.js"
+      ],
+      "cwd": "backend",
+      "port": 3000
+    },
+    {
+      "name": "anvatrix-web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8080",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "app/build/web"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "anvatrix-flutter-web",
+      "runtimeExecutable": "C:/flutter/bin/flutter.bat",
+      "runtimeArgs": [
+        "run",
+        "-d",
+        "web-server",
+        "--web-hostname",
+        "localhost",
+        "--web-port",
+        "8090",
+        "--no-web-resources-cdn"
+      ],
+      "cwd": "app",
+      "port": 8090
+    }
+  ]
+}

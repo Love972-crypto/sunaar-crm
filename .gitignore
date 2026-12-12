@@ -1,0 +1,24 @@
+# Root .gitignore for the Anvatrix AI CRM monorepo.
+# backend/.gitignore and app/.gitignore cover their own trees; the patterns
+# below are a defensive, repo-wide safety net so a secret can never be staged
+# even if a file lands at an unexpected path.
+
+# === Secrets — NEVER commit (catch-all across the whole tree) ===
+**/.env
+**/.env.*
+# This owner-facing file contains placeholders only and is the canonical deploy template.
+!deploy/hostinger/.env.production.example
+**/firebase-service-account.json
+*.pem
+*.key
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# === Dependencies ===
+**/node_modules/
+
+# === OS / editor junk ===
+.DS_Store
+Thumbs.db
+*.log

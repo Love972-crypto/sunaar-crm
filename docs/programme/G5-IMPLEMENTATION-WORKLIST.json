@@ -1,0 +1,445 @@
+{
+  "_note": "Everything §14.2 verification found that the code does NOT do, consolidated so the D-053 transfer is the only remaining blocker. Built 5 Sep 2026. Each item cites the decision entry that found it and the Figma family it comes from. preMoveIds are ids in file 00 TODAY (§14.5); approvedFrameId stays null until the transfer (§13.9) — see D-302. D-310 applied CF-001 under an explicit owner instruction; it cites pre-move ids and joins the re-bind list.",
+  "_generatedOn": "2026-09-05",
+  "_sources": [
+    "D-299 (W2)",
+    "D-301 (W3)",
+    "D-303 (W4)",
+    "D-305 (W5)",
+    "D-306 (W6)",
+    "D-307 (W7)",
+    "D-308 (W8)"
+  ],
+  "_gate": "OPEN. A UI-facing batch must still cite an APPROVED frame id — that requirement never lapses — but approved ids no longer wait on the D-053 transfer: D-327 bound approvedFrameId to File 00 bIRI07j8SI8A8AOzCxHGfg, the source every programme record already calls approved, and the manifest carries one for all 115 surfaces. D-306's \"no new UI-facing code until the move runs\" is superseded by that binding, and the owner signed off all eight G5 waves on 8-Sep-2026 (D-362), so G6 implementation is open wave by wave. B-1 below stays OPEN as owner work — library publish, File 03 page move, File 01 archive — and its own status has read \"NO LONGER BLOCKING (D-327)\" since 5-Sep; this gate sentence had not caught up. Corrected 8-Sep-2026 (D-363).",
+  "blockers": [
+    {
+      "id": "B-1",
+      "blocks": "every item in this file",
+      "what": "D-053 — publish File 00 as a library, move W1-W8 into File 03, remove the originals, archive File 01, then refresh every frame id and record an owner-approved page status, frame id and named version per destination frame.",
+      "owner": "Owner only. §13.8-10 are owner-performed Figma UI actions; agents never publish a library or move pages across files.",
+      "afterThis": "Re-running tools/build-implementation-manifest.mjs is now SAFE and is the correct way to refresh the record: D-331 made approvedFrameId, approvedBand, approvedVersion, approvedFileKey and bandsKey DERIVED, and a regen reproduces all 115 bindings exactly. It previously hardcoded approvedFrameId:null and would have silently reverted D-327.",
+      "status": "NO LONGER BLOCKING (D-327)",
+      "note": "The transfer cannot be performed by an agent — no Plugin API for library publish or cross-file page move; it is a Figma UI action, which is why D-053 reserves it. It is also no longer a blocker: D-327 binds approvedFrameId to File 00, the source every record already calls approved. B-1 stays OPEN as owner work for component reuse across files and for archiving File 01 — it just no longer gates the app."
+    },
+    {
+      "id": "B-2",
+      "blocks": "W5-1..W5-6, W6-1..W6-12 and any other banner item",
+      "what": "AppInlineNotice does not exist in Dart. Figma has an \"Inline notice\" component and tools/state-homes.json makes it the declared home of four states — partial, partial-page, partial-data, stale — but there is no AppInlineNotice, no InlineNotice and no equivalent in app/lib/widgets or packages/anvatrix_ds.",
+      "owner": "Engineering. This is a component to build BEFORE any banner copy can land.",
+      "foundBy": "D-305",
+      "note": "check-design-system stage S7 cannot see this: it validates state-homes.json against the ledger, and both sides are documents. Eight green gates have never mentioned it.",
+      "status": "CLOSED (D-323)",
+      "resolution": "AppInlineNotice built at app/lib/widgets/app_inline_notice.dart from the approved component set Inline notice (Tone = Info | Success | Warning | Danger). Anatomy is the component own: indicator + copy (title, optional message, optional single action). Colour resolution lifted from AppChip so a notice and a chip of the same tone read as one family; every tone carries a distinct glyph so meaning is never colour alone. 5 tests."
+    },
+    {
+      "id": "B-3",
+      "blocks": "WL-03, WL-04, Q-W4, and any wave item targeting a page subtitle",
+      "what": "AttendancePageHeader does not render its subtitle. attendance_ui.dart:141-143 states the product direction in the code — \"Descriptive subtitle removed app-wide (product direction): the tagline line is gone on every device and page. The [subtitle] param is kept for call-site compatibility.\" The design draws a subtitle on these screens anyway.",
+      "owner": "Product owner. Two coherent answers, both theirs: (a) the product direction stands — the design drops page subtitles and the 17 dead subtitle: arguments are cleaned out of the code; or (b) the subtitles come back — the header renders the line again and the existing 17 strings are reconciled with the design per screen.",
+      "foundBy": "D-312",
+      "evidence": "17 of 25 AttendancePageHeader call sites pass a non-empty subtitle that renders nowhere, some interpolating live values (\"Muster for $_rangeLabel.\", \"Review employee leave requests for $_rangeLabel.\") — string work performed every build and discarded.",
+      "note": "Same shape as B-2 from the opposite direction: B-2 is a component never built, B-3 is a slot deliberately deleted. Applying W4-1/W4-2 without settling this would produce green tests, a clean analyze and NO visible change — the failure mode that looks like success.",
+      "ruling": "OWNER RULED 5-Sep-2026 (D-315): the product direction stands. The design drops the page subtitle.",
+      "designHalf": "CLOSED (D-318). 51 nodes hidden across 27 families, 0 deleted. Scope was settled by enumerating the 34 page files that render AttendancePageHeader / MovementPageHeader / HrReportScaffold — i.e. the pages that CANNOT show a subtitle — rather than by pattern-matching frames. Surfaces that DO render one (embed report, signup wizard, login hero, punch clock) were verified and left untouched.",
+      "codeHalf": "DONE — AttendancePageHeader.subtitle removed entirely: the parameter and all 24 arguments. 17 call sites had been building strings the widget never read, some interpolating live values every build. One site was missed by the first pass (a comment sat between title: and subtitle: in leave_history_page.dart:554) and was caught by the compiler.",
+      "status": "CLOSED (D-325)",
+      "correction": "D-312/D-313 argued B-3 with a claim that was FALSE: that the correction quota was documented, implemented and silently defeated because my_corrections_history_page computes it into the dead subtitle slot. That page renders _capCard at :143, which already shows \"3 of 5 used this month\" over the approved sentence. D-323 corrects it. B-3 still stands on its own evidence — 17 call sites pass a subtitle the header never reads — but NOT on a user-visible regression."
+    }
+  ],
+  "codeFindings": [
+    {
+      "id": "CF-001",
+      "status": "fixed",
+      "severity": "blocking",
+      "surface": "app/lib/pages/landing/sections/hero_section.dart:213",
+      "what": "The public landing page advertises a 14-day free trial. The product gives 7 days, on Starter.",
+      "fix": "One line: _TrustItem(\"14-day free trial\") -> _TrustItem(\"7-day trial on Starter\").",
+      "heldBy": null,
+      "closedBy": "D-310"
+    },
+    {
+      "id": "CF-002",
+      "status": "open",
+      "severity": "visible",
+      "surface": "backend/src/services/reportData.js:19-22 (istYmd) and the three report subtitles it feeds",
+      "what": "The public embed prints its date range as raw ISO dates joined by the word \"to\". The approved frame prints the product's own dd-MMM-yyyy format joined by a hyphen, and the app renders whatever the backend sends, verbatim.",
+      "heldBy": "istYmd feeds three report builders (funnel :100-101, agent productivity :129-130, and :229-230) plus the CSV filename at :285. This is not a one-line fix and it changes what the emailed CSVs read, so it is recorded for an owner call rather than applied.",
+      "closedBy": null
+    }
+  ],
+  "items": [
+    {
+      "id": "WL-09",
+      "wave": "W6",
+      "foundBy": "D-309",
+      "kind": "format",
+      "route": "/app/payroll/finalized",
+      "dart": "finalized_payroll_page.dart:307-308",
+      "approved": "01-Aug-2026 → 31-Aug-2026 (dd-MMM-yyyy both sides, joined by an ARROW)",
+      "code": "Already correct in code — the FRAMES were wrong and are now fixed. No code change needed.",
+      "blocker": null,
+      "note": "Listed so nobody re-opens it: this one resolved in the design, not the code."
+    }
+  ],
+  "recordedNotRuled": [
+    {
+      "id": "Q-W2",
+      "wave": "W2",
+      "foundBy": "D-299",
+      "what": "Org structure: one segmented screen or two routes. A structural question, not a wording one.",
+      "owner": "Product owner",
+      "ruled": "OWNER CHOSE: bring the design to two routes. The repository answers this four times over — router.dart:1386-1398 (4 routes), app_shell.dart:1561-1573 (two _NavDests with distinct icons and accent colours), rls.sql:65 (two tables), ledger rows 108-111 (two permission keys) — and AGENTS.md makes the repo the functional authority for routes and permissions.",
+      "reframedBy": "D-343. Filed as a SCREEN question; it is a NAVIGATION question. Of 440 rail-bearing frames, 98 show an \"Org structure\" nav entry that does not exist in the app, and 0 show \"Departments\" or \"Designations\", which do. There is no /app/org-structure route either — /app/org is OrgOverviewPage, a different screen.",
+      "correction": "The desktop frames are NOT segmented: they stack two complete independent cards, each with its own Add action, search, table and pagination. Only the 390px frames segment, hence \"(segmented, not stacked)\" in their names. This makes the split tractable rather than a redraw. The 10 Add-department/Add-designation sheets are ALREADY per-entity and need no change.",
+      "resolved": "OWNER CHOSE: bring the design to two routes, and after D-343 reported the true scope (~120 frames, 5x the question), APPLY IT IN FULL. Done in D-345 — 98 rails split one nav entry into Departments + Designations, and all 24 Org-structure screens became per-route frames. The file now contains ZERO occurrences of \"Org structure\": no text, no frame name, no nav entry.",
+      "howTheAnatomyWasDecided": "Not by retitling the page heading. departments_page.dart:344-400 shows the page header IS title + count chip + \"Add department\" + subtitle \"Teams within each branch.\" + search — which the design already drew INSIDE the Departments card. There is no wrapper heading in the product, so the split hides \"h\" rather than renaming it.",
+      "stateAssignment": "Read from the artwork, not assumed: every Deactivate confirm dialog says `Deactivate \"Field Operations\"?` and Field Operations is a row in the DEPARTMENTS table, so the state frames are Departments states. Only the three BASE frames were duplicated (desktop light, desktop dark, tablet). 20 Departments frames vs 7 Designations is deliberate — a row menu drawn once proves the row menu, the same argument the W7 brief makes for the five legal pages.",
+      "residual": "THREE things named rather than invented. (1) The Iconography page has 57 glyphs and NONE for either route, so both new nav items carry nav/employees and two adjacent entries share an icon; the app names what they should be (account_tree_outlined, workspace_premium_outlined) but drawing them would be inventing design authority. (2) departments_page.dart:369 puts an AppChip \"6 departments\" beside the title; the frames show the count only in the pagination footer. (3) On a single-entity route the card header is doing the page header job — the sibling Branches frames (page-level header) are the better model, but aligning to them is a redraw, not a split.",
+      "openZoneQuestion": "UNSETTLED, and this change deliberately did not settle it. G2-IA-AND-NAVIGATION.md:104 puts \"Org structure\" under SETUP as a nav-leaf and :320-321 makes it the PARENT of /app/departments and /app/designations; app_shell.dart:1533 groups them under an \"employees\" group; the design rail draws them under TEAM. Three sources, three placements — the design had already diverged from G2 before this. The split put the two entries exactly where the one was, so the disagreement is preserved rather than resolved by a sweep authorised to fix a name, not an architecture.",
+      "correctionToThisRecord": "D-345 first claimed \"the app TEAM zone has ten destinations; the rail draws five\" — WRONG, from a script that scanned 140 lines past the group it was reading. App Team group = 4 leaves; employees group = 5. The ORDER claim survives (departments/designations sit adjacent, after branches) and it is the one the sweep relied on."
+    },
+    {
+      "id": "Q-W4",
+      "wave": "W4",
+      "foundBy": "D-303",
+      "what": "Three approval subtitles differ in FRAMING, not detail: the code names which range (\"Review requests for $_rangeLabel.\"), the design names what and from whom (\"Review attendance corrections submitted by employees and managers.\"). Both defensible; the code carries live state.",
+      "owner": "Product owner",
+      "status": "moot",
+      "closedBy": "D-312",
+      "why": "The framing comparison was between two strings neither of which reaches a user: pending_corrections_queue_page.dart:949 and leave_approval_page.dart:1005 both pass subtitles AttendancePageHeader discards. Superseded by B-3.",
+      "resolved": "MOOT, closed by D-312 and confirmed here: both subtitles are passed to AttendancePageHeader, which discards them, so neither string ever reached a user. Superseded by B-3. Recorded rather than deleted because the comparison itself was sound — it was the premise (that either string renders) that was false."
+    },
+    {
+      "id": "Q-W4b",
+      "wave": "W4",
+      "foundBy": "D-303",
+      "what": "Three W4 strings read like area descriptions, not product copy — \"Real-time team location tracking map view\", \"Trip history table with route details\", \"Company asset tracking table\". Confirm what they are before anything ships them as labels.",
+      "owner": "Design",
+      "status": "2 of 3 resolved (D-318)",
+      "note": "\"Real-time team location tracking map view\" and \"Trip history table with route details\" were hidden — both sat in MovementPageHeader, which has no subtitle slot, so they could never have rendered. \"Company asset tracking table\" remains open: asset_management_page does not use a discarding header.",
+      "resolved": "OWNER CHOSE: remove the placeholders. Applied in D-341. \"Company asset tracking table\" was the one of the three actually RENDERING (3 frames); the two Movement strings were already hidden. All three now visible on 0 frames — hidden with visible=false and renamed \"[DRAWING NOTE — removed D-341]\" so the intent survives in the layer name."
+    },
+    {
+      "id": "Q-W7",
+      "wave": "W7",
+      "foundBy": "D-307",
+      "what": "The legal template's body is a PARAPHRASE: four unnumbered blocks where privacy_page.dart ships fourteen numbered ones, and an intro that drops the consent hook \"By using the Service, you agree…\". Defensible as a template proving the anatomy; the brief's claim that it is \"drawn with /privacy's content\" is not. An implementer reading it as copy would ship the paraphrase.",
+      "owner": "Design + legal",
+      "resolved": "OWNER CHOSE: fix the brief, do not transcribe the clauses. Applied in D-341 — G5-W7-PUBLIC-AND-LEGAL.md §4 and §7 now state the frame proves the ANATOMY, not the copy, and name what it IS authoritative for (680px column, metadata row, language toggle, block rhythm, one conditional contact slot). The fourteen numbered clauses stay in privacy_page.dart, deliberately not duplicated into a file nobody maintains.",
+      "residual": "A first attempt appended \"[ANATOMY ONLY — …]\" to 12 legal frame NAMES; that broke twin parity because the dark-twin rule matches \"dark\" at the END of a name. Reverted within the minute, parity back to 217/0. Frame names are load-bearing in this file and are not a place for notes."
+    },
+    {
+      "id": "Q-DSR",
+      "wave": "W5/W7",
+      "foundBy": "D-045 → D-304 → D-307 → D-308",
+      "what": "Whether Anvatrix should commit to a 30-day DSR response window at all. The design asserted it, three entries removed it, and removing a sentence from a drawing does not answer the question. D-045’s surviving suggestion: \"if anything the code should be checked against the policy.\"",
+      "owner": "Business + legal",
+      "resolved": "OWNER CHOSE: build the backend first, then make the promise. Migration AUTHORED in D-339 (backend/db/migrate-dpdp-due-at.sql), registered once in afterRls, probed in check-migrations.js and covered in migrateAll.test.js.",
+      "notExecuted": "NOT RUN. AGENTS.md reserves DB-writing migrations to the owner: `cd backend && npm run migrate:all`. Verified filesystem-only with `npm run migrate:all -- --check-manifest` (122 migrations, no database touched) and 18/18 in migrateAll.test.js.",
+      "design": "due_at is NULLABLE with NO DEFAULT and no backfill, so the schema makes a deadline TRACKABLE without asserting one. A DEFAULT of 30 days here would have re-created the exact claim audit class 290, D-304 and D-307 each removed, in a place nobody reads. The window belongs in config once the business fixes it.",
+      "next": "After the owner applies it: a config value for the window, dpdpRequests.js:126 populating due_at when one is set, then the countdown on the DSR screen. Only once a real date is tracked does any copy get to name a number."
+    },
+    {
+      "id": "Q-AUDIT",
+      "wave": "W5",
+      "foundBy": "D-293",
+      "what": "How long audit-log entries are kept. The frames state no retention, which is truthful; whether the product should HAVE one is policy.",
+      "owner": "Business + legal",
+      "resolved": "OWNER CHOSE: fix the storage first, then pick the number. The BLOCKING half is done in D-344 — migration AUTHORED (backend/db/migrate-tenant-audit-log.sql), registered once in beforeRls, listed in rls.sql, probed in check-migrations.js and covered by migrateAll.test.js (20/20).",
+      "finding": "The question could not be answered as asked. routes/auditLog.js:94 SELECTs straight from domain_events, which is a WORK QUEUE (status/attempts/last_error, claimed FOR UPDATE SKIP LOCKED) that the schema explicitly designates as disposable — migrate-automation-runs.sql:21 \"domain_events are drained/PURGED over time while run history is RETAINED\", and :62 / migrate-webhook-deliveries.sql:86 say the same. The audit trail still shows history only because nobody has implemented that purge yet. Whoever does deletes the audit log.",
+      "design": "tenant_audit_log is a partitioned projection shaped like the two partitioned precedents already in this schema (platform_audit_log, customer_communications): parent PARTITIONED BY RANGE + DEFAULT partition, no maintenance job, PK (id, occurred_at). The write path is an AFTER INSERT TRIGGER on domain_events, not app code, because eventBus.insertEvent() is NOT the only producer — timeTriggerSweeper.js:104,151 insert directly, and that is exactly how the trail ended up on a queue table. SECURITY INVOKER so rls.sql policies apply. NO retention window is chosen: no DEFAULT, no interval, no purge, no sweeper.",
+      "notExecuted": "NOT RUN. AGENTS.md reserves DB-writing migrations to the owner: `cd backend && npm run migrate:all`. Verified filesystem-only with `npm run migrate:all -- --check-manifest` (123 migrations, no database touched). All three new guards were PROVEN to fail on a deliberately broken state before being trusted (D-340 rule): afterRls -> 2 fail, removed from rls.sql -> 1 fail, 90-day purge smuggled in -> 1 fail; restored -> 20/20.",
+      "next": "After the owner applies it, in order: (1) repoint routes/auditLog.js at tenant_audit_log — only AFTER the migration lands, or the screen looks like history began at the cutover; (2) domain_events may then get the purge the schema always anticipated; (3) ONLY THEN does the original question — the number — become answerable, in config, against storage that can honour it."
+    },
+    {
+      "id": "Q-NAMES",
+      "wave": "W3",
+      "foundBy": "D-316",
+      "what": "Each of /app/calls/sync-health and /app/calls/coaching-queue answers to THREE names: nav item (Sync health / Coaching), page title in code (Mobile reliability / Coaching review), and design frame (Call sync health / Call coaching). A user clicks one name and lands on a page headed another.",
+      "why": "Unlike every other naming fork in this programme, the repository cannot settle it — app_shell.dart:1273-1290 and the two page files already disagree with each other, so there is no shipped answer to defer to.",
+      "owner": "Product owner",
+      "resolved": "OWNER CHOSE: the page title takes the design’s full name and the nav keeps the short one. Applied in D-338 — sync_health_page.dart:548 is now \"Call sync health\", coaching_queue_page.dart:495 is now \"Call coaching\". One rule replaces three ad-hoc names."
+    },
+    {
+      "id": "Q-LEAVE-BALANCE",
+      "wave": "W4",
+      "foundBy": "D-326",
+      "what": "The Leave approvals banner is verified TRUE and useful, but the queue will not carry it at 390x900 — it pushes rows outside the built extent even when dense.",
+      "why": "Approving debits a quota the approver cannot see on that screen (leave.js:989-995). The information matters; the placement does not fit.",
+      "owner": "Design",
+      "options": "A one-line dense variant; a scrollable placement that gives up persistence; or a help affordance beside the approve action.",
+      "resolved": "OWNER CHOSE: state it in the approve confirm rather than as a queue banner. Applied in D-338 to the BULK approve confirm (leave_approval_page.dart:341), where it costs no list height and cannot be scrolled past.",
+      "residual": "SINGLE-ROW APPROVE HAS NO CONFIRM AT ALL — _decide() goes straight to the API (leave_approval_page.dart:245-257), so the warning does not appear on the one-tap path. Adding a dialog there would cost a tap on every approval, which was not part of the decision. Flagged rather than done."
+    },
+    {
+      "id": "Q-RAIL",
+      "wave": "file-wide",
+      "foundBy": "D-335",
+      "owner": "Design",
+      "what": "The shell is drawn three ways on the same band: Zone rail 264/content 1016 (66 frames — Pilot, W1, W2, W3), Zone rail 240/content 1040 (150 frames — W4, W5, W6), and Nav rail 256/content 1024 (2 frames — W7 legal, in shell).",
+      "why": "It splits by WAVE, not by band: a convention changed mid-programme and was never back-applied. An implementer gets a 24px-different rail and content column depending on which wave's frame they open.",
+      "options": "Adopt 240 (the later convention and the majority, 150 of 216) and bring Pilot/W1-W3 to it; or keep 264 and bring W4-W6 back. Either way the W7 legal pair needs a REDRAW, not a resize — it has no brand and no zone headers.",
+      "note": "Mechanically the sweep is safe (HORIZONTAL auto-layout, rail FIXED, content FILL), but resize() resets sizing modes — a hazard that has already caused three bugs in this file. Not a place to discover it across 66 frames without a decision.",
+      "supersedes": "WL-08, whose premise was wrong: it measured the design against the shipped 72px hover-overlay rail, which Gate 3 deliberately replaces.",
+      "resolved": "OWNER CHOSE: adopt 240 and bring the older waves to it. Applied in D-342 — 67 frames edited (66 Zone rail 264→240 across Pilot/W1/W2/W3, plus the 2 W7 legal frames). The whole file is now ONE pair: rail 240 / content 1040 across 218 frames, with rail+content == frame width on all 218, 0 text overflow and parity 217/0.",
+      "correction": "This question stated the W7 legal pair \"needs a REDRAW, not a resize\". That was WRONG and measuring refuted it: that rail is HUG with 8px padding and five items at 240 (=256); the convention is items 216 with 12px padding (=240). Setting items and padding was the whole job — the rail hugged to 240 by itself and Body reflowed 1024→1040.",
+      "hazardHandled": "resize() resets sizing modes (3 prior bugs in this file). Each rail child had its layoutSizingHorizontal recorded and re-asserted; the sweep ran on ONE frame first and was screenshotted before the other 65 were touched. 0 sizing modes changed.",
+      "residual": "TWO defects the whole-file assertion caught AFTER the sweep, not the sweep itself: the two \"Notifications (drawer)\" frames are layoutMode NONE (absolute Scrim + 420px drawer), so nothing reflowed and a 24px gutter opened. Repaired explicitly. STILL OPEN and separate: the W7 in-shell legal rail is a flat 5-item Nav rail with no brand and no zone headers, where every other frame draws a Zone rail — a question about what that mount should CONTAIN, not how wide it is."
+    },
+    {
+      "id": "Q-TESTPOOL",
+      "foundBy": "D-337",
+      "owner": "Engineering / owner",
+      "what": "The backend suite cannot gate anything: three full runs produced 4, 18 and 20 failures with ZERO overlap — 42 distinct tests, none failing twice, all green in isolation.",
+      "why": "Each test process opens 18 pool connections before any owner pool (config.js:159,166,173); at --test-concurrency=4 that is 72+ against a Postgres default ceiling of 100. The error under the assertions is \"Connection terminated due to connection timeout\".",
+      "evidence": "Capping pools to 7 per process (PG_POOL_MAX=4, PG_ADMIN_POOL_MAX=2, PG_META_SESSION_POOL_MAX=1) took failures 20 -> 6, with 7 connection timeouts still present — a major cause, not the sole one. A serial run is the discriminator for the remainder.",
+      "options": "Cheapest measured option: cap pools in the test invocation (20 -> 6, no code change). Serial is fully clean but slow. A middle setting — concurrency 2, or capped pools plus a higher Postgres max_connections — is untested and is the obvious next measurement.",
+      "note": "This is why D-334 and D-336 could fix real problems and still not move the failure count: the variance swamps any individual repair.",
+      "settled": "SERIAL RUN IS CLEAN: 2,462 pass, 0 fail, 0 connection timeouts. No backend test is genuinely broken — the 42 failures were entirely contention. The question is now only WHICH resource knob to turn, not whether anything is wrong.",
+      "resolved": "OWNER CHOSE: cap the pools. Applied via the isTest flag in config.js (guarded !isProd; env still overrides). Result at concurrency 4: fail 10 -> 0, cancelled 11 -> 9, duration 29min -> 17min.",
+      "residual": "NINE CANCELLED TESTS REMAIN — \"test did not finish before its parent and was cancelled\", i.e. un-awaited subtests. They predate this change (11 before, 9 after) and are a test-authoring issue, not a pool one. Not failures, but not verified either."
+    }
+  ],
+  "bannerInventory": {
+    "_note": "Every in-product banner drawn across the waves, counted by slot. The BODY strings are the static explanatory copy this worklist owes the code; the TITLE strings are mostly dynamic sample data (counts, dates, live state) and are NOT copy to implement. Full per-string listing pending one more Figma read — see _pending.",
+    "totals": {
+      "W2": {
+        "title": 2,
+        "body": 1
+      },
+      "W4": {
+        "title": 10,
+        "body": 6
+      },
+      "W5": {
+        "title": 22,
+        "body": 11
+      },
+      "W6": {
+        "title": 12,
+        "body": 12
+      }
+    },
+    "bodyStrings": 30,
+    "titleStrings": 46,
+    "allAbsentFromCode": true,
+    "foundBy": "D-305 (W5), D-306 (W6), and this consolidation for W2/W4",
+    "blocker": "B-2"
+  },
+  "_pending": [
+    "Attach the per-string slot tag and node id to bannerInventory (one Figma read).",
+    "RF-003: per-pair adjudication of 351 asymmetric hidden strings across 40 twin pairs — NOT a sweep (D-311).",
+    "B-3: owner ruling on whether page subtitles return or the design drops them."
+  ],
+  "reBindList": [
+    "D-298 — 8 copy edits across 5 W1 files",
+    "D-301 — 35 W3 tablet nodes",
+    "D-310 — hero_section.dart:213 trial figure",
+    "D-323 — AppInlineNotice + 3 approved banners",
+    "D-324 — W6 wave: 11 banners across 9 pages",
+    "D-325 — W5 wave: 10 banners + B-3 code half",
+    "D-326 — W4 + W2 waves: 6 banners across 5 pages"
+  ],
+  "droppedAfterPreFlight": [
+    {
+      "id": "WL-D1",
+      "foundBy": "D-303",
+      "droppedBy": "D-313",
+      "what": "\"A note is optional here. It is required only when you choose 'Other'.\"",
+      "why": "ALREADY SATISFIED, AND BETTER. correction_request_dialog.dart:299 renders the field label as 'Note (required)' / 'Note (optional)' from _noteRequired, and :101 errors with \"Add a short note (at least 3 characters) for 'Other'.\" The code shows dynamically what the design states statically."
+    }
+  ],
+  "_preFlight": {
+    "ranOn": "2026-09-05",
+    "by": "D-312 + D-313",
+    "result": "All 9 items opened at their named site and against the widget behind it. Valid as written: 2 (WL-05, WL-06). Blocked on B-3: 4 (WL-01, WL-02, WL-03, WL-04). Already satisfied and dropped: 1 (WL-D1). Re-scoped: 1 (WL-07). Not a code edit: 1 (WL-08).",
+    "why": "These items came from a copy diff, which tells you a string is missing without telling you whether the place it is missing from can display it. Unchecked, the batch would have shipped no-ops and one redundant sentence — green tests, clean analyze, nothing on screen."
+  },
+  "_idNamespace": "Worklist items use WL-* ids. They must NOT reuse the W<n>-<n> form, which is the programme RISK-id namespace defined in the wave briefs (e.g. W4-1 is a closed colour-token risk, W3-1 a closed recording-player risk). check-wave-briefs enforces that every W<n>-<n> cited in the decision log is defined in a brief, and it caught this collision — see D-314.",
+  "resolvedByRuling": [
+    {
+      "id": "WL-01",
+      "was": "coaching heading absent from code",
+      "resolvedBy": "D-316",
+      "how": "Reversed by the B-3 ruling — the page renders a title-only header, so the design drops the subtitle. 3 nodes hidden."
+    },
+    {
+      "id": "WL-02",
+      "was": "sync-health subtitle absent from code",
+      "resolvedBy": "D-316",
+      "how": "Same. 6 nodes hidden across coaching + sync health desktop/tablet twins."
+    }
+  ],
+  "done": [
+    {
+      "id": "WL-05",
+      "doneBy": "D-323",
+      "surface": "correction request dialog",
+      "shipped": "This will use 1 of your N remaining request(s) this month, even if it is rejected.",
+      "note": "Needed one optional `cap` parameter; the caller already held it (attendance_history_view.dart:95). 4 tests, including singular/plural and the two no-warning cases."
+    },
+    {
+      "id": "WL-10",
+      "doneBy": "D-323",
+      "surface": "Money > Payroll runs (process_payroll_page.dart)",
+      "shipped": "Finalizing can be undone. Marking a run paid cannot. + the arrears/deduction explanation.",
+      "note": "The irreversible step is Mark paid; the app previously said so only in an error snack after the attempt."
+    },
+    {
+      "id": "WL-11",
+      "doneBy": "D-323",
+      "surface": "Money > Payroll history (finalized_payroll_page.dart)",
+      "shipped": "Reopening puts a run back to draft… + A run that has been marked paid cannot be reopened.",
+      "note": "Reopening is offered on this screen, so what it recomputes from belongs here."
+    },
+    {
+      "id": "WL-06",
+      "doneBy": "D-326",
+      "surface": "leave_detail_page.dart:476",
+      "shipped": "Nothing was deducted when you applied, so withdrawing returns nothing to your balance. You would need to apply again.",
+      "note": "Rendered on the SAME condition as the action it explains (_isOwn && c.isPending).",
+      "correctedRecord": "This item's verified note said \"Needs a home in the confirm step.\" That is FALSE and was refuted by D-331: _withdraw() => _cancel(confirm: false) at :204, and the dialog is built only inside if (confirm) at :210 — Withdraw has NO confirm step. The only dialog, _CancelConfirmDialog, belongs to the approved->cancelled path and says the opposite thing. Rendering the notice inline beside the Withdraw button was the correct response, not a compromise."
+    },
+    {
+      "id": "WL-07",
+      "doneBy": "D-326",
+      "surface": "movement_queue_page.dart:263",
+      "shipped": "Approving a trip permits it — it does not start it. The employee starts it on their phone after punching in.",
+      "note": "Placed in _listHeader under the workflow strip whose \"Track on phone\" step it explains, and gated to the Pending tab with rows (_tab == 0 && _pendingTotal > 0) — _listHeader is passed to BOTH tabs, so ungated it painted on Decided and above the empty state.",
+      "frameCheck": "VERIFIED against the live file, not the plan: all SEVEN nodes carrying this sentence (5 bands + 2 REJECT variants) read it byte-identical to the shipped string. The claim that the frames still say \"starts and ends the trip\" came from a STALE record — w456-fix-plan.json groups[13].pendingAddressing[5] still shows the pre-fix design string with replacement:null, even though its own why field specifies the corrected sentence and the frames already carry it."
+    },
+    {
+      "id": "WL-03",
+      "doneBy": "D-332",
+      "surface": "leave_balance_page.dart",
+      "shipped": "Current financial year · N leave types. / A type you have not been given does not appear.",
+      "note": "B-3 made the original complaint moot — the PIPE separator and the missing sentence both lived in a subtitle the header discarded, and the parameter is gone. What survived was the copy itself, which is approved and verified TRUE: leave.js:700-703 drives the balance off employee_leave_assignments, so an unassigned type is ABSENT rather than shown as zero. Shipped as an AppInlineNotice with the file convention middot, not the pipe the old dead string used."
+    },
+    {
+      "id": "WL-04",
+      "doneBy": "D-332",
+      "surface": "leave_history_page.dart (_balanceStrip)",
+      "shipped": "Balance for the current financial year. / Leave already approved for future dates is included; requests still pending are not.",
+      "note": "Placed INSIDE _balanceStrip, the thing it describes, because the page renders that strip from two paths (:456 and :502) and a notice added at either call site would have drifted. Gated: on an empty balance the strip returns alone. Verified TRUE — leave.js:16-17 increments used on APPROVE and closing is GENERATED from it (migrate-leave-tables.sql:74), so approved future leave is already deducted and pending is not."
+    }
+  ],
+  "waves": {
+    "W6": {
+      "status": "IMPLEMENTED (D-324)",
+      "implemented": 11,
+      "pages": [
+        "process_payroll_page (D-323)",
+        "finalized_payroll_page (D-323)",
+        "payroll_groups_page",
+        "loan_advance_page",
+        "usage_page",
+        "wa_usage_page",
+        "billing_page",
+        "report_schedules_page",
+        "working_hours_report_page",
+        "daily_punch_report_page",
+        "correction_report_page",
+        "overtime_report_page"
+      ],
+      "refutedInsteadOfImplemented": {
+        "what": "The attendance-record caveat was drawn on SIX report families and is true of three. Leave taken queries leave_requests only (reports.js:1026), Source performance queries leads by source and Agent productivity meetings/deals (reportData.js:228,128) — none touches attendance. 6 nodes hidden across those 3 families.",
+        "consequence": "Implemented as one shared banner — which is how it was drawn — the false version would have shipped to three screens."
+      },
+      "notImplemented": {
+        "Payroll run detail": "banner title is a live figure (\"2 employees skipped\") — data work, not copy",
+        "SLA breach": "banner title and body are live figures (\"84 leads are past their stage SLA\", \"61 of them arrived between 19:00 and 09:00\")"
+      },
+      "componentWork": "HrReportScaffold / HrReportTable gained an optional `notice` slot that renders through PagedListView.header on compact and the control band on the table path, so a wrapping notice steals scroll extent rather than page height."
+    },
+    "W5": {
+      "status": "IMPLEMENTED (D-325)",
+      "verified": 22,
+      "implemented": 10,
+      "alreadyShippedInOtherWords": 4,
+      "refutedByTheCode": 8,
+      "method": "One agent per banner, in parallel, each asked BOTH whether the copy is absent from app/lib and whether the claim is TRUE of the shipped system. Verdicts were evidence-backed with file:line citations; the security claim was then re-checked by hand before acting.",
+      "headlineRefutation": {
+        "family": "Setup > Connections > Inbound lead webhooks",
+        "drawn": "Anyone with the URL can post to it, so every request must carry the signature.",
+        "truth": "First clause TRUE — server.js:194 mounts /v1/public/lead-webhooks with no auth and leadWebhooks.js:182 gates the POST on a rate limiter and a key lookup only. Second clause FALSE — leadWebhooks.js:191 comments \"Optional HMAC — enforced only when the tenant opted in (require_signature) and a secret is set\", and :184 notes the public key \"authenticates in no-secret mode\".",
+        "why": "It reassured an administrator that requests are signature-checked when signing is an opt-in they have not enabled — the reassurance itself discourages enabling it.",
+        "action": "Trimmed to the verified-true sentence rather than deleted, so the real security fact survives."
+      },
+      "otherRefutations": [
+        "Billing — \"changes take effect at the next renewal\" is the opposite of the code",
+        "Automations — \"blocks are counted per run, not per rule\" inverts automationDispatcher.js:71-80",
+        "Webhook delivery ledger — \"records every attempt\" is false",
+        "Tenant policy — nothing about publishing or re-acceptance exists",
+        "Pipeline settings — the family has no implementation at all",
+        "WhatsApp Cloud API — only the password clause survives",
+        "Connect Facebook — prescribes a remedy the page contradicts"
+      ],
+      "note": "All refuted banners were HIDDEN, not rewritten: removing an unfounded claim is the safe direction (D-304); replacement copy is the content owner's call."
+    },
+    "W4": {
+      "status": "IMPLEMENTED (D-326)",
+      "verified": 10,
+      "implemented": 5,
+      "alreadyShipped": [
+        "Punch ON BREAK",
+        "Punch OUTSIDE GEOFENCE",
+        "Punch SAVED OFFLINE",
+        "My corrections (_capCard)",
+        "Live map"
+      ],
+      "dropped": {
+        "family": "Team > Leave approvals",
+        "copy": "Approving deducts the days from the employee's balance. This queue does not show that balance — open the employee's profile to see it.",
+        "verified": "TRUE — leave.js:989-995 moves a GENERATED closing column and the approver cannot see the number being debited.",
+        "why": "At 390x900 the banner starves the queue: the restored row fell outside the built extent and an unrelated suite began failing. dense was not enough. A screen that will not carry a message is telling you something — recorded rather than shrunk until a test passed, or the test bent to fit.",
+        "needs": "A design decision: a one-line dense variant, a scrollable placement that gives up persistence, or a help affordance."
+      }
+    },
+    "W2": {
+      "status": "IMPLEMENTED (D-326)",
+      "verified": 2,
+      "implemented": 1,
+      "refuted": {
+        "family": "Team > Employees (list)",
+        "drawn": "A manager sees this same list without those two actions.",
+        "truth": "FALSE — users.js:144-147 hard-scopes a manager to a single branch and :58-64 strips the salary columns. An admin reading it would conclude a manager sees the whole roster including pay.",
+        "action": "Hidden (5 nodes)."
+      }
+    }
+  },
+  "incident": {
+    "what": "dart format was run across app/lib and app/test, reformatting 45 files never touched by this work.",
+    "recovery": "Each changed file was compared with HEAD after stripping ALL whitespace; the 45 whose tokens were identical were restored. Files that already carried uncommitted work AND were reformatted cannot be separated — their pre-format state is unrecoverable, so the owner's diff on those carries the line-wrapping. No content was changed anywhere.",
+    "lesson": "Never run a formatter across a tree with a dirty worktree. Format only the files you edited."
+  },
+  "placementRule": "A notice must live where it can take the height it needs WITHOUT taking it from the content: inside the flexible region above a list, never in a rigid header block. When the sentence describes something that only exists when there is data (a running trip, a shared link), gate it on there being data — that is also what makes it a notice rather than a caption.",
+  "waveCompleteness": {
+    "checkedOn": "2026-09-05",
+    "method": "Counted in-product banner nodes on every wave page in file 00, visible and hidden.",
+    "result": {
+      "W1": 0,
+      "W3": 0,
+      "W7": 0,
+      "W8": 0,
+      "W2": 10,
+      "W4": 37,
+      "W5": 91,
+      "W6": 61
+    },
+    "conclusion": "The in-product banner pattern exists ONLY on W2, W4, W5 and W6 — the four waves implemented in D-323/D-324/D-325/D-326. W1, W3, W7 and W8 carry NO banner nodes at all, so there is no unimplemented banner wave. Those four waves were covered by their own entries instead: W1 by D-298 (8 copy edits), W3 by D-301 (35 tablet nodes) and D-316 (subtitles dropped per the B-3 ruling), W7 by D-307 (legal corrections) and D-310 (CF-001, the trial figure), W8 by D-308 (CF-002, still open for an owner call)."
+  },
+  "reBindStatus": {
+    "resolvedOn": "2026-09-05",
+    "by": "D-327",
+    "outcome": "All seven batches (D-298, D-301, D-310, D-323, D-324, D-325, D-326) are now bound: their cited File 00 frame ids ARE the approved ids. The re-bind list is closed unless the D-053 transfer later changes the ids.",
+    "batches": [
+      "D-298",
+      "D-301",
+      "D-310",
+      "D-323",
+      "D-324",
+      "D-325",
+      "D-326"
+    ]
+  }
+}

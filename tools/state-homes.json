@@ -1,0 +1,118 @@
+{
+  "$comment": [
+    "Every state ROUTE-ROLE-STATE-LEDGER §5 declares, and the component that expresses it.",
+    "",
+    "The ledger says a route is not designed until every listed state has a named Figma",
+    "variant. For four waves that was checked by reading, against an 8-state set that did",
+    "not cover the 30 states the ledger actually declares. check-design-system stage S7",
+    "now fails if a declared state has no entry here.",
+    "",
+    "An entry is a claim that the component exists and expresses the state. `home` names it;",
+    "`why` exists where the choice is not obvious, because most of the mistakes in this file",
+    "would be a state pointed at a component that says the wrong sentence."
+  ],
+  "states": {
+    "loading": {
+      "home": "Async state block / State=Loading"
+    },
+    "skeleton": {
+      "home": "Async state block / State=Skeleton"
+    },
+    "empty": {
+      "home": "Async state block / State=Empty"
+    },
+    "error": {
+      "home": "Async state block / State=Error"
+    },
+    "offline": {
+      "home": "Async state block / State=Offline"
+    },
+    "timeout": {
+      "home": "Async state block / State=Timeout"
+    },
+    "permission-denied": {
+      "home": "Async state block / State=Permission denied"
+    },
+    "success": {
+      "home": "Async state block / State=Success"
+    },
+    "no-results-after-filter": {
+      "home": "Async state block / State=No results after filter",
+      "why": "NOT State=Empty. There is data; the filter excluded it. Saying 'nothing here yet' to someone who has just filtered teaches them the feature is broken."
+    },
+    "not-found": {
+      "home": "Async state block / State=Not found",
+      "why": "NOT State=Empty and not permission-denied. The record does not exist; that is a third sentence."
+    },
+    "related-empty": {
+      "home": "Async state block / State=Related empty",
+      "why": "A section inside a record that plainly exists. The full-height block reads as though the whole screen failed."
+    },
+    "partial": {
+      "home": "Inline notice",
+      "why": "The data IS on screen and incomplete, so a block that REPLACES the content cannot express it. The notice sits above the rows it qualifies."
+    },
+    "partial-page": {
+      "home": "Inline notice"
+    },
+    "partial-data": {
+      "home": "Inline notice"
+    },
+    "stale": {
+      "home": "Inline notice / Tone=Info"
+    },
+    "bulk-selection": {
+      "home": "Bulk selection bar",
+      "why": "Carries the page-vs-all-matching scope, which is the trap: 'select all' selects this page and people assume otherwise."
+    },
+    "saving": {
+      "home": "Button / State=Loading"
+    },
+    "submitting": {
+      "home": "Button / State=Loading",
+      "why": "Not the Disabled state. Disabled means 'you may not'; in flight means 'you already did'."
+    },
+    "retry": {
+      "home": "Async state block / State=Error, Offline, Timeout — each carries its own retry action"
+    },
+    "invalid": {
+      "home": "Text field / State=Error"
+    },
+    "destructive-confirm": {
+      "home": "Dialog / Variant=Destructive"
+    },
+    "unsaved-changes": {
+      "home": "Dialog / Variant=Destructive",
+      "why": "Leaving with unsaved work destroys it, so it is confirmed with the destructive treatment, not a neutral prompt."
+    },
+    "export-in-progress": {
+      "home": "Toast / Tone=Info",
+      "why": "An export outlives the screen that started it, so the feedback is a toast that names the completion route, not a spinner the user must sit and watch."
+    },
+    "no-data-in-range": {
+      "home": "Chart — no data in range",
+      "why": "Distinct from an empty chart: the series exists, this window of it does not."
+    },
+    "keyboard-open": {
+      "home": "(layout state, drawn per screen — W1 §4)",
+      "why": "Not a component. It is what a screen does when the soft keyboard takes half the viewport, and it differs per screen."
+    },
+    "invalid-credentials": {
+      "home": "(drawn on /login — W1)"
+    },
+    "locked": {
+      "home": "(drawn on /login — W1)"
+    },
+    "expired-session": {
+      "home": "(drawn on /login — W1)"
+    },
+    "token-invalid": {
+      "home": "Embed — link unavailable (W8)",
+      "why": "Drawn 28-Aug-2026 on the W8 page. The public embed has no app chrome and no login link: a sign-in prompt on a link someone forwarded you is a phishing-shaped affordance, and there is no account to sign in to."
+    },
+    "token-expired": {
+      "home": "Embed — link unavailable (W8)",
+      "why": "The SAME screen as token-invalid, deliberately. GET /v1/embed/:token returns 404 not_found for every failure - revoked, expired, malformed, non-allow-listed and nonexistent alike - so the client cannot tell them apart. That is a security property, not a gap: distinguishing them would turn the endpoint into an oracle confirming which tokens once existed. Designing two screens would specify a distinction the product must not make."
+    }
+  }
+}

@@ -1,0 +1,799 @@
+{
+ "note": "G2 fresh information architecture. Organised by USER GOAL, not by the legacy nav taxonomy (CRM / Integration / Live Tracking / Organization / Settings), and not by any legacy visual convention. Role visibility is NOT declared here - it is derived from the router guard by tools/check-ia-coverage.mjs, which guarantees behavioural equivalence by construction (approved-baseline 08 BEHAVIOR PRESERVATION). Every one of the 127 declared routes must appear exactly once.",
+ "version": "G2-draft-2",
+ "date": "2026-08-28",
+ "entryTypes": {
+  "public": "Reachable without authentication, or login-less by design.",
+  "nav-leaf": "A first-class navigation destination in the shell.",
+  "nav-group-child": "A destination inside an expandable nav group or a hub page's card grid.",
+  "in-page": "Reached from an action on its parent capability's screen (create, edit, import).",
+  "detail-child": "A record detail or sub-tab reached by selecting a row/card.",
+  "deep-link-only": "No navigation affordance by design; reached from a notification, external link or first-run flow. Must still have a designed entry and a permission-safe fallback."
+ },
+ "zones": [
+  {
+   "id": "public",
+   "label": "Public",
+   "goal": "Reach the product, sign in, read the legal terms, or open a shared dashboard.",
+   "shell": "none"
+  },
+  {
+   "id": "today",
+   "label": "Today",
+   "goal": "Do my own work right now: mark attendance, request time off, log a trip, read my pay.",
+   "shell": "primary"
+  },
+  {
+   "id": "work",
+   "label": "Work",
+   "goal": "Move revenue forward: work the leads, the pipeline, the conversations and the calls.",
+   "shell": "primary"
+  },
+  {
+   "id": "team",
+   "label": "Team",
+   "goal": "Look after the people I am responsible for: approve, review, staff and locate them.",
+   "shell": "primary"
+  },
+  {
+   "id": "insight",
+   "label": "Insight",
+   "goal": "Understand what happened: attendance, effort, sales and service performance.",
+   "shell": "primary"
+  },
+  {
+   "id": "money",
+   "label": "Money",
+   "goal": "Run and settle compensation, and manage what this tenant pays for.",
+   "shell": "secondary"
+  },
+  {
+   "id": "setup",
+   "label": "Setup",
+   "goal": "Configure how this tenant works: policy, structure, connections and governance.",
+   "shell": "secondary"
+  },
+  {
+   "id": "account",
+   "label": "Account",
+   "goal": "Manage myself and this application.",
+   "shell": "utility"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "marketing",
+   "zone": "public",
+   "label": "Product site",
+   "goal": "Learn what the product does and sign up.",
+   "entry": "public",
+   "routes": [
+    "/"
+   ]
+  },
+  {
+   "id": "public-legal",
+   "zone": "public",
+   "label": "Legal & compliance pages",
+   "goal": "Read the terms, privacy, security posture, DPA and grievance route before trusting the product.",
+   "entry": "public",
+   "routes": [
+    "/privacy",
+    "/terms",
+    "/security",
+    "/dpa",
+    "/grievance"
+   ]
+  },
+  {
+   "id": "authentication",
+   "zone": "public",
+   "label": "Sign in & sign up",
+   "goal": "Get into the right tenant with the right identity.",
+   "entry": "public",
+   "routes": [
+    "/splash",
+    "/login",
+    "/signup",
+    "/signup/wizard",
+    "/sso/callback"
+   ]
+  },
+  {
+   "id": "shared-dashboard",
+   "zone": "public",
+   "label": "Shared dashboard",
+   "goal": "Read a dashboard someone shared, without an account.",
+   "entry": "public",
+   "routes": [
+    "/embed/:token"
+   ],
+   "risk": "Login-less public data exposure. Needs its own security and visual treatment decision (Q-003)."
+  },
+  {
+   "id": "punch",
+   "zone": "today",
+   "label": "Punch in / out",
+   "goal": "Start and end my working day.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/attendance",
+   "routes": [
+    "/app/attendance"
+   ]
+  },
+  {
+   "id": "my-attendance",
+   "zone": "today",
+   "label": "My attendance",
+   "goal": "Check my own punches and hours.",
+   "entry": "in-page",
+   "primaryRoute": "/app/attendance/history",
+   "routes": [
+    "/app/attendance/history"
+   ],
+   "parents": [
+    "punch"
+   ]
+  },
+  {
+   "id": "my-corrections",
+   "zone": "today",
+   "label": "My corrections",
+   "goal": "Ask for a punch to be fixed and track that request.",
+   "entry": "in-page",
+   "primaryRoute": "/app/attendance/corrections",
+   "routes": [
+    "/app/attendance/corrections"
+   ],
+   "parents": [
+    "punch"
+   ]
+  },
+  {
+   "id": "my-leave",
+   "zone": "today",
+   "label": "My leave",
+   "goal": "See my balance, request leave and follow the decision.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/leave/history",
+   "routes": [
+    "/app/leave",
+    "/app/leave/balance",
+    "/app/leave/history"
+   ]
+  },
+  {
+   "id": "my-trips",
+   "zone": "today",
+   "label": "My trips",
+   "goal": "Declare and track my out-of-branch movement.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/movement/my",
+   "routes": [
+    "/app/movement/my"
+   ]
+  },
+  {
+   "id": "my-pay",
+   "zone": "today",
+   "label": "My payslips",
+   "goal": "Read and download my own payslips.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/my-payslips",
+   "routes": [
+    "/app/my-payslips"
+   ]
+  },
+  {
+   "id": "my-assets",
+   "zone": "today",
+   "label": "My assets",
+   "goal": "See what company property is assigned to me.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/my-assets",
+   "routes": [
+    "/app/my-assets"
+   ]
+  },
+  {
+   "id": "onboarding",
+   "zone": "today",
+   "label": "Guided first run",
+   "goal": "Learn the product on first sign-in.",
+   "entry": "deep-link-only",
+   "primaryRoute": "/app/onboarding",
+   "routes": [
+    "/app/onboarding"
+   ]
+  },
+  {
+   "id": "leads",
+   "zone": "work",
+   "label": "Leads",
+   "goal": "Work the inbound queue: qualify, contact, convert.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app",
+   "routes": [
+    "/app",
+    "/app/leads/new",
+    "/app/leads/:id",
+    "/app/leads/:id/edit",
+    "/app/leads/:id/conversation",
+    "/app/leads/:id/consent"
+   ]
+  },
+  {
+   "id": "pipeline",
+   "zone": "work",
+   "label": "Pipeline",
+   "goal": "See where every deal stands and move it forward.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/pipeline",
+   "routes": [
+    "/app/pipeline"
+   ]
+  },
+  {
+   "id": "tasks",
+   "zone": "work",
+   "label": "Tasks",
+   "goal": "Know what I owe a customer today.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/tasks",
+   "routes": [
+    "/app/tasks"
+   ]
+  },
+  {
+   "id": "calls",
+   "zone": "work",
+   "label": "Call log",
+   "goal": "Turn my phone calls into CRM activity.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/calls",
+   "routes": [
+    "/app/calls"
+   ],
+   "platform": "android-only",
+   "risk": "Reads the device call log via a MethodChannel; the destination must not render on web or iOS."
+  },
+  {
+   "id": "social-inbox",
+   "zone": "work",
+   "label": "Social inbox",
+   "goal": "Answer WhatsApp, Facebook and Instagram conversations in one queue.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/social/inbox",
+   "routes": [
+    "/app/social/inbox",
+    "/app/social/instagram-inbox"
+   ]
+  },
+  {
+   "id": "sales-overview",
+   "zone": "work",
+   "label": "Sales overview",
+   "goal": "See my own numbers before I start the day.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/dashboard",
+   "routes": [
+    "/app/dashboard"
+   ]
+  },
+  {
+   "id": "campaigns",
+   "zone": "work",
+   "label": "Broadcasts",
+   "goal": "Send an approved message to many customers at once.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/whatsapp-broadcasts",
+   "routes": [
+    "/app/whatsapp-broadcasts",
+    "/app/settings/whatsapp-broadcasts"
+   ]
+  },
+  {
+   "id": "org-overview",
+   "zone": "team",
+   "label": "Overview",
+   "goal": "See at a glance who is in, who is out and what needs me.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/org",
+   "routes": [
+    "/app/org"
+   ]
+  },
+  {
+   "id": "attendance-register",
+   "zone": "team",
+   "label": "Attendance register",
+   "goal": "Read the whole team's attendance matrix and fix it.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/attendance/register",
+   "routes": [
+    "/app/attendance/register"
+   ]
+  },
+  {
+   "id": "correction-approvals",
+   "zone": "team",
+   "label": "Correction approvals",
+   "goal": "Decide punch-correction requests.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/attendance/corrections/queue",
+   "routes": [
+    "/app/attendance/corrections/queue"
+   ]
+  },
+  {
+   "id": "leave-approvals",
+   "zone": "team",
+   "label": "Leave approvals",
+   "goal": "Decide leave requests.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/leave/queue",
+   "routes": [
+    "/app/leave/queue"
+   ]
+  },
+  {
+   "id": "leave-balances",
+   "zone": "team",
+   "label": "Leave balances",
+   "goal": "See where the team's leave entitlement stands.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/leave/balance-summary",
+   "routes": [
+    "/app/leave/balance-summary"
+   ]
+  },
+  {
+   "id": "trip-approvals",
+   "zone": "team",
+   "label": "Trip approvals",
+   "goal": "Decide out-of-branch movement requests.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/movement/queue",
+   "routes": [
+    "/app/movement/queue"
+   ]
+  },
+  {
+   "id": "live-map",
+   "zone": "team",
+   "label": "Live map",
+   "goal": "See where the field team is right now.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/movement/live",
+   "routes": [
+    "/app/movement/live"
+   ]
+  },
+  {
+   "id": "trip-history",
+   "zone": "team",
+   "label": "Trip history",
+   "goal": "Review completed movement.",
+   "entry": "nav-group-child",
+   "primaryRoute": "/app/movement/history",
+   "routes": [
+    "/app/movement/history"
+   ],
+   "parents": [
+    "live-map"
+   ]
+  },
+  {
+   "id": "employees",
+   "zone": "team",
+   "label": "Employees",
+   "goal": "Find a person and everything about their employment.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/users",
+   "routes": [
+    "/app/users",
+    "/app/users/:id",
+    "/app/users/new",
+    "/app/users/import"
+   ]
+  },
+  {
+   "id": "branches",
+   "zone": "team",
+   "label": "Branches",
+   "goal": "Manage the places the company operates from.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/branches",
+   "routes": [
+    "/app/branches",
+    "/app/branches/:id",
+    "/app/branches/new",
+    "/app/branches/:id/edit"
+   ]
+  },
+  {
+   "id": "asset-custody",
+   "zone": "team",
+   "label": "Asset custody",
+   "goal": "Know who holds which piece of company property.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/assets",
+   "routes": [
+    "/app/assets"
+   ]
+  },
+  {
+   "id": "call-coaching",
+   "zone": "team",
+   "label": "Call coaching",
+   "goal": "Review agents' calls and coach them.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/calls/coaching-queue",
+   "routes": [
+    "/app/calls/coaching-queue"
+   ]
+  },
+  {
+   "id": "call-sync-health",
+   "zone": "team",
+   "label": "Call sync health",
+   "goal": "Confirm agents' devices are actually syncing calls.",
+   "entry": "nav-group-child",
+   "primaryRoute": "/app/calls/sync-health",
+   "routes": [
+    "/app/calls/sync-health"
+   ],
+   "parents": [
+    "call-coaching"
+   ]
+  },
+  {
+   "id": "workforce-reports",
+   "zone": "insight",
+   "label": "Workforce reports",
+   "goal": "Answer attendance, hours, leave, correction and overtime questions.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/reports",
+   "routes": [
+    "/app/reports",
+    "/app/reports/daily-punch",
+    "/app/reports/working-hours",
+    "/app/reports/leave-taken",
+    "/app/reports/corrections",
+    "/app/reports/overtime"
+   ]
+  },
+  {
+   "id": "sales-reports",
+   "zone": "insight",
+   "label": "Sales reports",
+   "goal": "Answer source, funnel, productivity, SLA and call-performance questions.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/reports/crm",
+   "routes": [
+    "/app/reports/crm",
+    "/app/reports/source-performance",
+    "/app/reports/funnel",
+    "/app/reports/agent-productivity",
+    "/app/reports/sla-breach"
+   ]
+  },
+  {
+   "id": "report-builder",
+   "zone": "insight",
+   "label": "Custom reports",
+   "goal": "Build an answer no built-in report gives.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/reports/custom",
+   "routes": [
+    "/app/reports/custom"
+   ]
+  },
+  {
+   "id": "report-delivery",
+   "zone": "insight",
+   "label": "Scheduled & shared reports",
+   "goal": "Send a report on a schedule, or publish one outside the app.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/reports/schedules",
+   "routes": [
+    "/app/reports/schedules",
+    "/app/reports/embed"
+   ]
+  },
+  {
+   "id": "payroll-runs",
+   "zone": "money",
+   "label": "Payroll runs",
+   "goal": "Process, review and finalise a pay period.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/payroll",
+   "routes": [
+    "/app/payroll",
+    "/app/payroll/finalized"
+   ]
+  },
+  {
+   "id": "payroll-rules",
+   "zone": "money",
+   "label": "Payroll groups",
+   "goal": "Set the per-branch rules every run applies.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/payroll-groups",
+   "routes": [
+    "/app/payroll-groups"
+   ]
+  },
+  {
+   "id": "settlements",
+   "zone": "money",
+   "label": "Loans, arrears & settlements",
+   "goal": "Record what is recovered from or owed to an employee, and settle an exit.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/loan-advance",
+   "routes": [
+    "/app/loan-advance",
+    "/app/arrears",
+    "/app/fnf"
+   ]
+  },
+  {
+   "id": "billing",
+   "zone": "money",
+   "label": "Billing & usage",
+   "goal": "Know what this tenant pays for and how much it is consuming.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/billing",
+   "routes": [
+    "/app/billing",
+    "/app/billing/usage",
+    "/app/billing/wa-usage"
+   ]
+  },
+  {
+   "id": "workforce-policy",
+   "zone": "setup",
+   "label": "Workforce policy",
+   "goal": "Set the shifts, leave catalogue, holidays and attendance permissions the team works to.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/shifts",
+   "routes": [
+    "/app/shifts",
+    "/app/shifts/new",
+    "/app/leave-types",
+    "/app/holidays",
+    "/app/attendance/permissions"
+   ],
+   "note": "Manager-tier READ; every write affordance is admin-only and the backend 403s a manager write."
+  },
+  {
+   "id": "org-structure",
+   "zone": "team",
+   "label": "Org structure",
+   "goal": "Define the departments and designations people belong to.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/departments",
+   "routes": [
+    "/app/departments",
+    "/app/departments/new",
+    "/app/designations",
+    "/app/designations/new"
+   ]
+  },
+  {
+   "id": "crm-config",
+   "zone": "setup",
+   "label": "CRM configuration",
+   "goal": "Shape how leads, fields, AI replies and suppression behave.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/crm-settings",
+   "routes": [
+    "/app/crm-settings",
+    "/app/settings/custom-fields",
+    "/app/settings/ai-agents",
+    "/app/settings/email-suppression"
+   ]
+  },
+  {
+   "id": "automations",
+   "zone": "setup",
+   "label": "Automations",
+   "goal": "Make the system do repetitive work by itself, and see whether it did.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/settings/automations",
+   "routes": [
+    "/app/settings/automations",
+    "/app/settings/automations/new",
+    "/app/settings/automations/runs",
+    "/app/settings/automations/:id/edit"
+   ]
+  },
+  {
+   "id": "message-templates",
+   "zone": "setup",
+   "label": "Message templates",
+   "goal": "Author and submit the approved messages campaigns and automations send.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/settings/whatsapp-templates",
+   "routes": [
+    "/app/settings/whatsapp-templates",
+    "/app/settings/whatsapp-templates/new"
+   ]
+  },
+  {
+   "id": "connections",
+   "zone": "setup",
+   "label": "Connections",
+   "goal": "Connect the channels and systems leads and messages flow through.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/integrations",
+   "routes": [
+    "/app/integrations",
+    "/app/settings/whatsapp-connect",
+    "/app/social/facebook-connect",
+    "/app/social/instagram-connect",
+    "/app/social/google-sheets-connect",
+    "/app/website-forms",
+    "/app/lead-webhooks",
+    "/app/webhooks",
+    "/app/settings/webhooks",
+    "/app/settings/webhook-deliveries"
+   ]
+  },
+  {
+   "id": "data-import",
+   "zone": "setup",
+   "label": "Imports",
+   "goal": "Bring existing records and consents into the tenant, and prove what was brought.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/import",
+   "routes": [
+    "/app/import",
+    "/app/import/consent",
+    "/app/imports"
+   ]
+  },
+  {
+   "id": "governance",
+   "zone": "setup",
+   "label": "Security & governance",
+   "goal": "Control who gets in, prove what happened, and satisfy a data-subject request.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/settings/security",
+   "routes": [
+    "/app/settings/security",
+    "/app/settings/sso",
+    "/app/settings/audit-log",
+    "/app/settings/dpdp",
+    "/app/settings/data-export"
+   ]
+  },
+  {
+   "id": "settings",
+   "zone": "account",
+   "label": "Settings",
+   "goal": "Change my own preferences and this app's behaviour for me.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/settings",
+   "routes": [
+    "/app/settings"
+   ]
+  },
+  {
+   "id": "in-app-legal",
+   "zone": "account",
+   "label": "Legal",
+   "goal": "Read the terms I am operating under, without leaving the app.",
+   "entry": "nav-group-child",
+   "primaryRoute": "/app/legal/privacy",
+   "routes": [
+    "/app/legal/privacy",
+    "/app/legal/terms",
+    "/app/legal/security",
+    "/app/legal/dpa",
+    "/app/legal/grievance"
+   ],
+   "parents": [
+    "settings"
+   ]
+  },
+  {
+   "id": "correction-detail",
+   "zone": "today",
+   "label": "Correction detail",
+   "goal": "Read one punch-correction request in full - as the person who raised it, or as the person deciding it.",
+   "entry": "detail-child",
+   "parents": [
+    "my-corrections",
+    "correction-approvals"
+   ],
+   "primaryRoute": "/app/attendance/corrections/:id",
+   "routes": [
+    "/app/attendance/corrections/:id"
+   ],
+   "note": "Shared surface with two entry paths and two audiences. The owner reaches it only as an approver."
+  },
+  {
+   "id": "leave-detail",
+   "zone": "today",
+   "label": "Leave request detail",
+   "goal": "Read one leave request in full - as requester or as approver.",
+   "entry": "detail-child",
+   "parents": [
+    "my-leave",
+    "leave-approvals"
+   ],
+   "primaryRoute": "/app/leave/:id",
+   "routes": [
+    "/app/leave/:id"
+   ],
+   "note": "Shared surface with two entry paths and two audiences. The owner reaches it only as an approver."
+  },
+  {
+   "id": "trip-detail",
+   "zone": "today",
+   "label": "Trip detail",
+   "goal": "Read one movement record in full - as the person who took the trip, or as the person reviewing it.",
+   "entry": "detail-child",
+   "parents": [
+    "my-trips",
+    "trip-approvals"
+   ],
+   "primaryRoute": "/app/movement/:id",
+   "routes": [
+    "/app/movement/:id"
+   ],
+   "note": "Shared surface with two entry paths and two audiences. The owner reaches it only as an approver."
+  },
+  {
+   "id": "call-report",
+   "zone": "insight",
+   "label": "Call report",
+   "goal": "See call volume, connect rate and talk time - self-scoped for an agent, team-wide for a manager.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/calls/report",
+   "routes": [
+    "/app/calls/report"
+   ],
+   "platform": "web-for-agents",
+   "note": "Manager tier everywhere; a plain agent gets it on web only (owner rule 22-Jul-2026), because on Android they already have the richer on-device Call log."
+  },
+  {
+   "id": "tenant-policy",
+   "zone": "setup",
+   "label": "Tenant policy",
+   "goal": "Set the tenant-wide attendance and tracking rules that affect every branch.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/hr-policy",
+   "routes": [
+    "/app/hr-policy",
+    "/app/movement/settings"
+   ],
+   "note": "Admin-only: a fat-finger cap/window write affects the whole tenant."
+  }
+ ],
+ "shell": {
+  "primaryOrder": [
+   "today",
+   "work",
+   "team",
+   "insight"
+  ],
+  "overflowOrder": [
+   "money",
+   "setup",
+   "account"
+  ],
+  "ownerException": {
+   "reason": "super_admin is never attendance- or call-tracked, so the Today zone is empty for them and must not render.",
+   "primaryOrder": [
+    "team",
+    "work",
+    "insight",
+    "money"
+   ]
+  },
+  "mobilePrimarySlots": 4,
+  "mobileOverflow": "More"
+ }
+}

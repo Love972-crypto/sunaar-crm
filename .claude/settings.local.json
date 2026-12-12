@@ -1,0 +1,11 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cd \"D:/Apps/Anvatrix AI CRM/app\" && sed -n '/dependencies:/,/dev_dependencies:/p' pubspec.yaml)",
+      "PowerShell(Set-Location \"d:\\\\Apps\\\\Anvatrix AI CRM\\\\app\"; flutter analyze --no-pub 2>$null; Write-Output \"ANALYZE_EXIT=$LASTEXITCODE\")"
+    ]
+  }
+}

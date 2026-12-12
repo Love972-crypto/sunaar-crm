@@ -1,0 +1,17 @@
+# Secrets — never commit
+.env
+.env.*
+firebase-service-account.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build / runtime
+dist/
+build/
+coverage/
+.DS_Store

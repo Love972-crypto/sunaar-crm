@@ -1,0 +1,94 @@
+name: gates
+
+# Closes G6-1. Until now nothing ran on push: `.github/` held only
+# copilot-instructions.md, and render.yaml builds the backend without ever
+# touching app/. Every programme gate was advisory, which meant a gate was only
+# as good as someone remembering to type the command.
+#
+# Two jobs on purpose. `checks` is Node-only and finishes in seconds, so a
+# broken token contract or a wave brief that no longer adds up fails fast and
+# says so before anyone waits on Flutter. `flutter` is the slow, thorough one.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: programme gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # No install step: every gate is dependency-free Node, reading files this
+      # repository already contains. Keep it that way — a gate that needs a
+      # lockfile is a gate that can break for reasons unrelated to what it checks.
+      - name: Run all ten gates
+        run: npm run gates
+
+      # The gates prove the generated files MATCH their sources. This proves the
+      # generators still RUN, and that running them changes nothing — which is a
+      # different failure (a generator that throws, or one that is not idempotent).
+      - name: Regenerating must be a no-op
+        run: |
+          npm run build:design-system
+          git diff --exit-code -- docs/programme/design-tokens.json \
+                                  docs/programme/G3-DESIGN-SYSTEM.md \
+                                  packages/anvatrix_ds/lib/src/generated/
+
+  flutter:
+    name: analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+
+      # The design system resolves standalone. This is the run that proves the
+      # compile wall: `cd app && flutter analyze` does NOT descend into
+      # dependency packages, so a legacy import inside the package would only
+      # ever surface here.
+      - name: Design system — resolve, analyze, test
+        working-directory: packages/anvatrix_ds
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: App — resolve and analyze
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+
+      - name: App — test
+        working-directory: app
+        run: flutter test
+
+      # Golden mismatches are written to a gitignored directory, so a failing
+      # golden can otherwise pass unnoticed if the exit code is swallowed. Upload
+      # them when the suite fails so the diff is visible without a local rerun.
+      - name: Upload golden diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: app/test/failures/
+          if-no-files-found: ignore
+          retention-days: 7

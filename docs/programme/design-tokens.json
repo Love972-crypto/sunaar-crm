@@ -1,0 +1,1999 @@
+{
+ "$schema": "https://design-tokens.org/community-group/format/",
+ "$description": "Anvatrix AI CRM design tokens, G3. Figma is the visual authority; this file is the generated code contract. Regenerate with node tools/build-design-system-doc.mjs. Do not hand-edit and do not seed it from any legacy theme.",
+ "primitive": {
+  "neutral": {
+   "0": {
+    "$type": "color",
+    "$value": "#FFFFFF"
+   },
+   "50": {
+    "$type": "color",
+    "$value": "#F7F8FA"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#EEF0F4"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#E1E5EB"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#CBD2DB"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#A5AFBD"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#788798"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#5A6577"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#434D5C"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#2E3643"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#1C232D"
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#111720"
+   },
+   "1000": {
+    "$type": "color",
+    "$value": "#000000"
+   }
+  },
+  "accent": {
+   "50": {
+    "$type": "color",
+    "$value": "#EDEFFF"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#DCE1FF"
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#BCC6FF"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#91A1FE"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#667CFE"
+   },
+   "425": {
+    "$type": "color",
+    "$value": "#4561FE"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#3D5AFE"
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#3149CE"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#2639A0"
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#1D2B79"
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#16205B"
+   }
+  },
+  "success": {
+   "50": {
+    "$type": "color",
+    "$value": "#E8F7EE"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#C4EAD4"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#57BC80"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#127F47"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#0A5730"
+   }
+  },
+  "warning": {
+   "50": {
+    "$type": "color",
+    "$value": "#FFF6E6"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#F7D79B"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#DC9B2B"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#8F5A06"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#653F04"
+   }
+  },
+  "danger": {
+   "50": {
+    "$type": "color",
+    "$value": "#FDECEC"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#F9CFCF"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#E57373"
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#CC3E3E"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#C02626"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#871A1A"
+   }
+  },
+  "info": {
+   "50": {
+    "$type": "color",
+    "$value": "#E8F3FD"
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#C5E2F9"
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#54ABE8"
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#0A67AC"
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#074A7A"
+   }
+  }
+ },
+ "semantic": {
+  "bg/canvas": {
+   "$type": "color",
+   "$value": {
+    "light": "#F7F8FA",
+    "dark": "#111720"
+   },
+   "$ref": {
+    "light": "neutral.50",
+    "dark": "neutral.950"
+   }
+  },
+  "bg/surface": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#1C232D"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.900"
+   }
+  },
+  "bg/surface-raised": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#2E3643"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.800"
+   }
+  },
+  "bg/sunken": {
+   "$type": "color",
+   "$value": {
+    "light": "#EEF0F4",
+    "dark": "#111720"
+   },
+   "$ref": {
+    "light": "neutral.100",
+    "dark": "neutral.950"
+   }
+  },
+  "bg/inverse": {
+   "$type": "color",
+   "$value": {
+    "light": "#1C232D",
+    "dark": "#F7F8FA"
+   },
+   "$ref": {
+    "light": "neutral.900",
+    "dark": "neutral.50"
+   }
+  },
+  "bg/brand": {
+   "$type": "color",
+   "$value": {
+    "light": "#16205B",
+    "dark": "#16205B"
+   },
+   "$ref": {
+    "light": "accent.900",
+    "dark": "accent.900"
+   }
+  },
+  "bg/hover": {
+   "$type": "color",
+   "$value": {
+    "light": "#EEF0F4",
+    "dark": "#2E3643"
+   },
+   "$ref": {
+    "light": "neutral.100",
+    "dark": "neutral.800"
+   }
+  },
+  "bg/selected": {
+   "$type": "color",
+   "$value": {
+    "light": "#EDEFFF",
+    "dark": "#16205B"
+   },
+   "$ref": {
+    "light": "accent.50",
+    "dark": "accent.900"
+   }
+  },
+  "bg/disabled": {
+   "$type": "color",
+   "$value": {
+    "light": "#EEF0F4",
+    "dark": "#2E3643"
+   },
+   "$ref": {
+    "light": "neutral.100",
+    "dark": "neutral.800"
+   }
+  },
+  "text/brand": {
+   "$type": "color",
+   "$value": {
+    "light": "#16205B",
+    "dark": "#BCC6FF"
+   },
+   "$ref": {
+    "light": "accent.900",
+    "dark": "accent.200"
+   }
+  },
+  "text/primary": {
+   "$type": "color",
+   "$value": {
+    "light": "#1C232D",
+    "dark": "#F7F8FA"
+   },
+   "$ref": {
+    "light": "neutral.900",
+    "dark": "neutral.50"
+   }
+  },
+  "text/secondary": {
+   "$type": "color",
+   "$value": {
+    "light": "#434D5C",
+    "dark": "#CBD2DB"
+   },
+   "$ref": {
+    "light": "neutral.700",
+    "dark": "neutral.300"
+   }
+  },
+  "text/tertiary": {
+   "$type": "color",
+   "$value": {
+    "light": "#5A6577",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "neutral.600",
+    "dark": "neutral.400"
+   }
+  },
+  "text/disabled": {
+   "$type": "color",
+   "$value": {
+    "light": "#788798",
+    "dark": "#788798"
+   },
+   "$ref": {
+    "light": "neutral.500",
+    "dark": "neutral.500"
+   }
+  },
+  "text/inverse": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#111720"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.950"
+   }
+  },
+  "text/link": {
+   "$type": "color",
+   "$value": {
+    "light": "#3149CE",
+    "dark": "#91A1FE"
+   },
+   "$ref": {
+    "light": "accent.600",
+    "dark": "accent.300"
+   }
+  },
+  "text/on-accent": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.0"
+   }
+  },
+  "border/subtle": {
+   "$type": "color",
+   "$value": {
+    "light": "#E1E5EB",
+    "dark": "#2E3643"
+   },
+   "$ref": {
+    "light": "neutral.200",
+    "dark": "neutral.800"
+   }
+  },
+  "border/default": {
+   "$type": "color",
+   "$value": {
+    "light": "#CBD2DB",
+    "dark": "#434D5C"
+   },
+   "$ref": {
+    "light": "neutral.300",
+    "dark": "neutral.700"
+   }
+  },
+  "border/control": {
+   "$type": "color",
+   "$value": {
+    "light": "#788798",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "neutral.500",
+    "dark": "neutral.400"
+   }
+  },
+  "border/strong": {
+   "$type": "color",
+   "$value": {
+    "light": "#5A6577",
+    "dark": "#CBD2DB"
+   },
+   "$ref": {
+    "light": "neutral.600",
+    "dark": "neutral.300"
+   }
+  },
+  "border/focus": {
+   "$type": "color",
+   "$value": {
+    "light": "#3D5AFE",
+    "dark": "#91A1FE"
+   },
+   "$ref": {
+    "light": "accent.500",
+    "dark": "accent.300"
+   }
+  },
+  "border/focus-offset": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#111720"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.950"
+   }
+  },
+  "action/primary/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#3D5AFE",
+    "dark": "#3D5AFE"
+   },
+   "$ref": {
+    "light": "accent.500",
+    "dark": "accent.500"
+   }
+  },
+  "action/primary/bg-hover": {
+   "$type": "color",
+   "$value": {
+    "light": "#3149CE",
+    "dark": "#4561FE"
+   },
+   "$ref": {
+    "light": "accent.600",
+    "dark": "accent.425"
+   }
+  },
+  "action/primary/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.0"
+   }
+  },
+  "action/secondary/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#2E3643"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.800"
+   }
+  },
+  "action/secondary/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#2E3643",
+    "dark": "#EEF0F4"
+   },
+   "$ref": {
+    "light": "neutral.800",
+    "dark": "neutral.100"
+   }
+  },
+  "action/danger/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#C02626",
+    "dark": "#CC3E3E"
+   },
+   "$ref": {
+    "light": "danger.500",
+    "dark": "danger.400"
+   }
+  },
+  "action/danger/bg-hover": {
+   "$type": "color",
+   "$value": {
+    "light": "#871A1A",
+    "dark": "#C02626"
+   },
+   "$ref": {
+    "light": "danger.700",
+    "dark": "danger.500"
+   }
+  },
+  "action/danger/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.0"
+   }
+  },
+  "action/success/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#127F47",
+    "dark": "#127F47"
+   },
+   "$ref": {
+    "light": "success.500",
+    "dark": "success.500"
+   }
+  },
+  "action/success/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFFFFF",
+    "dark": "#FFFFFF"
+   },
+   "$ref": {
+    "light": "neutral.0",
+    "dark": "neutral.0"
+   }
+  },
+  "action/primary/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#3D5AFE",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "accent.500",
+    "dark": "neutral.400"
+   }
+  },
+  "action/danger/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#C02626",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "danger.500",
+    "dark": "neutral.400"
+   }
+  },
+  "action/success/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#127F47",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "success.500",
+    "dark": "neutral.400"
+   }
+  },
+  "status/success/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#E8F7EE",
+    "dark": "#0A5730"
+   },
+   "$ref": {
+    "light": "success.50",
+    "dark": "success.700"
+   }
+  },
+  "status/success/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#127F47",
+    "dark": "#E8F7EE"
+   },
+   "$ref": {
+    "light": "success.500",
+    "dark": "success.50"
+   }
+  },
+  "status/success/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#C4EAD4",
+    "dark": "#127F47"
+   },
+   "$ref": {
+    "light": "success.100",
+    "dark": "success.500"
+   }
+  },
+  "status/warning/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FFF6E6",
+    "dark": "#653F04"
+   },
+   "$ref": {
+    "light": "warning.50",
+    "dark": "warning.700"
+   }
+  },
+  "status/warning/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#8F5A06",
+    "dark": "#FFF6E6"
+   },
+   "$ref": {
+    "light": "warning.500",
+    "dark": "warning.50"
+   }
+  },
+  "status/warning/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#F7D79B",
+    "dark": "#8F5A06"
+   },
+   "$ref": {
+    "light": "warning.100",
+    "dark": "warning.500"
+   }
+  },
+  "status/danger/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#FDECEC",
+    "dark": "#871A1A"
+   },
+   "$ref": {
+    "light": "danger.50",
+    "dark": "danger.700"
+   }
+  },
+  "status/danger/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#C02626",
+    "dark": "#FDECEC"
+   },
+   "$ref": {
+    "light": "danger.500",
+    "dark": "danger.50"
+   }
+  },
+  "status/danger/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#F9CFCF",
+    "dark": "#C02626"
+   },
+   "$ref": {
+    "light": "danger.100",
+    "dark": "danger.500"
+   }
+  },
+  "status/info/bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#E8F3FD",
+    "dark": "#074A7A"
+   },
+   "$ref": {
+    "light": "info.50",
+    "dark": "info.700"
+   }
+  },
+  "status/info/fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#0A67AC",
+    "dark": "#E8F3FD"
+   },
+   "$ref": {
+    "light": "info.500",
+    "dark": "info.50"
+   }
+  },
+  "status/info/border": {
+   "$type": "color",
+   "$value": {
+    "light": "#C5E2F9",
+    "dark": "#0A67AC"
+   },
+   "$ref": {
+    "light": "info.100",
+    "dark": "info.500"
+   }
+  },
+  "nav/rest-fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#434D5C",
+    "dark": "#CBD2DB"
+   },
+   "$ref": {
+    "light": "neutral.700",
+    "dark": "neutral.300"
+   }
+  },
+  "nav/active-fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#3149CE",
+    "dark": "#91A1FE"
+   },
+   "$ref": {
+    "light": "accent.600",
+    "dark": "accent.300"
+   }
+  },
+  "nav/active-bg": {
+   "$type": "color",
+   "$value": {
+    "light": "#EDEFFF",
+    "dark": "#16205B"
+   },
+   "$ref": {
+    "light": "accent.50",
+    "dark": "accent.900"
+   }
+  },
+  "nav/zone-fg": {
+   "$type": "color",
+   "$value": {
+    "light": "#5A6577",
+    "dark": "#A5AFBD"
+   },
+   "$ref": {
+    "light": "neutral.600",
+    "dark": "neutral.400"
+   }
+  }
+ },
+ "space": {
+  "0": {
+   "$type": "dimension",
+   "$value": 0
+  },
+  "25": {
+   "$type": "dimension",
+   "$value": 2
+  },
+  "50": {
+   "$type": "dimension",
+   "$value": 4
+  },
+  "75": {
+   "$type": "dimension",
+   "$value": 6
+  },
+  "100": {
+   "$type": "dimension",
+   "$value": 8
+  },
+  "150": {
+   "$type": "dimension",
+   "$value": 12
+  },
+  "200": {
+   "$type": "dimension",
+   "$value": 16
+  },
+  "250": {
+   "$type": "dimension",
+   "$value": 20
+  },
+  "300": {
+   "$type": "dimension",
+   "$value": 24
+  },
+  "400": {
+   "$type": "dimension",
+   "$value": 32
+  },
+  "500": {
+   "$type": "dimension",
+   "$value": 40
+  },
+  "600": {
+   "$type": "dimension",
+   "$value": 48
+  },
+  "800": {
+   "$type": "dimension",
+   "$value": 64
+  },
+  "1000": {
+   "$type": "dimension",
+   "$value": 80
+  },
+  "1200": {
+   "$type": "dimension",
+   "$value": 96
+  }
+ },
+ "radius": {
+  "none": {
+   "$type": "dimension",
+   "$value": 0
+  },
+  "xs": {
+   "$type": "dimension",
+   "$value": 4
+  },
+  "sm": {
+   "$type": "dimension",
+   "$value": 6
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": 8
+  },
+  "lg": {
+   "$type": "dimension",
+   "$value": 12
+  },
+  "xl": {
+   "$type": "dimension",
+   "$value": 16
+  },
+  "pill": {
+   "$type": "dimension",
+   "$value": 999
+  }
+ },
+ "type": {
+  "display/lg": {
+   "$type": "typography",
+   "$value": {
+    "size": 40,
+    "line": 48,
+    "weight": "Bold",
+    "track": -0.5
+   }
+  },
+  "display/md": {
+   "$type": "typography",
+   "$value": {
+    "size": 32,
+    "line": 40,
+    "weight": "Bold",
+    "track": -0.4
+   }
+  },
+  "heading/lg": {
+   "$type": "typography",
+   "$value": {
+    "size": 24,
+    "line": 32,
+    "weight": "Semi Bold",
+    "track": -0.2
+   }
+  },
+  "heading/md": {
+   "$type": "typography",
+   "$value": {
+    "size": 20,
+    "line": 28,
+    "weight": "Semi Bold",
+    "track": -0.1
+   }
+  },
+  "heading/sm": {
+   "$type": "typography",
+   "$value": {
+    "size": 16,
+    "line": 24,
+    "weight": "Semi Bold",
+    "track": 0
+   }
+  },
+  "body/lg": {
+   "$type": "typography",
+   "$value": {
+    "size": 16,
+    "line": 24,
+    "weight": "Regular",
+    "track": 0
+   }
+  },
+  "body/md": {
+   "$type": "typography",
+   "$value": {
+    "size": 14,
+    "line": 20,
+    "weight": "Regular",
+    "track": 0
+   }
+  },
+  "body/sm": {
+   "$type": "typography",
+   "$value": {
+    "size": 13,
+    "line": 18,
+    "weight": "Regular",
+    "track": 0
+   }
+  },
+  "label/md": {
+   "$type": "typography",
+   "$value": {
+    "size": 14,
+    "line": 20,
+    "weight": "Medium",
+    "track": 0
+   }
+  },
+  "label/sm": {
+   "$type": "typography",
+   "$value": {
+    "size": 13,
+    "line": 16,
+    "weight": "Medium",
+    "track": 0.1
+   }
+  },
+  "caption": {
+   "$type": "typography",
+   "$value": {
+    "size": 12,
+    "line": 16,
+    "weight": "Regular",
+    "track": 0.1
+   }
+  },
+  "mono/md": {
+   "$type": "typography",
+   "$value": {
+    "size": 13,
+    "line": 20,
+    "weight": "Regular",
+    "track": 0,
+    "mono": true
+   }
+  }
+ },
+ "font": {
+  "ui": {
+   "$type": "fontFamily",
+   "$value": "Inter"
+  },
+  "uiDevanagari": {
+   "$type": "fontFamily",
+   "$value": "Noto Sans Devanagari"
+  },
+  "mono": {
+   "$type": "fontFamily",
+   "$value": "Roboto Mono"
+  }
+ },
+ "component": {
+  "button": {
+   "height": 40,
+   "padX": 16,
+   "padY": 10,
+   "gap": 8,
+   "radius": 8,
+   "label": "label/md",
+   "focus": {
+    "ring": 2,
+    "offset": 2,
+    "radius": 10,
+    "color": "border/focus"
+   },
+   "variants": {
+    "primary": {
+     "bg": "action/primary/bg",
+     "bgHover": "action/primary/bg-hover",
+     "fg": "action/primary/fg",
+     "border": "action/primary/border"
+    },
+    "secondary": {
+     "bg": "action/secondary/bg",
+     "bgHover": "bg/hover",
+     "fg": "action/secondary/fg",
+     "border": "border/control"
+    },
+    "danger": {
+     "bg": "action/danger/bg",
+     "bgHover": "action/danger/bg-hover",
+     "fg": "action/danger/fg",
+     "border": "action/danger/border"
+    },
+    "ghost": {
+     "bg": null,
+     "bgHover": "bg/hover",
+     "fg": "text/primary",
+     "border": null
+    }
+   },
+   "disabled": {
+    "bg": "bg/disabled",
+    "fg": "text/disabled",
+    "border": "border/default"
+   }
+  },
+  "field": {
+   "height": 40,
+   "padX": 12,
+   "radius": 8,
+   "gap": 6,
+   "bg": "bg/surface",
+   "border": "border/control",
+   "borderWidth": 1,
+   "text": "body/md",
+   "textColor": "text/primary",
+   "placeholder": "text/tertiary",
+   "label": "label/sm",
+   "labelColor": "text/secondary",
+   "helper": "caption",
+   "helperColor": "text/tertiary",
+   "focus": {
+    "ring": 2,
+    "offset": 2,
+    "radius": 10,
+    "color": "border/focus"
+   },
+   "error": {
+    "border": "status/danger/fg",
+    "borderWidth": 2,
+    "helperColor": "status/danger/fg"
+   },
+   "disabled": {
+    "bg": "bg/disabled",
+    "border": "border/default",
+    "fg": "text/disabled"
+   }
+  },
+  "card": {
+   "radius": 12,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1
+  },
+  "dialog": {
+   "radius": 16,
+   "pad": 24,
+   "gap": 12,
+   "bg": "bg/surface-raised",
+   "title": "heading/md",
+   "titleColor": "text/primary"
+  },
+  "toast": {
+   "radius": 10,
+   "padX": 14,
+   "padY": 12,
+   "gap": 12,
+   "text": "body/md",
+   "textColor": "text/primary"
+  },
+  "menu": {
+   "radius": 10,
+   "padY": 6,
+   "bg": "bg/surface-raised",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "item": "label/md",
+   "itemColor": "text/primary",
+   "itemHeight": 38,
+   "itemPadX": 12,
+   "itemGap": 8,
+   "icon": 18,
+   "dangerColor": "status/danger/fg"
+  },
+  "selectPanel": {
+   "radius": 10,
+   "padY": 6,
+   "bg": "bg/surface-raised",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "rowHeight": 36,
+   "rowPadX": 12,
+   "check": 16,
+   "row": "body/md",
+   "rowColor": "text/primary",
+   "selectedBg": "bg/selected",
+   "selectedFg": "nav/active-fg",
+   "selectedRow": "label/md"
+  },
+  "drawer": {
+   "width": 420,
+   "bg": "bg/surface-raised",
+   "borderSide": "left",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "shadowBlur": 28,
+   "shadowX": -8,
+   "shadowY": 0,
+   "shadowSpread": -6,
+   "shadowAlpha": 0.14,
+   "headerHeight": 56,
+   "headerPadTop": 16,
+   "headerPadRight": 16,
+   "headerPadBottom": 16,
+   "headerPadLeft": 20,
+   "headerBorderBottom": 1,
+   "title": "heading/sm",
+   "titleColor": "text/primary",
+   "close": 20,
+   "contentPad": 20,
+   "contentGap": 16,
+   "footerHeight": 72,
+   "footerPadY": 16,
+   "footerPadX": 20,
+   "footerGap": 8,
+   "footerBorderTop": 1,
+   "footerBg": "bg/surface"
+  },
+  "bottomSheet": {
+   "radiusTop": 16,
+   "bg": "bg/surface-raised",
+   "handleW": 36,
+   "handleH": 4,
+   "handlePadTop": 10,
+   "handlePadBottom": 6,
+   "handleColor": "border/default",
+   "titlePadX": 16,
+   "titlePadTop": 4,
+   "titlePadBottom": 12,
+   "title": "heading/sm",
+   "titleColor": "text/primary",
+   "close": 20,
+   "rowHeight": 52,
+   "rowPadX": 16,
+   "check": 18,
+   "row": "body/md",
+   "rowColor": "text/primary",
+   "selectedBg": "bg/selected",
+   "selectedFg": "nav/active-fg",
+   "selectedRow": "label/md",
+   "bottomInset": 24
+  },
+  "tooltip": {
+   "radius": 8,
+   "padX": 10,
+   "padY": 7,
+   "bg": "bg/inverse",
+   "text": "label/sm",
+   "textColor": "text/inverse"
+  },
+  "chip": {
+   "height": 24,
+   "padLeft": 8,
+   "padRight": 10,
+   "padY": 4,
+   "gap": 6,
+   "radius": 999,
+   "text": "label/sm",
+   "indicator": 8,
+   "tones": {
+    "success": {
+     "bg": "status/success/bg",
+     "border": "status/success/border",
+     "fg": "status/success/fg"
+    },
+    "warning": {
+     "bg": "status/warning/bg",
+     "border": "status/warning/border",
+     "fg": "status/warning/fg"
+    },
+    "danger": {
+     "bg": "status/danger/bg",
+     "border": "status/danger/border",
+     "fg": "status/danger/fg"
+    },
+    "info": {
+     "bg": "status/info/bg",
+     "border": "status/info/border",
+     "fg": "status/info/fg"
+    },
+    "neutral": {
+     "bg": "bg/hover",
+     "border": "border/default",
+     "fg": "text/secondary"
+    }
+   }
+  },
+  "dataTable": {
+   "cardRadius": 12,
+   "cardBg": "bg/surface",
+   "cardBorder": "border/subtle",
+   "headerHeight": 54,
+   "headerBg": "action/primary/bg",
+   "headerFg": "action/primary/fg",
+   "headerText": "caption",
+   "headerWeight": 600,
+   "rowHeight": 52,
+   "rowBg": "bg/surface",
+   "rowHoverBg": "bg/hover",
+   "rowPadX": 16,
+   "cellGap": 16,
+   "rowDivider": "border/subtle",
+   "hoverCellRadius": 6,
+   "hoverCellPadX": 8,
+   "controlBandHeight": 68,
+   "controlBandPadX": 16,
+   "controlBandPadY": 12,
+   "footerHeight": 56,
+   "footerBg": "bg/sunken",
+   "footerPadX": 16,
+   "footerPadY": 12,
+   "footerText": "caption",
+   "footerWeight": 700,
+   "footerColor": "text/secondary",
+   "pagerHeight": 32,
+   "pagerGap": 6,
+   "pagerButton": 34,
+   "tagHeight": 20,
+   "tagRadius": 999,
+   "tagPadX": 8,
+   "tagPadY": 2,
+   "tagBg": "bg/sunken",
+   "tagBorder": "border/subtle",
+   "tagFg": "text/secondary",
+   "tagText": "caption",
+   "tagWeight": 600,
+   "funnel": 12,
+   "funnelGap": 6
+  },
+  "recordRow": {
+   "padX": 16,
+   "padY": 12,
+   "gap": 12,
+   "mainGap": 6,
+   "chipGap": 8,
+   "bg": "bg/surface",
+   "divider": "border/subtle",
+   "dividerThickness": 1,
+   "icon": 22,
+   "iconRadius": 4,
+   "iconColor": "text/link",
+   "title": "label/md",
+   "titleWeight": 500,
+   "titleColor": "text/primary",
+   "titleMutedColor": "text/secondary",
+   "subtitle": "body/sm",
+   "subtitleColor": "text/secondary",
+   "menu": 20,
+   "menuDot": 3,
+   "menuColor": "text/tertiary",
+   "listBottomInset": 88,
+   "metaChip": {
+    "height": 24,
+    "padLeft": 8,
+    "padRight": 10,
+    "padY": 4,
+    "gap": 6,
+    "radius": 999,
+    "icon": 12,
+    "iconColor": "text/tertiary",
+    "bg": "bg/hover",
+    "fg": "text/secondary",
+    "text": "caption",
+    "textWeight": 500
+   }
+  },
+  "branchCard": {
+   "radius": 12,
+   "pad": 16,
+   "gap": 12,
+   "listGap": 8,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "tile": 44,
+   "tileRadius": 8,
+   "tileBg": "bg/selected",
+   "tileIcon": 20,
+   "tileIconColor": "text/link",
+   "contentGap": 6,
+   "metaGap": 6,
+   "chipsGap": 8,
+   "title": "label/md",
+   "titleWeight": 600,
+   "titleColor": "text/primary",
+   "subtitle": "body/sm",
+   "subtitleColor": "text/tertiary",
+   "chevron": 24,
+   "chevronColor": "text/secondary",
+   "chip": {
+    "height": 20,
+    "padX": 6,
+    "padY": 2,
+    "gap": 4,
+    "radius": 999,
+    "icon": 12,
+    "bg": "bg/hover",
+    "border": "border/default",
+    "fg": "text/secondary",
+    "text": "caption",
+    "textWeight": 700
+   }
+  },
+  "detailCard": {
+   "radius": 12,
+   "padX": 20,
+   "padY": 18,
+   "gap": 12,
+   "sectionsGap": 24,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "title": "heading/sm",
+   "titleColor": "text/primary",
+   "divider": "border/subtle",
+   "dividerThickness": 1,
+   "rowPadY": 12,
+   "rowGap": 12,
+   "labelGap": 2,
+   "label": "label/md",
+   "labelColor": "text/primary",
+   "helper": "caption",
+   "helperColor": "text/secondary",
+   "value": "caption",
+   "valueColor": "text/secondary"
+  },
+  "formCard": {
+   "radius": 12,
+   "padX": 20,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "headerHeight": 48,
+   "headerPadX": 20,
+   "headerPadY": 14,
+   "title": "label/md",
+   "titleColor": "text/primary",
+   "titleWeight": 600,
+   "headerRule": "border/subtle",
+   "headerRuleThickness": 1,
+   "fieldsPad": 20,
+   "columnGap": 20,
+   "fieldGap": 16,
+   "bodyPadX": 28,
+   "bodyPadY": 24,
+   "bodyGap": 16,
+   "actionBarHeight": 68,
+   "actionBarPadX": 28,
+   "actionBarPadY": 14,
+   "actionBarGap": 8,
+   "actionBarRule": "border/subtle",
+   "actionBarRuleThickness": 1
+  },
+  "windowTabs": {
+   "height": 42,
+   "gap": 4,
+   "padX": 14,
+   "padTop": 10,
+   "padBottom": 12,
+   "label": "label/md",
+   "activeColor": "nav/active-fg",
+   "activeWeight": 700,
+   "restColor": "text/secondary",
+   "restWeight": 500,
+   "indicator": 2.5,
+   "indicatorColor": "nav/active-fg",
+   "countHeight": 18,
+   "countPadX": 6,
+   "countPadY": 1,
+   "countRadius": 999,
+   "countGap": 0,
+   "countBg": "bg/hover",
+   "countText": "caption",
+   "countColor": "text/secondary",
+   "countWeight": 500,
+   "rule": 1,
+   "ruleColor": "border/subtle"
+  },
+  "taskItem": {
+   "radius": 12,
+   "gap": 8,
+   "padY": 12,
+   "padXMobile": 14,
+   "padXTablet": 16,
+   "leadGap": 12,
+   "lineGap": 4,
+   "toggle": 24,
+   "spinner": 22,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "title": "label/md",
+   "titleColor": "text/primary",
+   "titleWeight": 600,
+   "subtitle": "caption",
+   "subtitleColor": "text/primary",
+   "subtitleWeight": 600,
+   "meta": "caption",
+   "metaColor": "text/secondary",
+   "metaWeight": 400,
+   "overdueColor": "status/danger/fg",
+   "overdueWeight": 600,
+   "doneColor": "action/success/bg",
+   "shellRadius": 12,
+   "shellGap": 12,
+   "shellPadX": 14,
+   "rowRule": 1,
+   "bodyPadXDesktop": 28,
+   "bodyPadXTablet": 20,
+   "bodyPadXMobile": 16,
+   "bodyPadYDesktop": 24,
+   "bodyPadYMobile": 14,
+   "bodyGap": 16,
+   "bodyGapMobile": 8
+  },
+  "leadCard": {
+   "radius": 16,
+   "gap": 12,
+   "padTablet": 14,
+   "padTabletX": 16,
+   "padMobile": 16,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "avatar": 44,
+   "avatarBg": "action/primary/bg",
+   "avatarFg": "action/primary/fg",
+   "avatarText": "label/md",
+   "avatarWeight": 600,
+   "lineGap": 2,
+   "title": "label/md",
+   "titleColor": "text/primary",
+   "titleWeight": 600,
+   "meta": "label/sm",
+   "metaColor": "text/secondary",
+   "chipsHeight": 28,
+   "railGapTablet": 6,
+   "railGapMobile": 4,
+   "scoreHeight": 24,
+   "scoreRadius": 999,
+   "scoreText": "caption",
+   "scoreWeight": 700,
+   "actionSize": 32,
+   "actionRadius": 999,
+   "actionBg": "bg/hover",
+   "bodyPadXDesktop": 28,
+   "bodyPadXTablet": 20,
+   "bodyPadXMobile": 16,
+   "bodyPadYDesktop": 24,
+   "bodyPadTopMobile": 14,
+   "bodyPadBottomMobile": 10,
+   "bodyGap": 20,
+   "bodyGapMobile": 12
+  },
+  "recordCard": {
+   "radius": 12,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "bodyPadX": 20,
+   "bodyPadY": 16,
+   "rowGap": 12,
+   "headerPadX": 20,
+   "headerPadY": 14,
+   "padMobile": 16,
+   "bodyPadXMobile": 16,
+   "bodyPadYMobile": 12,
+   "rowGapMobile": 8,
+   "iconSlot": 18,
+   "iconSlotRadius": 4,
+   "rowGapX": 12,
+   "labelWidth": 110,
+   "label": "body/sm",
+   "labelColor": "text/tertiary",
+   "value": "label/sm",
+   "valueColor": "text/primary",
+   "title": "label/md",
+   "titleColor": "text/primary",
+   "titleWeight": 600,
+   "action": "label/sm",
+   "actionColor": "text/link",
+   "whyPadLeft": 34,
+   "whyPadBottom": 8,
+   "whyGap": 2,
+   "whyTitleWeight": 600,
+   "why": "caption",
+   "whyColor": "text/tertiary",
+   "bodyGutterDesktop": 28,
+   "bodyGutterTablet": 20,
+   "bodyGutterMobile": 16,
+   "bodyPadTop": 20,
+   "bodyPadBottom": 24,
+   "bodyPadTopMobile": 14,
+   "bodyPadBottomMobile": 14,
+   "bodyGap": 16,
+   "bodyGapMobile": 12
+  },
+  "employeeBody": {
+   "padXDesktop": 20,
+   "padXTablet": 24,
+   "padXMobile": 16,
+   "padTopMobile": 14,
+   "fabReserve": 88,
+   "tableGutterDesktop": 0,
+   "tableRadius": 12,
+   "tablePad": 24,
+   "listGap": 8,
+   "cardRadius": 12,
+   "cardPadX": 16,
+   "cardPadY": 14,
+   "cardGap": 8,
+   "cardBg": "bg/surface",
+   "cardBorder": "border/subtle",
+   "cardBorderWidth": 1,
+   "cardTitle": "heading/sm",
+   "cardTitleColor": "text/primary",
+   "cardContact": "caption",
+   "cardContactColor": "text/tertiary",
+   "cardPosting": "body/sm",
+   "cardPostingColor": "text/secondary",
+   "cardActionSize": 40,
+   "cardActionGap": 6,
+   "cardFooterPadTop": 4,
+   "tableActionSize": 40,
+   "tableActionGap": 8
+  },
+  "employee360Body": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padTopDesktop": 20,
+   "padTopMobile": 16,
+   "padBottomDesktop": 24,
+   "padBottomMobile": 16,
+   "gapDesktop": 16,
+   "gapMobile": 12,
+   "headerPad": 24,
+   "headerGap": 12,
+   "splitLeftGrow": 2,
+   "splitRightGrow": 1,
+   "splitGap": 16,
+   "cardHeaderPadX": 16,
+   "cardHeaderPadY": 12,
+   "cardBodyPadX": 16,
+   "cardBodyPadY": 14,
+   "cardBodyGap": 8,
+   "sheetPadTop": 16,
+   "sheetPadX": 20,
+   "sheetPadBottom": 20,
+   "sheetGap": 16
+  },
+  "employeeFormBody": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 16,
+   "gap": 16,
+   "sectionHeaderPadX": 20,
+   "sectionHeaderPadY": 14,
+   "fieldsPad": 20,
+   "fieldsColumnGap": 20,
+   "fieldGap": 16,
+   "actionBarPadXDesktop": 28,
+   "actionBarPadYDesktop": 14,
+   "actionBarPadXMobile": 16,
+   "actionBarPadTopMobile": 12,
+   "actionBarPadBottomMobile": 28,
+   "actionBarGap": 8
+  },
+  "callBody": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 16,
+   "gapDesktop": 16,
+   "gapMobile": 12,
+   "logBodyPad": 0
+  },
+  "workforceBody": {
+   "padXDesktop": 28,
+   "padXTablet": 28,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 16,
+   "gapDesktop": 16,
+   "gapMobile": 12
+  },
+  "todayBody": {
+   "pad": 16,
+   "gap": 12,
+   "punchGap": 16
+  },
+  "statTile": {
+   "radius": 12,
+   "pad": 20,
+   "gap": 4,
+   "borderWidth": 1,
+   "value": "display/md",
+   "label": "label/sm",
+   "caption": "body/sm",
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "labelColor": "text/secondary",
+   "valueColor": "text/primary",
+   "captionColor": "text/tertiary",
+   "attentionBg": "status/warning/bg",
+   "attentionBorder": "status/warning/border",
+   "attentionFg": "status/warning/fg",
+   "positiveBg": "status/success/bg",
+   "positiveBorder": "status/success/border",
+   "positiveFg": "status/success/fg",
+   "emptyFg": "text/tertiary"
+  },
+  "overviewBody": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 14,
+   "gap": 16,
+   "gapMobile": 12,
+   "statGap": 12,
+   "statGapMobile": 8,
+   "statHeight": 124,
+   "cardRadius": 12,
+   "cardPad": 16,
+   "cardGap": 12,
+   "cardHeaderHeight": 32,
+   "cardHeaderGap": 8,
+   "gridGap": 16
+  },
+  "pipelineBoard": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 14,
+   "fabReserveTablet": 96,
+   "bodyGap": 16,
+   "bodyGapMobile": 8,
+   "columnWidth": 300,
+   "columnGap": 16,
+   "columnPad": 10,
+   "columnPadBottom": 12,
+   "columnItemGap": 8,
+   "headerPadX": 12,
+   "headerPadBottom": 2,
+   "headerGap": 8,
+   "stageBarWidth": 3,
+   "stageBarRadius": 999,
+   "dealRadius": 12,
+   "dealPad": 16,
+   "dealGap": 6,
+   "dealBorderWidth": 1,
+   "dealAmountSize": 15,
+   "lostRuleRadius": 10,
+   "lostRulePadX": 14,
+   "lostRulePadY": 10,
+   "lostRulePadMobile": 16
+  },
+  "workBody": {
+   "padXDesktop": 28,
+   "padXTablet": 20,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYMobile": 14,
+   "consentGap": 20,
+   "consentGapMobile": 12,
+   "consentPadBottomMobile": 10,
+   "broadcastGap": 16,
+   "broadcastGapMobile": 12,
+   "broadcastFabTablet": 92,
+   "broadcastFabMobile": 80,
+   "threadPadTop": 20,
+   "threadPadTopMobile": 14,
+   "threadPadBottom": 16,
+   "threadPadBottomMobile": 10,
+   "threadGap": 12,
+   "threadGapMobile": 8,
+   "sectionPadDesktop": 24,
+   "sectionPadTablet": 16,
+   "sectionPadMobile": 16,
+   "composerPadBottomMobile": 24,
+   "inboxHeaderPadX": 20,
+   "inboxHeaderPadY": 16,
+   "inboxHeaderGap": 12,
+   "inboxSplitGutterTablet": 20,
+   "inboxSplitGap": 16,
+   "inboxFiltersPadTopMobile": 12,
+   "inboxFiltersPadBottomMobile": 8,
+   "inboxFiltersGapMobile": 8
+  },
+  "registryBody": {
+   "padXDesktop": 28,
+   "padXTablet": 24,
+   "padXMobile": 16,
+   "padYDesktop": 24,
+   "padYTablet": 24,
+   "padYMobile": 14,
+   "gap": 16,
+   "gapMobile": 12
+  },
+  "checkbox": {
+   "box": 20,
+   "target": 24,
+   "radius": 4,
+   "focus": {
+    "ring": 2,
+    "color": "border/focus"
+   }
+  },
+  "toggle": {
+   "trackW": 44,
+   "trackH": 28,
+   "radius": 999,
+   "focus": {
+    "ring": 2,
+    "color": "border/focus"
+   }
+  },
+  "divider": {
+   "thickness": 1,
+   "color": "border/subtle"
+  },
+  "notice": {
+   "padX": 14,
+   "padY": 12,
+   "gap": 12,
+   "radius": 10,
+   "borderWidth": 1,
+   "indicator": 8,
+   "indicatorTopInset": 5,
+   "copyGap": 2,
+   "title": "label/md",
+   "message": "body/sm",
+   "action": "label/sm",
+   "tones": {
+    "info": {
+     "bg": "status/info/bg",
+     "border": "status/info/border",
+     "fg": "status/info/fg"
+    },
+    "success": {
+     "bg": "status/success/bg",
+     "border": "status/success/border",
+     "fg": "status/success/fg"
+    },
+    "warning": {
+     "bg": "status/warning/bg",
+     "border": "status/warning/border",
+     "fg": "status/warning/fg"
+    },
+    "danger": {
+     "bg": "status/danger/bg",
+     "border": "status/danger/border",
+     "fg": "status/danger/fg"
+    }
+   }
+  },
+  "stateBlock": {
+   "padX": 32,
+   "padY": 40,
+   "gap": 12,
+   "radius": 12,
+   "bg": "bg/surface",
+   "border": "border/subtle",
+   "borderWidth": 1,
+   "iconSlot": 48,
+   "iconSlotRadius": 999,
+   "icon": 24,
+   "title": "heading/sm",
+   "titleColor": "text/primary",
+   "message": "body/md",
+   "messageColor": "text/secondary",
+   "messageMaxWidth": 320,
+   "slotBg": {
+    "neutral": "bg/sunken",
+    "danger": "status/danger/bg",
+    "warning": "status/warning/bg",
+    "success": "status/success/bg"
+   },
+   "skeleton": {
+    "bars": 3,
+    "barHeight": 14,
+    "barRadius": 6,
+    "barBg": "bg/hover",
+    "gap": 12
+   },
+   "compact": {
+    "pad": 20,
+    "gap": 4,
+    "titleSize": 14,
+    "titleLine": 20,
+    "titleWeight": 600,
+    "message": "body/sm"
+   }
+  }
+ },
+ "chart": {
+  "categorical": {
+   "1": [
+    "#3B5BDB",
+    "#6478E4"
+   ],
+   "2": [
+    "#C46406",
+    "#D4771A"
+   ],
+   "3": [
+    "#0E8FA8",
+    "#1C9DBA"
+   ],
+   "4": [
+    "#5E8A00",
+    "#6F9E0C"
+   ],
+   "5": [
+    "#C9268F",
+    "#D244A0"
+   ],
+   "6": [
+    "#8A5A00",
+    "#A87210"
+   ],
+   "7": [
+    "#0D9488",
+    "#12A493"
+   ],
+   "8": [
+    "#7048C8",
+    "#8A66DA"
+   ]
+  },
+  "sequential": {
+   "1": [
+    "#E3E9FF",
+    "#1E2A5A"
+   ],
+   "2": [
+    "#B9C6FB",
+    "#2E3F8F"
+   ],
+   "3": [
+    "#8A9CF2",
+    "#4457C4"
+   ],
+   "4": [
+    "#5B6FE0",
+    "#6478E4"
+   ],
+   "5": [
+    "#3348B4",
+    "#93A4F0"
+   ]
+  },
+  "diverging": {
+   "neg-2": [
+    "#C46406",
+    "#D4771A"
+   ],
+   "neg-1": [
+    "#E0A268",
+    "#A8600F"
+   ],
+   "mid": [
+    "#E1E5EB",
+    "#434D5C"
+   ],
+   "pos-1": [
+    "#8A9CF2",
+    "#3E4E9E"
+   ],
+   "pos-2": [
+    "#3B5BDB",
+    "#6478E4"
+   ]
+  },
+  "rules": [
+   "Never a dual-axis chart. Two measures of different scale become two charts, small multiples, or an indexed series.",
+   "Colour follows the entity, never its rank: a filter that removes a series must not repaint the survivors.",
+   "For 2 or more series a legend is always present; 4 or fewer are also direct-labelled, so identity is never colour-alone.",
+   "Values, labels and legend text wear text tokens - never the series colour.",
+   "Every chart has a table view. It is the accessible equivalent, not an extra.",
+   "2px surface gap between adjacent or stacked fills; 2px surface ring where marks overlap."
+  ]
+ },
+ "breakpoint": {
+  "mobile": {
+   "min": 320,
+   "max": 599,
+   "design": 390,
+   "columns": 4,
+   "gutter": 16,
+   "margin": 16
+  },
+  "tablet": {
+   "min": 600,
+   "max": 1023,
+   "design": 834,
+   "columns": 8,
+   "gutter": 20,
+   "margin": 24
+  },
+  "desktop": {
+   "min": 1024,
+   "max": null,
+   "design": 1280,
+   "columns": 12,
+   "gutter": 24,
+   "margin": 32,
+   "contentMax": 1440
+  }
+ },
+ "elevation": {
+  "0": {
+   "y": 0,
+   "blur": 0,
+   "spread": 0,
+   "alpha": 0
+  },
+  "1": {
+   "y": 1,
+   "blur": 2,
+   "spread": 0,
+   "alpha": 0.06
+  },
+  "2": {
+   "y": 2,
+   "blur": 6,
+   "spread": -1,
+   "alpha": 0.08
+  },
+  "3": {
+   "y": 6,
+   "blur": 16,
+   "spread": -2,
+   "alpha": 0.1
+  },
+  "4": {
+   "y": 12,
+   "blur": 28,
+   "spread": -4,
+   "alpha": 0.12
+  }
+ },
+ "elevationInk": {
+  "light": "neutral.1000",
+  "dark": null,
+  "darkTreatment": "bg/surface-raised with a border/subtle stroke; no shadow."
+ },
+ "overlay": {
+  "scrim": "neutral.1000",
+  "scrimAlpha": {
+   "light": 0.56,
+   "dark": 0.72
+  }
+ },
+ "motion": {
+  "duration/instant": 100,
+  "duration/fast": 150,
+  "duration/base": 200,
+  "duration/slow": 300,
+  "duration/deliberate": 450,
+  "easing": {
+   "standard": "cubic-bezier(0.2, 0, 0, 1)",
+   "decelerate": "cubic-bezier(0, 0, 0, 1)",
+   "accelerate": "cubic-bezier(0.3, 0, 1, 1)"
+  },
+  "reducedMotion": "All non-essential movement collapses to a 100ms opacity change."
+ }
+}

@@ -1,0 +1,2571 @@
+{
+ "_note": "Per-family band census of Figma file 00, measured 4-Sep-2026 (D-294/D-296), Pilot page re-measured after D-297. Band codes: d1280/t834/m390/x, suffix D = dark. This is the input the implementation manifest joins against; regenerate it from the file after the D-053 move, because the move changes which page each family lives on. Each family also carries preMoveIds: the node id per band AS THE FILE STANDS TODAY. These are the ids a code batch can cite right now; the D-053 move replaces every one of them, so the post-move id is recorded separately in the implementation manifest and stays null until the transfer runs. D-329 merged 12 screens that were recorded under two keys: the mobile frames carried a parenthetical describing the mobile behaviour, so name-keyed instruments read them as separate families and under-counted bands. D-345 re-measured the org-structure families on 6-Sep-2026: the design drew one \"Org structure\" destination the product does not have, so 13 families became 11 (three desktop/mobile state pairs merged now that the \"(segmented, not stacked)\" parenthetical is gone - the same D-329 name-split, resolved) plus 3 NEW frames for /app/designations at d1280, d1280D and t834. Every pre-existing frame id was carried across and asserted, none dropped. D-368 added the missing m390/m390D/t834 bands to three W2 families — New branch, Branch detail and Consent — which were drawn at Desktop 1280 only while their routes mount at every width.",
+ "_measuredOn": "2026-09-06",
+ "_figmaFileKey": "bIRI07j8SI8A8AOzCxHGfg",
+ "families": {
+  "Account › Settings": {
+   "wave": "W1",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "49:530"
+   }
+  },
+  "Account › Settings · ADMIN": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "208:484",
+    "d1280D": "209:713"
+   }
+  },
+  "Account › Settings · NON-ADMIN": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "42:197",
+    "d1280D": "209:662"
+   }
+  },
+  "Android 390 - Call log · OS PERMISSION DENIED (most likely first render)": {
+   "wave": "W3",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "77:451",
+    "xD": "80:1171"
+   }
+  },
+  "Android 390 - Work › Call log (Android only - no web form)": {
+   "wave": "W3",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "76:237",
+    "xD": "80:1126"
+   }
+  },
+  "Attendance register": {
+   "wave": "G4",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "24:358"
+   }
+  },
+  "Branches": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "66:1624"
+   }
+  },
+  "Broadcasts": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "66:1545"
+   }
+  },
+  "Conversation": {
+   "wave": "W2",
+   "bands": [
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "m390": "63:675",
+    "m390D": "63:3589",
+    "t834": "66:1250"
+   }
+  },
+  "Conversation - states (spec)": {
+   "wave": "W2",
+   "bands": [
+    "m390",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "288:16530",
+    "m390": "288:16640"
+   }
+  },
+  "Conversation · DARK - states (spec)": {
+   "wave": "W2",
+   "bands": [
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390D": "288:16750"
+   }
+  },
+  "Create workspace · step 1 of 5 - Company": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "205:620",
+    "d1280D": "206:484"
+   }
+  },
+  "Create workspace · step 2 of 5 - Contact": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "205:683",
+    "d1280D": "206:562"
+   }
+  },
+  "Create workspace · step 2 · VERIFICATION CODE": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "205:728",
+    "d1280D": "206:624"
+   }
+  },
+  "Customer 360": {
+   "wave": "W2",
+   "bands": [
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "63:2791",
+    "m390": "65:1128",
+    "m390D": "66:2088"
+   }
+  },
+  "Embed - /embed/:token - desktop 1280": {
+   "wave": "W8",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "186:107",
+    "xD": "186:211"
+   }
+  },
+  "Embed - /embed/:token - mobile 390": {
+   "wave": "W8",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "186:3",
+    "xD": "186:154"
+   }
+  },
+  "Embed - /embed/:token - tablet 834": {
+   "wave": "W8",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "186:60"
+   }
+  },
+  "Embed - link unavailable - desktop 1280": {
+   "wave": "W8",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "186:148",
+    "xD": "186:252"
+   }
+  },
+  "Embed - link unavailable - mobile 390": {
+   "wave": "W8",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "186:54",
+    "xD": "186:205"
+   }
+  },
+  "Embed - link unavailable - tablet 834": {
+   "wave": "W8",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "186:101"
+   }
+  },
+  "Employee 360": {
+   "wave": "G4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "28:727",
+    "m390D": "3923:2119"
+   }
+  },
+  "First run · step 1 of 4 - Namaste Asha": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "209:510",
+    "m390D": "209:779"
+   }
+  },
+  "First run · step 2 of 4 - Invite your team": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "209:544",
+    "m390D": "209:813"
+   }
+  },
+  "First run · step 3 of 4 - Add your first leads": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "209:582",
+    "m390D": "209:851"
+   }
+  },
+  "First run · step 4 of 4 - Youre all set": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "209:622",
+    "m390D": "209:891"
+   }
+  },
+  "Insight - Custom report (builder)": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2972"
+   }
+  },
+  "Insight - Funnel": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2826"
+   }
+  },
+  "Insight - Overtime": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2748"
+   }
+  },
+  "Insight - Reports": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2612"
+   }
+  },
+  "Insight - SLA breach": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2883"
+   }
+  },
+  "Insight - Scheduled & shared reports": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:3044"
+   }
+  },
+  "Insight - Working hours": {
+   "wave": "W6",
+   "bands": [
+    "m390"
+   ],
+   "preMoveIds": {
+    "m390": "107:2670"
+   }
+  },
+  "Insight › Agent productivity (/app/reports/agent-productivity)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "510:2247",
+    "d1280D": "510:2393"
+   }
+  },
+  "Insight › Call report": {
+   "wave": "W3",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "75:172",
+    "t834": "80:356",
+    "d1280D": "80:795",
+    "m390": "84:1015",
+    "m390D": "86:4984"
+   }
+  },
+  "Insight › Corrections (/app/reports/corrections)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "508:2343",
+    "d1280D": "508:2486"
+   }
+  },
+  "Insight › Custom report (builder)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:793",
+    "t834": "107:1947",
+    "d1280D": "107:3853",
+    "m390D": "107:4465"
+   }
+  },
+  "Insight › Daily punch (/app/reports/daily-punch)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "508:1751",
+    "d1280D": "508:1903"
+   }
+  },
+  "Insight › Embed dashboards (/app/reports/embed)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "526:15848",
+    "d1280D": "526:15941"
+   }
+  },
+  "Insight › Funnel": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:564",
+    "t834": "107:1702",
+    "d1280D": "107:3736",
+    "m390D": "107:4395"
+   }
+  },
+  "Insight › Leave taken (/app/reports/leave-taken)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "508:2055",
+    "d1280D": "508:2199"
+   }
+  },
+  "Insight › Overtime": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:458",
+    "t834": "107:1596",
+    "d1280D": "107:3693",
+    "m390D": "107:4362"
+   }
+  },
+  "Insight › Reports": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:234",
+    "t834": "107:1351",
+    "d1280D": "107:3565",
+    "m390D": "107:4286"
+   }
+  },
+  "Insight › SLA breach": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:650",
+    "t834": "107:1788",
+    "d1280D": "107:3789",
+    "m390D": "107:4437"
+   }
+  },
+  "Insight › Sales reports (/app/reports/crm)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "506:1657",
+    "d1280D": "506:1800"
+   }
+  },
+  "Insight › Scheduled & shared reports": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:915",
+    "t834": "107:2085",
+    "d1280D": "107:3939",
+    "m390D": "107:4519"
+   }
+  },
+  "Insight › Source performance (/app/reports/source-performance)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "510:1949",
+    "d1280D": "510:2098"
+   }
+  },
+  "Insight › Working hours": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "105:321",
+    "t834": "107:1438",
+    "d1280D": "107:3619",
+    "m390D": "107:4329"
+   }
+  },
+  "Landing - / - desktop 1280": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "184:614",
+    "xD": "185:274"
+   }
+  },
+  "Landing - / - mobile 390": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "184:264",
+    "xD": "185:102"
+   }
+  },
+  "Landing - / - tablet 834": {
+   "wave": "W7",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "184:441"
+   }
+  },
+  "Legal document - /app/legal/privacy (in shell) - desktop 1280": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "177:292",
+    "xD": "180:411"
+   }
+  },
+  "Legal document - /app/legal/privacy (in shell) - mobile 390": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "177:185",
+    "xD": "180:373"
+   }
+  },
+  "Legal document - /app/legal/privacy (in shell) - tablet 834": {
+   "wave": "W7",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "177:238"
+   }
+  },
+  "Legal document - /grievance (anonymous) - desktop 1280": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "536:112",
+    "xD": "536:181"
+   }
+  },
+  "Legal document - /privacy (anonymous) - desktop 1280": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "175:317",
+    "xD": "180:306"
+   }
+  },
+  "Legal document - /privacy (anonymous) - mobile 390": {
+   "wave": "W7",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "175:179",
+    "xD": "180:239"
+   }
+  },
+  "Legal document - /privacy (anonymous) - tablet 834": {
+   "wave": "W7",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "175:248"
+   }
+  },
+  "Money › Billing & plans (/app/billing)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:573",
+    "t834": "107:1225",
+    "m390": "107:2544",
+    "d1280D": "107:3488",
+    "m390D": "107:4239"
+   }
+  },
+  "Money › Loans, arrears & settlements": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:457",
+    "t834": "107:1093",
+    "m390": "107:2480",
+    "d1280D": "107:3411",
+    "m390D": "107:4196"
+   }
+  },
+  "Money › Payroll groups": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:356",
+    "t834": "107:971",
+    "m390": "107:2434",
+    "d1280D": "107:3343",
+    "m390D": "107:4165"
+   }
+  },
+  "Money › Payroll history (/app/payroll/finalized)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "526:2081",
+    "d1280D": "526:2224"
+   }
+  },
+  "Money › Payroll run · August 2026 (draft, 2 excluded)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:134",
+    "t834": "107:735",
+    "m390": "107:2291",
+    "d1280D": "107:3197",
+    "m390D": "107:4060"
+   }
+  },
+  "Money › Payroll run › MARK PAID (irreversible)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:274",
+    "t834": "107:891",
+    "m390": "107:2383",
+    "d1280D": "107:3296",
+    "m390D": "107:4129"
+   }
+  },
+  "Money › Payroll runs": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "104:3",
+    "t834": "107:583",
+    "m390": "107:2213",
+    "d1280D": "107:3111",
+    "m390D": "107:4009"
+   }
+  },
+  "Money › Plan usage (/app/billing/usage)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "526:2367",
+    "d1280D": "526:2509"
+   }
+  },
+  "Money › WhatsApp usage & cost (/app/billing/wa-usage)": {
+   "wave": "W6",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "526:2651",
+    "d1280D": "526:2802"
+   }
+  },
+  "New employee": {
+   "wave": "G4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "27:695",
+    "m390D": "3923:2090"
+   }
+  },
+  "New employee · KEYBOARD OPEN": {
+   "wave": "G4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "27:726",
+    "m390D": "3923:2104"
+   }
+  },
+  "Notifications (drawer)": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "43:241",
+    "d1280D": "50:767"
+   }
+  },
+  "Notifications (sheet)": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "47:514",
+    "m390D": "50:945"
+   }
+  },
+  "SSO callback · FAILED": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "44:465",
+    "d1280D": "50:877"
+   }
+  },
+  "SSO callback · completing": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "44:454",
+    "d1280D": "3905:41887"
+   }
+  },
+  "Sales overview": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "66:1338"
+   }
+  },
+  "Settings": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "47:410",
+    "m390D": "47:662"
+   }
+  },
+  "Setup › Audit log (append-only)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "t834",
+    "d1280D",
+    "m390D",
+    "d1280"
+   ],
+   "preMoveIds": {
+    "m390": "102:2087",
+    "t834": "101:1598",
+    "d1280D": "103:2481",
+    "m390D": "103:3458",
+    "d1280": "3906:12372"
+   },
+   "mergedFrom": "Setup › Audit log",
+   "mergedBy": "D-329"
+  },
+  "Setup › Automations": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "98:195",
+    "t834": "101:1285",
+    "m390": "102:1886",
+    "d1280D": "103:2305",
+    "m390D": "103:3325"
+   }
+  },
+  "Setup › Automations › Automation activity (/app/settings/automations/runs)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "519:4380",
+    "d1280D": "519:4503"
+   }
+  },
+  "Setup › Automations › New automation (/app/settings/automations/new)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "533:4945",
+    "d1280D": "533:5195"
+   }
+  },
+  "Setup › Billing": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "98:923",
+    "d1280D": "3906:12152"
+   }
+  },
+  "Setup › Branches": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "98:487",
+    "d1280D": "3906:11993"
+   }
+  },
+  "Setup › CRM configuration › AI agents (/app/settings/ai-agents)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "521:4310",
+    "d1280D": "521:4444"
+   }
+  },
+  "Setup › CRM configuration › Bounced emails (/app/settings/email-suppression)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "521:4578",
+    "d1280D": "521:4712"
+   }
+  },
+  "Setup › CRM configuration › CRM Settings (/app/crm-settings)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "521:3792",
+    "d1280D": "521:4051"
+   }
+  },
+  "Setup › CRM configuration › Custom fields": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "99:710",
+    "t834": "101:2247",
+    "m390": "102:2444",
+    "d1280D": "103:2797",
+    "m390D": "103:3670"
+   }
+  },
+  "Setup › CRM configuration › Pipeline settings": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "99:552",
+    "d1280D": "3906:12220"
+   }
+  },
+  "Setup › Connections (CRM-gated cards hidden, not disabled)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "102:1673",
+    "d1280": "97:140",
+    "t834": "101:924",
+    "d1280D": "103:2108",
+    "m390D": "103:3183"
+   },
+   "mergedFrom": "Setup › Connections",
+   "mergedBy": "D-329"
+  },
+  "Setup › Connections · LOADING (first paint)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "574:5266",
+    "d1280D": "574:5347"
+   }
+  },
+  "Setup › Connections › Connect Facebook (/app/social/facebook-connect)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "524:4474",
+    "d1280D": "524:4658"
+   }
+  },
+  "Setup › Connections › Google Sheets (/app/social/google-sheets-connect)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "524:4842",
+    "d1280D": "524:5034"
+   }
+  },
+  "Setup › Connections › Inbound lead webhooks (/app/lead-webhooks)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "519:3892",
+    "d1280D": "519:4014"
+   }
+  },
+  "Setup › Connections › Outbound webhooks (/app/settings/webhooks)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "519:3402",
+    "d1280D": "519:3524"
+   }
+  },
+  "Setup › Connections › Webhook delivery ledger (/app/settings/webhook-deliveries)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "519:3646",
+    "d1280D": "519:3769"
+   }
+  },
+  "Setup › Connections › Webhooks (/app/webhooks)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "524:15712",
+    "d1280D": "524:15831"
+   }
+  },
+  "Setup › Connections › Website forms (/app/website-forms)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "519:4136",
+    "d1280D": "519:4258"
+   }
+  },
+  "Setup › Connections › WhatsApp Cloud API (/app/settings/whatsapp-connect)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "524:4106",
+    "d1280D": "524:4290"
+   }
+  },
+  "Setup › Data export (/app/settings/data-export)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "509:3457",
+    "d1280D": "509:3615"
+   }
+  },
+  "Setup › Data-subject requests (DPDP)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "t834",
+    "d1280D",
+    "m390D",
+    "d1280"
+   ],
+   "preMoveIds": {
+    "m390": "102:2133",
+    "t834": "101:1727",
+    "d1280D": "103:2550",
+    "m390D": "103:3489",
+    "d1280": "3906:12455"
+   },
+   "mergedFrom": "Setup › Data-subject requests",
+   "mergedBy": "D-329"
+  },
+  "Setup › Imports › Consent import (records consent, never creates it)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "102:1828",
+    "d1280": "97:386",
+    "t834": "101:1191",
+    "d1280D": "103:2252",
+    "m390D": "103:3284"
+   },
+   "mergedFrom": "Setup › Imports › Consent import",
+   "mergedBy": "D-329"
+  },
+  "Setup › Imports › Consent import · FILE PICKED": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "594:18276",
+    "d1280D": "594:18375"
+   }
+  },
+  "Setup › Imports › History": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "101:2434",
+    "m390": "102:2555",
+    "d1280D": "103:2884",
+    "m390D": "103:3734",
+    "d1280": "3906:12636"
+   }
+  },
+  "Setup › Imports › Import leads (/app/import)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "533:5935",
+    "d1280D": "533:6155"
+   }
+  },
+  "Setup › Message templates (statuses are Meta's, not ours)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "102:1749",
+    "d1280": "97:252",
+    "t834": "101:1036",
+    "d1280D": "103:2169",
+    "m390D": "103:3232"
+   },
+   "mergedFrom": "Setup › Message templates",
+   "mergedBy": "D-329"
+  },
+  "Setup › Message templates › Submit a template (/app/settings/whatsapp-templates/new)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "533:5445",
+    "d1280D": "533:5690"
+   }
+  },
+  "Setup › SAML single sign-on (/app/settings/sso)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "509:3035",
+    "d1280D": "509:3246"
+   }
+  },
+  "Setup › Security & governance": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "101:1448",
+    "m390": "102:1973",
+    "d1280D": "103:2392",
+    "m390D": "103:3381",
+    "d1280": "3906:12274"
+   }
+  },
+  "Setup › Tenant policy": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "101:2716",
+    "m390": "102:2733",
+    "m390D": "103:3857"
+   }
+  },
+  "Setup › Tenant policy › HR policy (/app/hr-policy)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "99:976",
+    "d1280D": "103:3047"
+   }
+  },
+  "Setup › Tenant policy › Tracking settings (/app/movement/settings)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "515:3312",
+    "d1280D": "515:3542"
+   }
+  },
+  "Setup › Users": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "98:595",
+    "d1280D": "3906:12070"
+   }
+  },
+  "Setup › Workforce policy › Attendance permissions": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "98:714",
+    "t834": "101:1862",
+    "m390": "102:2200",
+    "d1280D": "103:2621",
+    "m390D": "103:3532"
+   }
+  },
+  "Setup › Workforce policy › Leave types (/app/leave-types)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "102:2630",
+    "d1280": "99:837",
+    "t834": "101:2577",
+    "d1280D": "103:2959",
+    "m390D": "103:3781"
+   },
+   "mergedFrom": "Setup › Workforce policy › Leave types",
+   "mergedBy": "D-329"
+  },
+  "Setup › Workforce policy › New shift (/app/shifts/new)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "533:4517",
+    "d1280D": "533:4731"
+   }
+  },
+  "Setup › Workforce policy › Shifts": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "101:2105",
+    "m390": "102:2382",
+    "d1280D": "103:2719",
+    "m390D": "103:3627",
+    "d1280": "3906:12550"
+   }
+  },
+  "Setup › Workforce policy › Year calendar (/app/holidays)": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "535:2579",
+    "d1280D": "535:2779"
+   }
+  },
+  "Sheet - Add department (Desktop 1280)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "289:14884",
+    "xD": "289:14914"
+   }
+  },
+  "Sheet - Add department (Mobile 390)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "289:14974",
+    "xD": "289:15006"
+   }
+  },
+  "Sheet - Add department (Tablet 834)": {
+   "wave": "W2",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "289:14944"
+   }
+  },
+  "Sheet - Add designation (Desktop 1280)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "289:15038",
+    "xD": "289:15061"
+   }
+  },
+  "Sheet - Add designation (Mobile 390)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "289:15107",
+    "xD": "289:15132"
+   }
+  },
+  "Sheet - Add designation (Tablet 834)": {
+   "wave": "W2",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "289:15084"
+   }
+  },
+  "Sheet - Employee 360 (Desktop 1280)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "3912:11186",
+    "xD": "3915:9372"
+   }
+  },
+  "Sheet - Employee 360 (Mobile 390)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "3915:9434",
+    "xD": "3915:9541"
+   }
+  },
+  "Sheet - Employee 360 (Tablet 834)": {
+   "wave": "W2",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "3915:9310"
+   }
+  },
+  "Sheet - Invite user (Desktop 1280)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "3917:11231",
+    "xD": "3917:11312"
+   }
+  },
+  "Sheet - Invite user (Mobile 390)": {
+   "wave": "W2",
+   "bands": [
+    "x",
+    "xD"
+   ],
+   "preMoveIds": {
+    "x": "3917:11326",
+    "xD": "3917:11400"
+   }
+  },
+  "Sheet - Invite user (Tablet 834)": {
+   "wave": "W2",
+   "bands": [
+    "x"
+   ],
+   "preMoveIds": {
+    "x": "3917:11298"
+   }
+  },
+  "Sign in": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "41:10",
+    "m390": "41:86",
+    "d1280D": "47:547",
+    "t834": "49:506",
+    "m390D": "50:881"
+   }
+  },
+  "Sign in · INVALID CREDENTIALS": {
+   "wave": "W1",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "41:46",
+    "d1280D": "3905:41824"
+   }
+  },
+  "Sign in · TOO MANY ATTEMPTS": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "41:119",
+    "m390D": "3905:41855"
+   }
+  },
+  "Social inbox": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "66:1407"
+   }
+  },
+  "Splash": {
+   "wave": "W1",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "44:447",
+    "m390D": "3905:41883"
+   }
+  },
+  "Team › Asset custody": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:895",
+    "t834": "93:1231",
+    "d1280D": "93:2432"
+   }
+  },
+  "Team › Asset custody · MANAGER (read-only)": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "567:3482",
+    "d1280D": "567:3790"
+   }
+  },
+  "Team › Attendance register (/app/attendance/register)": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "504:2439",
+    "d1280D": "504:2679"
+   }
+  },
+  "Team › Branches": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "60:434",
+    "d1280D": "63:3491",
+    "m390": "65:1205",
+    "m390D": "66:2143"
+   }
+  },
+  "Team › Branches › Branch detail (/app/branches/:id)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "532:2846",
+    "d1280D": "532:3144",
+    "m390": "4070:9443",
+    "m390D": "4072:10419",
+    "t834": "4072:11363"
+   },
+   "addedBy": "D-368 — m390, m390D and t834 drawn 9-Sep-2026 from the approved desktop composition, using this file's own per-band shells. No t834 dark twin: no tablet frame in this file has one."
+  },
+  "Team › Branches › New branch (/app/branches/new)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "528:2405",
+    "d1280D": "528:2582",
+    "m390": "4072:9484",
+    "m390D": "4072:10105",
+    "t834": "4072:11030"
+   },
+   "addedBy": "D-368 — m390, m390D and t834 drawn 9-Sep-2026 from the approved desktop composition, using this file's own per-band shells. No t834 dark twin: no tablet frame in this file has one."
+  },
+  "Team › Call coaching": {
+   "wave": "W3",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "76:307",
+    "t834": "80:524",
+    "d1280D": "80:909",
+    "m390": "84:1191",
+    "m390D": "86:5120"
+   }
+  },
+  "Team › Call coaching › Call notes & feedback": {
+   "wave": "W3",
+   "bands": [
+    "m390",
+    "m390D",
+    "d1280",
+    "t834",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "m390": "84:1218",
+    "m390D": "86:5147",
+    "d1280": "77:298",
+    "t834": "80:620",
+    "d1280D": "80:978"
+   },
+   "mergedFrom": "Team › Call coaching › Call notes & feedback (FULL SCREEN - no drawer at 390)",
+   "mergedBy": "D-329"
+  },
+  "Team › Call sync health": {
+   "wave": "W3",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "75:443",
+    "t834": "80:443",
+    "d1280D": "80:855",
+    "m390": "84:1139",
+    "m390D": "86:5076"
+   }
+  },
+  "Team › Correction approvals": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:293",
+    "t834": "93:581",
+    "d1280D": "93:2014",
+    "m390": "96:1406",
+    "m390D": "96:1495"
+   }
+  },
+  "Team › Correction approvals · BULK REJECT": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "567:3357",
+    "d1280D": "567:3665"
+   }
+  },
+  "Team › Employees (list)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "119:1936",
+    "t834": "121:1998",
+    "d1280D": "121:2435",
+    "m390": "123:2228",
+    "m390D": "123:2365"
+   }
+  },
+  "Team › Employees › Employee 360": {
+   "wave": "G4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "23:256",
+    "d1280D": "3923:1962"
+   }
+  },
+  "Team › Employees › Import": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "119:2140",
+    "t834": "121:2197",
+    "d1280D": "121:2566",
+    "m390": "123:2453",
+    "m390D": "123:2528"
+   }
+  },
+  "Team › Employees › New employee": {
+   "wave": "G4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "21:192",
+    "d1280D": "3923:1901"
+   }
+  },
+  "Team › Leave approvals": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:413",
+    "t834": "93:709",
+    "d1280D": "93:2096",
+    "m390": "96:1545",
+    "m390D": "96:1630"
+   }
+  },
+  "Team › Leave balances": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:535",
+    "t834": "93:839",
+    "d1280D": "93:2182"
+   }
+  },
+  "Team › Live map": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:739",
+    "t834": "93:1059",
+    "d1280D": "93:2329"
+   }
+  },
+  "Team › Organisation (/app/org - owner landing)": {
+   "wave": "W5",
+   "bands": [
+    "m390",
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "102:1572",
+    "d1280": "97:3",
+    "t834": "101:787",
+    "d1280D": "103:2021",
+    "m390D": "103:3108"
+   },
+   "mergedFrom": "Team › Organisation",
+   "mergedBy": "D-329"
+  },
+  "Team › Organisation · EMPTY (no employees yet)": {
+   "wave": "W5",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "577:5331",
+    "d1280D": "577:5511"
+   }
+  },
+  "Team › Trip approvals": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:626",
+    "t834": "93:938",
+    "d1280D": "93:2251",
+    "m390": "96:1679",
+    "m390D": "96:1759"
+   }
+  },
+  "Team › Trip approvals · REJECT CONFIRM": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "563:3171",
+    "d1280D": "563:3273"
+   }
+  },
+  "Team › Trip history": {
+   "wave": "W4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "92:799",
+    "t834": "93:1127",
+    "d1280D": "93:2367"
+   }
+  },
+  "Today › Correction request (/app/attendance/corrections/:id)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "503:2412",
+    "m390D": "503:2530"
+   }
+  },
+  "Today › Leave balance (/app/leave/balance)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "535:2979",
+    "m390D": "535:3060"
+   }
+  },
+  "Today › Leave request detail": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:521",
+    "m390D": "93:1870"
+   }
+  },
+  "Today › Leave request detail · REJECTED": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "554:16840",
+    "m390D": "554:16898"
+   }
+  },
+  "Today › My assets": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:688",
+    "m390D": "93:1980"
+   }
+  },
+  "Today › My attendance": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:138",
+    "m390D": "93:1563"
+   }
+  },
+  "Today › My corrections": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:320",
+    "m390D": "93:1730"
+   }
+  },
+  "Today › My leave": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:440",
+    "m390D": "93:1813"
+   }
+  },
+  "Today › My payslips": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:643",
+    "m390D": "93:1950"
+   }
+  },
+  "Today › My payslips · DOWNLOADING": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "404:1652",
+    "m390D": "404:1729"
+   }
+  },
+  "Today › My trips": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:570",
+    "m390D": "93:1901"
+   }
+  },
+  "Today › Punch · DAY ENDED": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:259",
+    "m390D": "93:1509"
+   }
+  },
+  "Today › Punch · LATE WITH FINE": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:310",
+    "m390D": "93:1539"
+   }
+  },
+  "Today › Punch · LOCATION BLOCKED (deniedForever)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:177",
+    "m390D": "93:1461"
+   }
+  },
+  "Today › Punch · NOT PUNCHED IN (default)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:3",
+    "m390D": "93:1355"
+   }
+  },
+  "Today › Punch · ON BREAK": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:92",
+    "m390D": "93:1410"
+   }
+  },
+  "Today › Punch · OUTSIDE GEOFENCE": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:138",
+    "m390D": "93:1439"
+   }
+  },
+  "Today › Punch · RATE LIMITED (cooldown)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "551:2901",
+    "m390D": "551:3000"
+   }
+  },
+  "Today › Punch · SAVED OFFLINE (queued, not confirmed)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:219",
+    "m390D": "93:1486"
+   }
+  },
+  "Today › Punch · WORKING": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "88:44",
+    "m390D": "93:1380"
+   }
+  },
+  "Today › Punch · WORKING · AFTER SHIFT END (punch out closes the day)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "117:1582",
+    "m390D": "117:1616"
+   }
+  },
+  "Today › Request a correction (MODAL over My attendance)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "90:377",
+    "m390D": "93:1766"
+   }
+  },
+  "Today › Trip detail (/app/movement/:id)": {
+   "wave": "W4",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "505:2548",
+    "m390D": "505:2672"
+   }
+  },
+  "Work › Broadcasts": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "58:531",
+    "m390": "65:1277",
+    "d1280D": "66:1876",
+    "m390D": "66:2194"
+   }
+  },
+  "Work › Leads": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "51:10",
+    "m390": "63:536",
+    "t834": "63:2538",
+    "d1280D": "63:2935",
+    "m390D": "63:3539"
+   }
+  },
+  "Work › Leads › Consent (/app/leads/:id/consent)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "532:3442",
+    "d1280D": "532:3839",
+    "m390": "4072:9801",
+    "m390D": "4072:10692",
+    "t834": "4072:11645"
+   },
+   "addedBy": "D-368 — m390, m390D and t834 drawn 9-Sep-2026 from the approved desktop composition, using this file's own per-band shells. No t834 dark twin: no tablet frame in this file has one."
+  },
+  "Work › Leads › Conversation": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "56:176",
+    "d1280D": "63:3262"
+   }
+  },
+  "Work › Leads › Conversation - states (spec)": {
+   "wave": "W2",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "288:16316"
+   }
+  },
+  "Work › Leads › Conversation · DARK - states (spec)": {
+   "wave": "W2",
+   "bands": [
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280D": "288:16420"
+   }
+  },
+  "Work › Leads › Customer 360": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D"
+   ],
+   "preMoveIds": {
+    "d1280": "55:316",
+    "d1280D": "63:3146"
+   }
+  },
+  "Work › Leads › New lead (/app/leads/new)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "529:2611",
+    "d1280D": "529:2976",
+    "m390": "4076:10156",
+    "m390D": "4076:10484",
+    "t834": "4076:10812"
+   },
+   "addedBy": "D-368 — m390, m390D and t834 drawn 9-Sep-2026. This family was MISSED in the first pass: D-363 named three desktop-only W2 families and there were four. Same method as the other three."
+  },
+  "Work › Pipeline (board becomes a stage list)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "t834",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "54:47",
+    "t834": "63:2653",
+    "d1280D": "63:3029",
+    "m390": "63:613",
+    "m390D": "66:2012"
+   },
+   "mergedFrom": "Work › Pipeline",
+   "mergedBy": "D-329"
+  },
+  "Work › Sales overview": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "56:357",
+    "d1280D": "63:3329",
+    "m390": "288:15824",
+    "m390D": "288:16142"
+   }
+  },
+  "Work › Social inbox (list is the screen)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "58:306",
+    "d1280D": "63:3377",
+    "m390": "67:1874",
+    "m390D": "67:1990"
+   },
+   "mergedFrom": "Work › Social inbox",
+   "mergedBy": "D-329"
+  },
+  "Work › Tasks": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D",
+    "t834"
+   ],
+   "preMoveIds": {
+    "d1280": "55:85",
+    "m390": "65:1060",
+    "t834": "66:1145",
+    "d1280D": "66:1792",
+    "m390D": "66:2056"
+   }
+  },
+  "register · DESTRUCTIVE DIALOG over scrim": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "25:904"
+   }
+  },
+  "register · EMPTY state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "25:512"
+   }
+  },
+  "register · ERROR state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:1145"
+   }
+  },
+  "register · LOADING state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:757"
+   }
+  },
+  "register · OFFLINE state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:1341"
+   }
+  },
+  "register · SKELETON state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:951"
+   }
+  },
+  "register · SUCCESS state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:1733"
+   }
+  },
+  "register · TIMEOUT state": {
+   "wave": "G4",
+   "bands": [
+    "d1280"
+   ],
+   "preMoveIds": {
+    "d1280": "29:1537"
+   }
+  },
+  "Team › Attendance register": {
+   "wave": "G4",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "18:10",
+    "m390": "20:133",
+    "d1280D": "24:286",
+    "m390D": "3923:44390"
+   }
+  },
+  "Team › Departments": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "60:656",
+    "d1280D": "66:1931",
+    "m390": "67:1941",
+    "m390D": "67:2042"
+   }
+  },
+  "Departments": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "66:1690"
+   }
+  },
+  "Team › Departments - Row menus": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "289:15157",
+    "d1280D": "289:16033",
+    "m390": "289:18241",
+    "m390D": "289:18699"
+   },
+   "mergedFrom": "Team › Org structure - Row menus + Team › Org structure (segmented, not stacked) - Row menus",
+   "mergedBy": "D-345"
+  },
+  "Departments - Row menus": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "289:16833"
+   }
+  },
+  "Team › Departments - Deactivate confirm": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "289:15483",
+    "d1280D": "289:16361",
+    "m390": "289:18443",
+    "m390D": "289:18901"
+   },
+   "mergedFrom": "Team › Org structure - Deactivate confirm + Team › Org structure (segmented, not stacked) - Deactivate confirm",
+   "mergedBy": "D-345"
+  },
+  "Departments - Deactivate confirm": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "289:17313"
+   }
+  },
+  "Team › Departments - Deactivation blocked (409)": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "289:15718",
+    "d1280D": "289:16596",
+    "m390": "289:18570",
+    "m390D": "289:19028"
+   },
+   "mergedFrom": "Team › Org structure - Deactivation blocked (409) + Team › Org structure (segmented, not stacked) - Deactivation blocked (409)",
+   "mergedBy": "D-345"
+  },
+  "Departments - Deactivation blocked (409)": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "289:17666"
+   }
+  },
+  "Team › Designations": {
+   "wave": "W2",
+   "bands": [
+    "d1280",
+    "d1280D",
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "d1280": "4034:148",
+    "d1280D": "4036:148",
+    "m390": "289:13865",
+    "m390D": "289:14674"
+   },
+   "addedBy": "D-345 (d1280/d1280D are NEW frames; m390 bands were the old \"- Designations\" segment variants)"
+  },
+  "Designations": {
+   "wave": "W2",
+   "bands": [
+    "t834"
+   ],
+   "preMoveIds": {
+    "t834": "4036:790"
+   },
+   "addedBy": "D-345 (NEW frame)"
+  },
+  "Team › Designations - Deactivation blocked (409)": {
+   "wave": "W2",
+   "bands": [
+    "m390",
+    "m390D"
+   ],
+   "preMoveIds": {
+    "m390": "289:19157",
+    "m390D": "289:19287"
+   }
+  }
+ }
+}

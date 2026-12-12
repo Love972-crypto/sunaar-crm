@@ -1,0 +1,39 @@
+key  "app-shell-body"                          72, 60 .. 1280, 1000
+key  "nav-active-bar"                          12, 89 .. 15, 109
+key  "nav-rail-surface"                        0, 60 .. 72, 1000
+key  "page-visual-payroll-overview"            100, 89 .. 140, 129
+key  "payroll-overview-body"                   72, 150 .. 1280, 801
+key  "payroll-overview-header"                 72, 60 .. 1280, 150
+key  "payroll-overview-this-month"             100, 216 .. 1252, 405
+text "01-Jul-2026 → 31-Jul-2026"               113, 654 .. 444, 673
+text "01-Jun-2026 → 30-Jun-2026"               113, 726 .. 444, 745
+text "12 employees · ₹4,98,000"                113, 747 .. 407, 764
+text "12 employees · ₹5,12,000"                113, 675 .. 407, 692
+text "12"                                      117, 303 .. 150, 326
+text "Anvatrix"                                56, 17 .. 200, 40
+text "Attendance"                              941, 460 .. 1084, 480
+text "Calculate & finalize this month"         165, 480 .. 437, 510
+text "Divisor & pay rules"                     165, 572 .. 398, 587
+text "Draft"                                   1167, 238 .. 1226, 251
+text "Draft"                                   1171, 667 .. 1230, 680
+text "EMPLOYEES"                               117, 284 .. 217, 299
+text "Employee pay in Compensation"            553, 480 .. 825, 510
+text "Finalized & paid runs"                   553, 572 .. 810, 587
+text "July 2026"                               117, 251 .. 254, 272
+text "NET PAYABLE"                             677, 284 .. 799, 299
+text "O"                                       1243, 19 .. 1257, 38
+text "Open draft run"                          160, 356 .. 370, 371
+text "Overview"                                143, 168 .. 263, 183
+text "Paid"                                    1183, 739 .. 1230, 752
+text "Payroll groups"                          165, 550 .. 365, 570
+text "Payroll"                                 148, 101 .. 260, 118
+text "Payslips & history"                      553, 550 .. 810, 570
+text "Present days & muster"                   941, 482 .. 1198, 497
+text "QUICK ACTIONS"                           104, 421 .. 1252, 437
+text "RECENT PAYROLL RUNS"                     104, 617 .. 1252, 633
+text "Run payroll"                             1135, 102 .. 1235, 117
+text "Run payroll"                             165, 458 .. 322, 478
+text "Set salaries"                            553, 458 .. 724, 478
+text "Setup"                                   331, 168 .. 406, 183
+text "THIS MONTH"                              117, 233 .. 228, 248
+text "₹5,12,000"                               677, 303 .. 823, 326

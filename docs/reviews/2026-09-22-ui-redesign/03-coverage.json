@@ -1,0 +1,1122 @@
+[
+  {
+    "capabilityId": "punch",
+    "summary": "Authoritative daily attendance actions with location, geofence and offline queue boundaries.",
+    "journey": [
+      "Fetch today's server state while acquiring location best-effort.",
+      "Punch in; punch out to break; resume; explicitly confirm End day.",
+      "Refresh on already-applied state or retry after rate limit."
+    ],
+    "criticalStates": [
+      "not_punched_in",
+      "working",
+      "on_break",
+      "day_ended",
+      "queued_not_confirmed",
+      "GPS/permission/setup errors",
+      "429 Retry-After"
+    ],
+    "permissions": [
+      "Employee personas only; owner redirects to organisation.",
+      "Server determines geofence, location integrity and acceptance."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/punch_in_out_page.dart",
+        "line": 250
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 254
+      },
+      {
+        "path": "backend/src/routes/attendance.js",
+        "line": 499
+      }
+    ],
+    "unverified": [
+      "Physical Android/browser location and offline reconciliation not tested.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "my-attendance",
+    "summary": "Personal month history includes attendance and approved leave even without an attendance row.",
+    "journey": [
+      "Choose month.",
+      "Inspect daily punches, work/break/late/overtime and leave.",
+      "Open correction flow where policy permits."
+    ],
+    "criticalStates": [
+      "loading",
+      "empty month",
+      "future/missing day",
+      "approved leave without attendance row",
+      "missing punch out"
+    ],
+    "permissions": [
+      "Own employee data; owner is not an employee."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 49
+      },
+      {
+        "path": "app/lib/models/attendance_month.dart",
+        "line": 165
+      },
+      {
+        "path": "app/lib/models/attendance_month.dart",
+        "line": 191
+      }
+    ],
+    "unverified": [
+      "Timezone and overnight rendering not exercised.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "my-corrections",
+    "summary": "Employee correction requests enforce policy window, all-submission cap and category/timestamp rules.",
+    "journey": [
+      "Choose date, category and requested timestamps.",
+      "Submit with required other-category explanation.",
+      "Track pending, branch review and final applied/rejected outcome."
+    ],
+    "criticalStates": [
+      "pending",
+      "branch_approved",
+      "branch_rejected",
+      "company_rejected",
+      "applied",
+      "cap reached",
+      "duplicate open",
+      "corrections disabled"
+    ],
+    "permissions": [
+      "Own requests; employee role.",
+      "Small requests may auto-apply only under server policy."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/models/correction.dart",
+        "line": 21
+      },
+      {
+        "path": "app/lib/models/correction.dart",
+        "line": 146
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 294
+      },
+      {
+        "path": "backend/test/correctionsPhase4.test.js",
+        "line": 368
+      }
+    ],
+    "unverified": [
+      "Month/window boundaries and auto-apply not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "my-leave",
+    "summary": "Own leave request and history, including different withdrawal and approved cancellation effects.",
+    "journey": [
+      "Select assigned eligible type and dates or single-day AM/PM.",
+      "Server computes chargeable days and validates balance.",
+      "Withdraw pending or confirm cancellation of approved leave."
+    ],
+    "criticalStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "withdrawn",
+      "cancelled",
+      "insufficient balance",
+      "overlap",
+      "FY boundary",
+      "no working days"
+    ],
+    "permissions": [
+      "Employees including admin/manager self; owner cannot file.",
+      "Only requester cancels; approved cancellation recredits under lock."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 68
+      },
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 389
+      },
+      {
+        "path": "backend/src/routes/leave.js",
+        "line": 437
+      },
+      {
+        "path": "backend/src/routes/leave.js",
+        "line": 1108
+      }
+    ],
+    "unverified": [
+      "Request/cancel races and half-day/calendar interaction not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "leave-balance",
+    "summary": "Personal FY balance reflects assignment/accrual and unpaid eligibility rather than a generic allowance.",
+    "journey": [
+      "Read balances for eligible assigned policies.",
+      "Interpret posted/used/available and accrual policy.",
+      "Continue to leave request."
+    ],
+    "criticalStates": [
+      "assigned/unassigned",
+      "monthly zero pending accrual",
+      "earned zero",
+      "unpaid uncapped",
+      "gender eligibility missing"
+    ],
+    "permissions": [
+      "Own employee balances; protected/gender policies obey server eligibility."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/models/leave_balance.dart",
+        "line": 32
+      },
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 312
+      },
+      {
+        "path": "backend/test/leave-requests.test.js",
+        "line": 226
+      }
+    ],
+    "unverified": [
+      "Accrual jobs and actual FY rollover not run.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "my-trips",
+    "summary": "Employee movement requests, consent and Android trip collection readiness.",
+    "journey": [
+      "Submit purpose/time request and wait for decision.",
+      "Grant disclosure/consent and native permissions.",
+      "Start approved on-duty trip, inspect health, reconnect or complete.",
+      "Cancel pending request or revoke consent."
+    ],
+    "criticalStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "cancelled",
+      "never_started",
+      "active",
+      "completed",
+      "force_stopped",
+      "auto_completed",
+      "consent/readiness/degraded states"
+    ],
+    "permissions": [
+      "Own non-owner requests.",
+      "Web reviews/requests; native collection is Android-only."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 207
+      },
+      {
+        "path": "app/lib/pages/app/my_movement_page.dart",
+        "line": 71
+      },
+      {
+        "path": "app/lib/services/movement_tracker.dart",
+        "line": 310
+      },
+      {
+        "path": "app/lib/services/movement_tracker.dart",
+        "line": 400
+      }
+    ],
+    "unverified": [
+      "Native permissions/process-death/logout/drain behavior not exercised.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "my-assets",
+    "summary": "Own custody, lifecycle requests and recovery responses with employee-visible frozen schemas.",
+    "journey": [
+      "Open assignment and acknowledge or dispute handover.",
+      "Request return, repair, incident or replacement.",
+      "Track decision versus actual fulfilment.",
+      "Acknowledge/dispute proposed recovery."
+    ],
+    "criticalStates": [
+      "pending_acknowledgement",
+      "active",
+      "return_pending",
+      "replacement_pending",
+      "closed",
+      "request pending/approved/rejected/fulfilled/cancelled",
+      "recovery proposed/acknowledged/disputed"
+    ],
+    "permissions": [
+      "Own admin/manager/user employee data; owner excluded from self surface.",
+      "Own request inputs retain employee field visibility regardless of wider role."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/my_assets_page.dart",
+        "line": 171
+      },
+      {
+        "path": "app/lib/pages/app/my_assets_page.dart",
+        "line": 745
+      },
+      {
+        "path": "backend/src/services/assets.js",
+        "line": 2257
+      },
+      {
+        "path": "backend/src/services/assets.js",
+        "line": 2558
+      }
+    ],
+    "unverified": [
+      "Attachment privacy and schema-conflict UI not runtime-tested.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "org-overview",
+    "summary": "Read-only people snapshot and login timers with explicit current-day Not yet classification.",
+    "journey": [
+      "Load headcount/today snapshot.",
+      "Inspect shifts, branches and today's login durations.",
+      "Download today's login data."
+    ],
+    "criticalStates": [
+      "loading",
+      "empty organisation",
+      "no branch assigned",
+      "present",
+      "on leave",
+      "not yet",
+      "pending biometrics null/unavailable"
+    ],
+    "permissions": [
+      "Owner/admin tenant scope; manager own branch; basic user denied.",
+      "Active non-owner employees; branch timezone determines today."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/org_overview_page.dart",
+        "line": 120
+      },
+      {
+        "path": "app/lib/pages/app/org_overview_page.dart",
+        "line": 260
+      },
+      {
+        "path": "backend/src/routes/dashboard.js",
+        "line": 151
+      },
+      {
+        "path": "backend/src/routes/dashboard.js",
+        "line": 356
+      }
+    ],
+    "unverified": [
+      "Snapshot/export/timer reconciliation not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "attendance-register",
+    "summary": "Scoped day register with manual time/status adjustments, effective shifts, logs and full-range CSV.",
+    "journey": [
+      "Filter dates/branch/employee.",
+      "Inspect day/log; set or clear punches or effective shift.",
+      "Apply status/bulk adjustments and inspect per-item results.",
+      "Export entire filtered range."
+    ],
+    "criticalStates": [
+      "empty/future day",
+      "FD/HD/A/WO/PL/LWP",
+      "mixed bulk 207",
+      "stale record",
+      "clear punch null",
+      "effective-date shift"
+    ],
+    "permissions": [
+      "Owner/admin/manager can edit within server scope.",
+      "Payroll recomputation remains server-owned."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/attendance_register_page.dart",
+        "line": 146
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 106
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 128
+      },
+      {
+        "path": "backend/src/routes/attendance.js",
+        "line": 3051
+      }
+    ],
+    "unverified": [
+      "Recalculation, CSV and bulk conflict behavior not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "correction-approvals",
+    "summary": "Two-tier attendance correction queue with exact paging, scoped filters, CSV and bulk decisions.",
+    "journey": [
+      "Review pending request/detail and pattern count.",
+      "Branch approve/forward or reject with note.",
+      "Company approve applies attendance atomically or company reject.",
+      "Refresh races and retain mixed bulk outcomes."
+    ],
+    "criticalStates": [
+      "pending",
+      "branch_approved",
+      "branch_rejected",
+      "company_rejected",
+      "applied",
+      "409 stale",
+      "207 mixed"
+    ],
+    "permissions": [
+      "Branch manager scope; company owner/admin approval.",
+      "No self company approval; full filters/count independent of visible page."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 341
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 430
+      },
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 445
+      },
+      {
+        "path": "backend/test/corrections.test.js",
+        "line": 344
+      }
+    ],
+    "unverified": [
+      "Decision races/arrears integration not run.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "leave-approvals",
+    "summary": "Single-tier leave queue excludes self and revalidates balances at decision time.",
+    "journey": [
+      "Filter pending/done queue.",
+      "Read detail and approve or reject with required note.",
+      "Bulk decide with per-request errors and refreshed state."
+    ],
+    "criticalStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "insufficient current balance",
+      "self decision denied",
+      "207 mixed",
+      "stale race"
+    ],
+    "permissions": [
+      "Owner/admin and eligible branch/reporting approvers.",
+      "Self approval forbidden; manager scope server enforced."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 176
+      },
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 364
+      },
+      {
+        "path": "backend/src/routes/leave.js",
+        "line": 923
+      },
+      {
+        "path": "backend/test/leavePhase4.test.js",
+        "line": 328
+      }
+    ],
+    "unverified": [
+      "Concurrent balance deduction and reporting-approver fixtures not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "leave-balances",
+    "summary": "Company/branch summary of active employee-by-policy FY balances.",
+    "journey": [
+      "Select allowed scope and filters.",
+      "Read employee/type balances.",
+      "Open employee context or request detail where exposed."
+    ],
+    "criticalStates": [
+      "empty policy/employee set",
+      "paid/unpaid",
+      "accrual pending",
+      "no branch assigned"
+    ],
+    "permissions": [
+      "Owner/admin scope; manager forced own branch; user denied."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/leave_api.dart",
+        "line": 333
+      },
+      {
+        "path": "backend/test/leave-requests.test.js",
+        "line": 325
+      },
+      {
+        "path": "app/lib/models/leave_balance.dart",
+        "line": 32
+      }
+    ],
+    "unverified": [
+      "Actual balance summary fixture completeness not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "trip-approvals",
+    "summary": "Scoped movement approval queue distinct from execution completion review.",
+    "journey": [
+      "View pending/done exact pages.",
+      "Open request; approve or reject with reason.",
+      "Refresh request decision state."
+    ],
+    "criticalStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "cancelled",
+      "self denied",
+      "branch denied"
+    ],
+    "permissions": [
+      "Owner/admin and manager own branch.",
+      "Self approval forbidden; owner cannot file own trip."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 266
+      },
+      {
+        "path": "app/lib/pages/app/movement_queue_page.dart",
+        "line": 143
+      },
+      {
+        "path": "backend/test/movement.test.js",
+        "line": 133
+      },
+      {
+        "path": "backend/test/movement.test.js",
+        "line": 151
+      }
+    ],
+    "unverified": [
+      "Notifications and queue race behavior not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "live-map",
+    "summary": "Branch-scoped active movement board with independent GPS and route freshness.",
+    "journey": [
+      "Load live sessions and points.",
+      "Select trip and stream/reconcile changes.",
+      "Display delayed/stale/no-GPS and proven route gaps honestly."
+    ],
+    "criticalStates": [
+      "active",
+      "GPS fresh/stale/noGPS",
+      "route live/updating/delayed",
+      "scope changed",
+      "invalid/quarantined points",
+      "cursor continuation"
+    ],
+    "permissions": [
+      "Management server scope; third-party trail access audited.",
+      "Scope changes must clear previous positions."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/state/movement_live_controller.dart",
+        "line": 12
+      },
+      {
+        "path": "app/lib/state/movement_live_controller.dart",
+        "line": 250
+      },
+      {
+        "path": "app/lib/state/movement_live_controller.dart",
+        "line": 752
+      },
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 552
+      }
+    ],
+    "unverified": [
+      "Map provider/rendering, foreground SSE and large paths not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "trip-history",
+    "summary": "Request/latest-session history and full filtered movement CSV.",
+    "journey": [
+      "Filter employee/branch/date/session state.",
+      "Page exact results.",
+      "Open trip/trail or export all matching records."
+    ],
+    "criticalStates": [
+      "never started",
+      "active",
+      "completed",
+      "force_stopped",
+      "auto_completed",
+      "completion review needed",
+      "empty"
+    ],
+    "permissions": [
+      "Management scope; manager branch forced; trail access logged."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 582
+      },
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 616
+      },
+      {
+        "path": "backend/src/routes/movement.js",
+        "line": 2367
+      },
+      {
+        "path": "backend/test/movement_reports.test.js",
+        "line": 177
+      }
+    ],
+    "unverified": [
+      "CSV and retained/expired trail behavior not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "employees",
+    "summary": "Employee directory, invitations/import and role-gated Employee 360 tabs.",
+    "journey": [
+      "Filter active/pending/inactive exact directory.",
+      "Invite identity/org placement, then edit shift/manager/joining date.",
+      "Open stable-tab profile, documents, attendance, leave, assets and permitted compensation/details.",
+      "Resend invite or deactivate/reactivate; import CSV returns partial rows and manual share links."
+    ],
+    "criticalStates": [
+      "active",
+      "pending verification",
+      "inactive",
+      "dirty form",
+      "invite delivery/link",
+      "duplicate",
+      "seat limit",
+      "partial import",
+      "asset clearance warning"
+    ],
+    "permissions": [
+      "Manager scoped read; owner/admin writes.",
+      "Only owner grants admin; admin cannot edit owner; no own-role change/self-deactivation.",
+      "Bank/compensation/statutory writes separately gated."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/user_form_page.dart",
+        "line": 278
+      },
+      {
+        "path": "app/lib/pages/app/user_form_page.dart",
+        "line": 965
+      },
+      {
+        "path": "app/lib/pages/app/user_detail_page.dart",
+        "line": 112
+      },
+      {
+        "path": "app/lib/pages/app/employee_import_page.dart",
+        "line": 95
+      },
+      {
+        "path": "backend/src/routes/users.js",
+        "line": 553
+      }
+    ],
+    "unverified": [
+      "UI/server self-profile implication needs resolution; actual API is manager-tier.",
+      "First-200 org picker truncation and swallowed failures observed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "branches",
+    "summary": "Branch structure, manager/location/geofence/timezone and guarded active lifecycle.",
+    "journey": [
+      "List/filter and inspect employees.",
+      "Create/edit branch and paired coordinates.",
+      "Reassign active employees before deactivation; reactivate."
+    ],
+    "criticalStates": [
+      "active",
+      "inactive",
+      "default branch protected",
+      "branch_has_users",
+      "invalid manager",
+      "unlocated"
+    ],
+    "permissions": [
+      "Manager-tier read; owner/admin write.",
+      "Tenant/branch scope enforced server-side."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/branch_api.dart",
+        "line": 126
+      },
+      {
+        "path": "app/lib/services/branch_api.dart",
+        "line": 175
+      },
+      {
+        "path": "backend/src/routes/branches.js",
+        "line": 291
+      },
+      {
+        "path": "app/lib/models/branch.dart",
+        "line": 18
+      }
+    ],
+    "unverified": [
+      "Map/location form validation and assignment-dependent deactivation not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "asset-custody",
+    "summary": "Inventory, custody, requests, immutable schemas, recoveries, imports and evidence.",
+    "journey": [
+      "Draft/preview/publish type schema.",
+      "Create/import asset; inspect custom register and export labels/CSV.",
+      "Issue atomic batch; return/transfer/replace or repair/retire with revisions.",
+      "Decide requests, fulfil after lifecycle action, propose/decide recoveries."
+    ],
+    "criticalStates": [
+      "schema draft/published/conflict",
+      "stock available/partial/assigned/in_repair/lost/written_off/retired",
+      "custody pending_acknowledgement/active/return_pending/replacement_pending/closed",
+      "request pending/approved/fulfilled",
+      "recovery proposed/acknowledged/disputed/approved/waived",
+      "import previewed/done/undone"
+    ],
+    "permissions": [
+      "Owner/admin writes and schema administration; manager scoped read.",
+      "Manager recovery money/reasons redacted; field/attachment visibility enforced.",
+      "Owner-only recovery acknowledgment override requires reason."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/asset_management_page.dart",
+        "line": 109
+      },
+      {
+        "path": "backend/src/services/assets.js",
+        "line": 1605
+      },
+      {
+        "path": "backend/src/services/assets.js",
+        "line": 1956
+      },
+      {
+        "path": "backend/src/services/assets.js",
+        "line": 2407
+      },
+      {
+        "path": "backend/src/routes/assetImports.js",
+        "line": 599
+      },
+      {
+        "path": "backend/test/assetSchemaDrift.test.js",
+        "line": 321
+      }
+    ],
+    "unverified": [
+      "UI active/non-owner employee eligibility is not enforced by backend loadEmployee; resolve policy.",
+      "Uploads/imports/replacement/FNF integration not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "workforce-policy",
+    "summary": "Shifts, leave policies/effective assignments, holidays and attendance permission overrides.",
+    "journey": [
+      "Configure shift clock/offs/late-fine ladder.",
+      "Create/archive policy and assign employee effective dates.",
+      "Manage company/branch holidays.",
+      "Patch employee attendance permissions singly or in bulk."
+    ],
+    "criticalStates": [
+      "overnight shift",
+      "invalid fine ladder",
+      "assigned resource cannot deactivate",
+      "leave assigned/scheduled/ended/cancelled",
+      "protected COMP_OFF",
+      "history blocks delete",
+      "holiday duplicate",
+      "207 permissions mixed",
+      "migration not ready"
+    ],
+    "permissions": [
+      "Owner/admin policy writes; manager scoped reads.",
+      "Attendance permission endpoints apply branch scope; leave assignment/type writes admin-tier."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/models/shift.dart",
+        "line": 6
+      },
+      {
+        "path": "backend/test/shifts.test.js",
+        "line": 287
+      },
+      {
+        "path": "backend/src/routes/leaveTypes.js",
+        "line": 673
+      },
+      {
+        "path": "backend/src/routes/leaveTypes.js",
+        "line": 1013
+      },
+      {
+        "path": "app/lib/services/holiday_api.dart",
+        "line": 92
+      },
+      {
+        "path": "backend/src/routes/attendancePermissions.js",
+        "line": 172
+      }
+    ],
+    "unverified": [
+      "Accrual workers, effective assignment races and biometric capability not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "org-structure",
+    "summary": "Branch-linked departments and department-linked designation hierarchy.",
+    "journey": [
+      "Create/list/filter department and head.",
+      "Create/list/filter designation and level.",
+      "Edit, reassign employees, deactivate/reactivate."
+    ],
+    "criticalStates": [
+      "active",
+      "inactive",
+      "duplicate scoped name",
+      "invalid parent/head",
+      "department_has_users",
+      "designation_has_users"
+    ],
+    "permissions": [
+      "Manager scoped read; owner/admin writes.",
+      "Parent coherence and active-assignment deactivation guards are server rules."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/department_api.dart",
+        "line": 119
+      },
+      {
+        "path": "app/lib/services/designation_api.dart",
+        "line": 124
+      },
+      {
+        "path": "backend/test/departments.test.js",
+        "line": 217
+      },
+      {
+        "path": "backend/test/designations.test.js",
+        "line": 244
+      }
+    ],
+    "unverified": [
+      "Cascading selector and cross-branch fixtures not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "correction-detail",
+    "summary": "Deep-linked scoped correction record with role/stage-specific decisions.",
+    "journey": [
+      "Resolve ID and ownership/approver access.",
+      "Inspect requested vs recorded timestamps and stage.",
+      "Decide if eligible; handle stale outcome; return to own history or queue."
+    ],
+    "criticalStates": [
+      "loading",
+      "not found/inaccessible",
+      "pending",
+      "branch_approved",
+      "branch_rejected",
+      "company_rejected",
+      "applied",
+      "409 race"
+    ],
+    "permissions": [
+      "Authenticated route still requires backend ownership/scope.",
+      "Company self approval denied."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/attendance_api.dart",
+        "line": 512
+      },
+      {
+        "path": "app/lib/widgets/correction_actions.dart",
+        "line": 39
+      },
+      {
+        "path": "app/lib/widgets/correction_actions.dart",
+        "line": 69
+      },
+      {
+        "path": "backend/test/corrections.test.js",
+        "line": 502
+      }
+    ],
+    "unverified": [
+      "Cold-link/back behavior and decision race not exercised.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "leave-detail",
+    "summary": "Scoped leave request detail with distinct own and approver actions.",
+    "journey": [
+      "Resolve accessible record.",
+      "Own requester withdraws pending or confirms approved cancellation.",
+      "Eligible approver decides pending request with required rejection note."
+    ],
+    "criticalStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "withdrawn",
+      "cancelled",
+      "404 inaccessible",
+      "balance changed"
+    ],
+    "permissions": [
+      "Requester or scoped approver only; no self approval.",
+      "Only requester can cancel own request."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/leave_detail_page.dart",
+        "line": 56
+      },
+      {
+        "path": "app/lib/pages/app/leave_detail_page.dart",
+        "line": 249
+      },
+      {
+        "path": "app/lib/pages/app/leave_detail_page.dart",
+        "line": 251
+      },
+      {
+        "path": "backend/test/leave-requests.test.js",
+        "line": 281
+      }
+    ],
+    "unverified": [
+      "Cold link and concurrent cancellation not tested.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "trip-detail",
+    "summary": "Trip request, execution health, trail and completion review on one scoped record.",
+    "journey": [
+      "Read approval and independent session state.",
+      "Own Android user starts/reconnects/completes if eligible.",
+      "Manager may force stop another active trip or review terminal completion.",
+      "Inspect audited trail."
+    ],
+    "criticalStates": [
+      "request pending/approved/rejected/cancelled",
+      "session never_started/active/terminal",
+      "collector starting/confirmed/degraded",
+      "review needed/reviewed",
+      "conflict/inaccessible"
+    ],
+    "permissions": [
+      "Own start/complete; manager force stop/review requires scope and not self.",
+      "Web cannot start native collection."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/pages/app/movement_detail_page.dart",
+        "line": 261
+      },
+      {
+        "path": "app/lib/pages/app/movement_detail_page.dart",
+        "line": 839
+      },
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 428
+      },
+      {
+        "path": "backend/src/routes/movement.js",
+        "line": 1653
+      }
+    ],
+    "unverified": [
+      "Exact-session native ACK/drain and completion review not exercised.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "tenant-policy",
+    "summary": "Tenant HR defaults plus movement collection/retention/review configuration.",
+    "journey": [
+      "Read resolved policy.",
+      "Edit changed keys; explicitly clear nullable defaults.",
+      "Navigate to shift/payroll-group-specific editors.",
+      "Save movement policy for subsequent session snapshots."
+    ],
+    "criticalStates": [
+      "unset/default",
+      "null off/default/unlimited",
+      "dirty/no-op",
+      "invalid zero/negative",
+      "corrections disabled but backlog open",
+      "current session snapshot unchanged"
+    ],
+    "permissions": [
+      "Owner/admin editor routes/writes; HR policy readable by authenticated employees.",
+      "Movement consent is individual and separate."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/config_api.dart",
+        "line": 31
+      },
+      {
+        "path": "app/lib/services/config_api.dart",
+        "line": 111
+      },
+      {
+        "path": "backend/src/routes/settings.js",
+        "line": 351
+      },
+      {
+        "path": "app/lib/services/movement_api.dart",
+        "line": 642
+      },
+      {
+        "path": "backend/test/movement_session.test.js",
+        "line": 272
+      }
+    ],
+    "unverified": [
+      "Effective engine consumption of every policy combination not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  },
+  {
+    "capabilityId": "workforce-reports",
+    "summary": "Five HR reports with exact paging, bounded dates, complete filtered CSV and honest data grains.",
+    "journey": [
+      "Open report and choose <=62-day valid ordered range.",
+      "Apply supported branch/employee/search/type/status filters.",
+      "Read server totals, navigate exact pages, export all matching rows."
+    ],
+    "criticalStates": [
+      "range too large",
+      "invalid calendar/range",
+      "no branch assigned",
+      "empty/out-of-range page",
+      "OT cost unavailable",
+      "leave full request overlap totals"
+    ],
+    "permissions": [
+      "Owner/admin/manager; manager forced own branch; user denied.",
+      "CSV uses same server filter/scope, not visible rows."
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/services/reports_api.dart",
+        "line": 10
+      },
+      {
+        "path": "app/lib/pages/app/reports/hr_report_scaffold.dart",
+        "line": 415
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 837
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 1024
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 1235
+      },
+      {
+        "path": "backend/test/reports.test.js",
+        "line": 251
+      }
+    ],
+    "unverified": [
+      "OT cost stays null/false despite payroll OT implementation; faithful labels required.",
+      "CSV downloads/actual totals not executed.",
+      "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+    ]
+  }
+]

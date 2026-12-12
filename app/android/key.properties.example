@@ -1,0 +1,7 @@
+# Copy this file to key.properties on the release machine only.
+# Never commit key.properties, passwords, or the keystore.
+# Use forward slashes in Windows absolute paths so Java properties parsing is unambiguous.
+storeFile=C:/secure/anvatrix-upload-keystore.jks
+storePassword=replace-with-owner-managed-store-password
+keyAlias=replace-with-owner-managed-key-alias
+keyPassword=replace-with-owner-managed-key-password

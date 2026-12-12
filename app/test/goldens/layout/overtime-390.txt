@@ -1,0 +1,34 @@
+key  "app-shell-body"                          0, 60 .. 390, 928
+key  "hr-report-card-0"                        16, 722 .. 374, 955
+key  "hr-report-compact-list"                  16, 438 .. 374, 912
+key  "hr-report-totals"                        16, 314 .. 374, 426
+key  "overtime-body"                           0, 128 .. 390, 928
+key  "overtime-header"                         0, 60 .. 390, 128
+key  "page-visual-reports"                     16, 76 .. 56, 116
+text "3"                                       348, 874 .. 361, 893
+text "5.0"                                     29, 393 .. 72, 413
+text "5.0"                                     321, 839 .. 361, 858
+text "Anvatrix"                                56, 17 .. 166, 40
+text "Asha Rao"                                149, 770 .. 255, 789
+text "Attend"                                  5, 974 .. 73, 990
+text "Branch"                                  29, 805 .. 141, 822
+text "Cost"                                    29, 924 .. 141, 941
+text "Days with OT"                            29, 874 .. 141, 908
+text "E001"                                    149, 735 .. 202, 754
+text "Emp code"                                29, 735 .. 141, 752
+text "HQ"                                      149, 805 .. 175, 823
+text "Hours worked past shift end, afte…"      63, 507 .. 357, 697
+text "Live"                                    251, 974 .. 296, 990
+text "More"                                    329, 974 .. 374, 990
+text "Muster"                                  161, 974 .. 229, 990
+text "Name"                                    29, 770 .. 141, 787
+text "O"                                       353, 19 .. 367, 38
+text "OT hours"                                29, 839 .. 141, 856
+text "Overtime here is recorded, not ap…"      63, 451 .. 357, 505
+text "Overtime hours"                          29, 373 .. 194, 389
+text "Overtime hours"                          64, 88 .. 274, 104
+text "Overview"                                78, 966 .. 156, 998
+text "Search employee, code, branch..."        57, 140 .. 361, 161
+text "The cost column is available once…"      55, 241 .. 361, 289
+text "Totals"                                  33, 327 .. 361, 348
+text "—"                                       348, 924 .. 361, 942

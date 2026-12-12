@@ -1,0 +1,984 @@
+{
+ "_note": "Hand-authored. Maps every distinct page widget in docs/programme/route-ledger.json to the Figma frame family that designs it. Figma file 00 bIRI07j8SI8A8AOzCxHGfg. Checked by tools/check-frame-coverage.mjs; the frame inventory is a snapshot refreshed by hand from Figma, because the gate must run without a Figma call. D-345 refreshed the W2 org-structure families in the same change that renamed the frames, which is what this file's header requires: \"Team › Org structure\" became \"Team › Departments\" and \"Team › Org structure (segmented, not stacked) — Designations\" became \"Team › Designations\". DepartmentsPage lost its sharesNote — it is no longer a segment of anything.",
+ "_inventoryAsOf": "2026-09-06",
+ "_figmaFileKey": "bIRI07j8SI8A8AOzCxHGfg",
+ "inventory": {
+  "Pilot (G4)": [
+   "Team › Attendance register",
+   "Team › Employees › New employee",
+   "Team › Employees › Employee 360"
+  ],
+  "W1 — Entry & Core": [
+   "Sign in",
+   "Account › Settings",
+   "Notifications (drawer)",
+   "Splash",
+   "SSO callback · completing",
+   "Create workspace · step 1 of 5 — Company",
+   "First run · step 1 of 4 — Namaste Asha"
+  ],
+  "W2 — CRM & People": [
+   "Work › Leads",
+   "Work › Pipeline",
+   "Work › Tasks",
+   "Work › Leads › Customer 360",
+   "Work › Leads › Conversation",
+   "Work › Sales overview",
+   "Work › Social inbox",
+   "Work › Broadcasts",
+   "Team › Branches",
+   "Team › Departments",
+   "Team › Employees (list)",
+   "Team › Employees › Import",
+   "Sheet — Add department",
+   "Sheet — Add designation",
+   "Team › Designations",
+   "Team › Branches › New branch (/app/branches/new)",
+   "Work › Leads › New lead (/app/leads/new)",
+   "Team › Branches › Branch detail (/app/branches/:id)",
+   "Work › Leads › Consent (/app/leads/:id/consent)"
+  ],
+  "W3 — Communications": [
+   "Insight › Call report",
+   "Team › Call sync health",
+   "Work › Call log (Android only — no web form)",
+   "Team › Call coaching",
+   "Team › Call coaching › Call notes & feedback"
+  ],
+  "W4 — Workforce": [
+   "Today › Punch · NOT PUNCHED IN (default)",
+   "Today › My attendance",
+   "Today › My corrections",
+   "Today › Request a correction (MODAL over My attendance)",
+   "Today › My leave",
+   "Today › Leave request detail",
+   "Today › My trips",
+   "Today › My payslips",
+   "Today › My assets",
+   "Team › Correction approvals",
+   "Team › Leave approvals",
+   "Team › Leave balances",
+   "Team › Trip approvals",
+   "Team › Live map",
+   "Team › Trip history",
+   "Team › Asset custody",
+   "Today › Correction request (/app/attendance/corrections/:id)",
+   "Team › Attendance register (/app/attendance/register)",
+   "Today › Trip detail (/app/movement/:id)",
+   "Setup › Workforce policy › Year calendar (/app/holidays)",
+   "Today › Leave balance (/app/leave/balance)"
+  ],
+  "W5 — Operations & Setup": [
+   "Team › Organisation (/app/org — owner landing)",
+   "Setup › Connections (CRM-gated cards hidden, not disabled)",
+   "Setup › Message templates (statuses are Meta’s, not ours)",
+   "Setup › Imports › Consent import (records consent, never creates it)",
+   "Setup › Automations",
+   "Setup › Security & governance",
+   "Setup › Audit log (append-only)",
+   "Setup › Data-subject requests (DPDP)",
+   "Setup › Workforce policy › Attendance permissions",
+   "Setup › Workforce policy › Shifts",
+   "Setup › CRM configuration › Custom fields",
+   "Setup › Imports › History",
+   "Setup › Workforce policy › Leave types (/app/leave-types)",
+   "Setup › SAML single sign-on (/app/settings/sso)",
+   "Setup › Data export (/app/settings/data-export)",
+   "Setup › Tenant policy › HR policy (/app/hr-policy)",
+   "Setup › Tenant policy › Tracking settings (/app/movement/settings)",
+   "Setup › Connections › Outbound webhooks (/app/settings/webhooks)",
+   "Setup › Connections › Webhook delivery ledger (/app/settings/webhook-deliveries)",
+   "Setup › Connections › Inbound lead webhooks (/app/lead-webhooks)",
+   "Setup › Connections › Website forms (/app/website-forms)",
+   "Setup › Automations › Automation activity (/app/settings/automations/runs)",
+   "Setup › CRM configuration › CRM Settings (/app/crm-settings)",
+   "Setup › CRM configuration › AI agents (/app/settings/ai-agents)",
+   "Setup › CRM configuration › Bounced emails (/app/settings/email-suppression)",
+   "Setup › Connections › WhatsApp Cloud API (/app/settings/whatsapp-connect)",
+   "Setup › Connections › Connect Facebook (/app/social/facebook-connect)",
+   "Setup › Connections › Google Sheets (/app/social/google-sheets-connect)",
+   "Setup › Connections › Webhooks (/app/webhooks)",
+   "Setup › Workforce policy › New shift (/app/shifts/new)",
+   "Setup › Automations › New automation (/app/settings/automations/new)",
+   "Setup › Message templates › Submit a template (/app/settings/whatsapp-templates/new)",
+   "Setup › Imports › Import leads (/app/import)"
+  ],
+  "W6 — Insight & Money": [
+   "Money › Payroll runs",
+   "Money › Payroll run · August 2026 (draft, 2 excluded)",
+   "Money › Payroll run › MARK PAID (irreversible)",
+   "Money › Payroll groups",
+   "Money › Loans, arrears & settlements",
+   "Money › Billing & plans (/app/billing)",
+   "Insight › Reports",
+   "Insight › Working hours",
+   "Insight › Overtime",
+   "Insight › Funnel",
+   "Insight › SLA breach",
+   "Insight › Custom report (builder)",
+   "Insight › Scheduled & shared reports",
+   "Insight › Sales reports (/app/reports/crm)",
+   "Insight › Daily punch (/app/reports/daily-punch)",
+   "Insight › Leave taken (/app/reports/leave-taken)",
+   "Insight › Corrections (/app/reports/corrections)",
+   "Insight › Source performance (/app/reports/source-performance)",
+   "Insight › Agent productivity (/app/reports/agent-productivity)",
+   "Money › Payroll history (/app/payroll/finalized)",
+   "Money › Plan usage (/app/billing/usage)",
+   "Money › WhatsApp usage & cost (/app/billing/wa-usage)",
+   "Insight › Embed dashboards (/app/reports/embed)"
+  ],
+  "W7 — Public & legal": [
+   "Legal document — /privacy (anonymous)",
+   "Legal document — /app/legal/privacy (in shell)",
+   "Landing — /",
+   "Legal document — /grievance (anonymous)"
+  ],
+  "W8 — Public embed": [
+   "Embed — /embed/:token",
+   "Embed — link unavailable"
+  ]
+ },
+ "unrouted": {
+  "Team › Attendance register": "G4 pilot copy of the W4 register frame; the wave frame is the live one",
+  "Notifications (drawer)": "overlay opened from the app bar on every /app route",
+  "Team › Call coaching › Call notes & feedback": "drawer over Team › Call coaching",
+  "Today › Request a correction (MODAL over My attendance)": "modal over Today › My attendance",
+  "Money › Payroll run › MARK PAID (irreversible)": "confirm over Money › Payroll run",
+  "Legal document — /app/legal/privacy (in shell)": "the signed-in shell variant of the legal document template",
+  "Embed — link unavailable": "token-invalid / token-expired state of Embed — /embed/:token"
+ },
+ "coverage": {
+  "AgentProductivityReportPage": {
+   "routes": [
+    "/app/reports/agent-productivity"
+   ],
+   "frame": "Insight › Agent productivity (/app/reports/agent-productivity)",
+   "status": "drawn"
+  },
+  "AiAgentsPage": {
+   "routes": [
+    "/app/settings/ai-agents"
+   ],
+   "frame": "Setup › CRM configuration › AI agents (/app/settings/ai-agents)",
+   "status": "drawn"
+  },
+  "ArrearsPage": {
+   "routes": [
+    "/app/arrears"
+   ],
+   "frame": "Money › Loans, arrears & settlements",
+   "status": "drawn",
+   "sharesNote": "the Arrears tab of the Loans, arrears & settlements screen"
+  },
+  "AssetManagementPage": {
+   "routes": [
+    "/app/assets"
+   ],
+   "frame": "Team › Asset custody",
+   "status": "drawn"
+  },
+  "AttendancePermissionsPage": {
+   "routes": [
+    "/app/attendance/permissions"
+   ],
+   "frame": "Setup › Workforce policy › Attendance permissions",
+   "status": "drawn"
+  },
+  "AttendanceRegisterPage": {
+   "routes": [
+    "/app/attendance/register"
+   ],
+   "frame": "Team › Attendance register (/app/attendance/register)",
+   "status": "drawn"
+  },
+  "AuditLogPage": {
+   "routes": [
+    "/app/settings/audit-log"
+   ],
+   "frame": "Setup › Audit log (append-only)",
+   "status": "drawn"
+  },
+  "AutomationFormPage": {
+   "routes": [
+    "/app/settings/automations/new",
+    "/app/settings/automations/:id/edit"
+   ],
+   "frame": "Setup › Automations › New automation (/app/settings/automations/new)",
+   "status": "drawn"
+  },
+  "AutomationRunsPage": {
+   "routes": [
+    "/app/settings/automations/runs"
+   ],
+   "frame": "Setup › Automations › Automation activity (/app/settings/automations/runs)",
+   "status": "drawn"
+  },
+  "BillingPage": {
+   "routes": [
+    "/app/billing"
+   ],
+   "frame": "Money › Billing & plans (/app/billing)",
+   "status": "drawn"
+  },
+  "BranchDetailPage": {
+   "routes": [
+    "/app/branches/:id"
+   ],
+   "frame": "Team › Branches › Branch detail (/app/branches/:id)",
+   "status": "drawn"
+  },
+  "BranchFormPage": {
+   "routes": [
+    "/app/branches/new",
+    "/app/branches/:id/edit"
+   ],
+   "frame": "Team › Branches › New branch (/app/branches/new)",
+   "status": "drawn"
+  },
+  "BranchesPage": {
+   "routes": [
+    "/app/branches"
+   ],
+   "frame": "Team › Branches",
+   "status": "drawn"
+  },
+  "CallLogsPage": {
+   "routes": [
+    "/app/calls"
+   ],
+   "frame": "Work › Call log (Android only — no web form)",
+   "status": "drawn"
+  },
+  "CallReportPage": {
+   "routes": [
+    "/app/calls/report"
+   ],
+   "frame": "Insight › Call report",
+   "status": "drawn"
+  },
+  "CoachingQueuePage": {
+   "routes": [
+    "/app/calls/coaching-queue"
+   ],
+   "frame": "Team › Call coaching",
+   "status": "drawn"
+  },
+  "ConsentImportPage": {
+   "routes": [
+    "/app/import/consent"
+   ],
+   "frame": "Setup › Imports › Consent import (records consent, never creates it)",
+   "status": "drawn"
+  },
+  "ConsentManagerPage": {
+   "routes": [
+    "/app/leads/:id/consent"
+   ],
+   "frame": "Work › Leads › Consent (/app/leads/:id/consent)",
+   "status": "drawn"
+  },
+  "ConversationPage": {
+   "routes": [
+    "/app/leads/:id/conversation"
+   ],
+   "frame": "Work › Leads › Conversation",
+   "status": "drawn"
+  },
+  "CorrectionDetailPage": {
+   "routes": [
+    "/app/attendance/corrections/:id"
+   ],
+   "frame": "Today › Correction request (/app/attendance/corrections/:id)",
+   "status": "drawn"
+  },
+  "CorrectionReportPage": {
+   "routes": [
+    "/app/reports/corrections"
+   ],
+   "frame": "Insight › Corrections (/app/reports/corrections)",
+   "status": "drawn"
+  },
+  "CrmReportsPage": {
+   "routes": [
+    "/app/reports/crm"
+   ],
+   "frame": "Insight › Sales reports (/app/reports/crm)",
+   "status": "drawn"
+  },
+  "CrmSettingsPage": {
+   "routes": [
+    "/app/crm-settings"
+   ],
+   "frame": "Setup › CRM configuration › CRM Settings (/app/crm-settings)",
+   "status": "drawn"
+  },
+  "CustomFieldsPage": {
+   "routes": [
+    "/app/settings/custom-fields"
+   ],
+   "frame": "Setup › CRM configuration › Custom fields",
+   "status": "drawn"
+  },
+  "CustomReportsPage": {
+   "routes": [
+    "/app/reports/custom"
+   ],
+   "frame": "Insight › Custom report (builder)",
+   "status": "drawn"
+  },
+  "CustomerDetailPage": {
+   "routes": [
+    "/app/leads/:id"
+   ],
+   "frame": "Work › Leads › Customer 360",
+   "status": "drawn"
+  },
+  "DailyPunchReportPage": {
+   "routes": [
+    "/app/reports/daily-punch"
+   ],
+   "frame": "Insight › Daily punch (/app/reports/daily-punch)",
+   "status": "drawn"
+  },
+  "DashboardPage": {
+   "routes": [
+    "/app/dashboard"
+   ],
+   "frame": "Work › Sales overview",
+   "status": "drawn",
+   "sharesNote": "the /app/dashboard sales overview; /app/org has its own Team › Overview frame"
+  },
+  "DataExportPage": {
+   "routes": [
+    "/app/settings/data-export"
+   ],
+   "frame": "Setup › Data export (/app/settings/data-export)",
+   "status": "drawn"
+  },
+  "DepartmentsPage": {
+   "routes": [
+    "/app/departments",
+    "/app/departments/new"
+   ],
+   "frame": "Team › Departments",
+   "status": "drawn",
+   "alsoFrames": [
+    "Sheet — Add department"
+   ],
+   "note": "`/new` mounts this LIST with the add sheet over it, not a page of its own (router.dart, `D-371`). The sheet's frame is carried here in alsoFrames; `DepartmentFormPage` no longer exists as a routed page widget. Recorded 12-Sep-2026 after regenerating the ledger, which is what surfaced the drift."
+  },
+  "DesignationsPage": {
+   "routes": [
+    "/app/designations",
+    "/app/designations/new"
+   ],
+   "frame": "Team › Designations",
+   "status": "drawn",
+   "alsoFrames": [
+    "Sheet — Add designation"
+   ],
+   "note": "`/new` mounts this LIST with the add sheet over it, not a page of its own (router.dart, `D-371`). The sheet's frame is carried here in alsoFrames; `DesignationFormPage` no longer exists as a routed page widget. Recorded 12-Sep-2026 after regenerating the ledger, which is what surfaced the drift."
+  },
+  "DpaPage": {
+   "routes": [
+    "/dpa",
+    "/app/legal/dpa"
+   ],
+   "frame": "Legal document — /privacy (anonymous)",
+   "status": "drawn",
+   "sharesNote": "same LegalDocumentPage template as PrivacyPage; only the body copy differs",
+   "alsoFrames": [
+    "Legal document — /app/legal/privacy (in shell)"
+   ]
+  },
+  "DpdpDsrPage": {
+   "routes": [
+    "/app/settings/dpdp"
+   ],
+   "frame": "Setup › Data-subject requests (DPDP)",
+   "status": "drawn"
+  },
+  "EmailSuppressionPage": {
+   "routes": [
+    "/app/settings/email-suppression"
+   ],
+   "frame": "Setup › CRM configuration › Bounced emails (/app/settings/email-suppression)",
+   "status": "drawn"
+  },
+  "EmbedManagerPage": {
+   "routes": [
+    "/app/reports/embed"
+   ],
+   "frame": "Insight › Embed dashboards (/app/reports/embed)",
+   "status": "drawn"
+  },
+  "EmbedViewPage": {
+   "routes": [
+    "/embed/:token"
+   ],
+   "frame": "Embed — /embed/:token",
+   "status": "drawn"
+  },
+  "EmployeeImportPage": {
+   "routes": [
+    "/app/users/import"
+   ],
+   "frame": "Team › Employees › Import",
+   "status": "drawn"
+  },
+  "FacebookConnectPage": {
+   "routes": [
+    "/app/social/facebook-connect",
+    "/app/social/instagram-connect"
+   ],
+   "frame": "Setup › Connections › Connect Facebook (/app/social/facebook-connect)",
+   "status": "drawn"
+  },
+  "FinalizedPayrollPage": {
+   "routes": [
+    "/app/payroll/finalized"
+   ],
+   "frame": "Money › Payroll history (/app/payroll/finalized)",
+   "status": "drawn"
+  },
+  "FnfSettlementPage": {
+   "routes": [
+    "/app/fnf"
+   ],
+   "frame": "Money › Loans, arrears & settlements",
+   "status": "drawn",
+   "sharesNote": "the Full & final tab of the Loans, arrears & settlements screen"
+  },
+  "FunnelReportPage": {
+   "routes": [
+    "/app/reports/funnel"
+   ],
+   "frame": "Insight › Funnel",
+   "status": "drawn"
+  },
+  "GoogleSheetsConnectPage": {
+   "routes": [
+    "/app/social/google-sheets-connect"
+   ],
+   "frame": "Setup › Connections › Google Sheets (/app/social/google-sheets-connect)",
+   "status": "drawn"
+  },
+  "GrievancePage": {
+   "routes": [
+    "/grievance",
+    "/app/legal/grievance"
+   ],
+   "frame": "Legal document — /grievance (anonymous)",
+   "status": "drawn",
+   "alsoFrames": [
+    "Legal document — /app/legal/privacy (in shell)"
+   ]
+  },
+  "HolidayCalendarPage": {
+   "routes": [
+    "/app/holidays"
+   ],
+   "frame": "Setup › Workforce policy › Year calendar (/app/holidays)",
+   "status": "drawn"
+  },
+  "HrPolicyPage": {
+   "routes": [
+    "/app/hr-policy"
+   ],
+   "frame": "Setup › Tenant policy › HR policy (/app/hr-policy)",
+   "status": "drawn"
+  },
+  "ImportHistoryPage": {
+   "routes": [
+    "/app/imports"
+   ],
+   "frame": "Setup › Imports › History",
+   "status": "drawn"
+  },
+  "ImportWizardPage": {
+   "routes": [
+    "/app/import"
+   ],
+   "frame": "Setup › Imports › Import leads (/app/import)",
+   "status": "drawn"
+  },
+  "IntegrationsPage": {
+   "routes": [
+    "/app/integrations"
+   ],
+   "frame": "Setup › Connections (CRM-gated cards hidden, not disabled)",
+   "status": "drawn"
+  },
+  "LandingPage": {
+   "routes": [
+    "/"
+   ],
+   "frame": "Landing — /",
+   "status": "drawn"
+  },
+  "LeadFormPage": {
+   "routes": [
+    "/app/leads/new",
+    "/app/leads/:id/edit"
+   ],
+   "frame": "Work › Leads › New lead (/app/leads/new)",
+   "status": "drawn"
+  },
+  "LeadInboxPage": {
+   "routes": [
+    "/app"
+   ],
+   "frame": "Work › Leads",
+   "status": "drawn"
+  },
+  "LeadWebhooksPage": {
+   "routes": [
+    "/app/lead-webhooks"
+   ],
+   "frame": "Setup › Connections › Inbound lead webhooks (/app/lead-webhooks)",
+   "status": "drawn"
+  },
+  "LeaveApprovalPage": {
+   "routes": [
+    "/app/leave/queue"
+   ],
+   "frame": "Team › Leave approvals",
+   "status": "drawn"
+  },
+  "LeaveBalancePage": {
+   "routes": [
+    "/app/leave/balance"
+   ],
+   "frame": "Today › Leave balance (/app/leave/balance)",
+   "status": "drawn"
+  },
+  "LeaveBalanceSummaryPage": {
+   "routes": [
+    "/app/leave/balance-summary"
+   ],
+   "frame": "Team › Leave balances",
+   "status": "drawn"
+  },
+  "LeaveDetailPage": {
+   "routes": [
+    "/app/leave/:id"
+   ],
+   "frame": "Today › Leave request detail",
+   "status": "drawn"
+  },
+  "LeaveHistoryPage": {
+   "routes": [
+    "/app/leave/history"
+   ],
+   "frame": "Today › My leave",
+   "status": "drawn"
+  },
+  "LeaveTakenReportPage": {
+   "routes": [
+    "/app/reports/leave-taken"
+   ],
+   "frame": "Insight › Leave taken (/app/reports/leave-taken)",
+   "status": "drawn"
+  },
+  "LeaveTypesPage": {
+   "routes": [
+    "/app/leave-types"
+   ],
+   "frame": "Setup › Workforce policy › Leave types (/app/leave-types)",
+   "status": "drawn"
+  },
+  "LoanAdvancePage": {
+   "routes": [
+    "/app/loan-advance"
+   ],
+   "frame": "Money › Loans, arrears & settlements",
+   "status": "drawn"
+  },
+  "LoginPage": {
+   "routes": [
+    "/login"
+   ],
+   "frame": "Sign in",
+   "status": "drawn"
+  },
+  "MovementDetailPage": {
+   "routes": [
+    "/app/movement/:id"
+   ],
+   "frame": "Today › Trip detail (/app/movement/:id)",
+   "status": "drawn"
+  },
+  "MovementHistoryPage": {
+   "routes": [
+    "/app/movement/history"
+   ],
+   "frame": "Team › Trip history",
+   "status": "drawn"
+  },
+  "MovementLivePage": {
+   "routes": [
+    "/app/movement/live"
+   ],
+   "frame": "Team › Live map",
+   "status": "drawn"
+  },
+  "MovementQueuePage": {
+   "routes": [
+    "/app/movement/queue"
+   ],
+   "frame": "Team › Trip approvals",
+   "status": "drawn"
+  },
+  "MovementSettingsPage": {
+   "routes": [
+    "/app/movement/settings"
+   ],
+   "frame": "Setup › Tenant policy › Tracking settings (/app/movement/settings)",
+   "status": "drawn"
+  },
+  "MyAssetsPage": {
+   "routes": [
+    "/app/my-assets"
+   ],
+   "frame": "Today › My assets",
+   "status": "drawn"
+  },
+  "MyAttendancePage": {
+   "routes": [
+    "/app/attendance/history"
+   ],
+   "frame": "Today › My attendance",
+   "status": "drawn"
+  },
+  "MyCorrectionsHistoryPage": {
+   "routes": [
+    "/app/attendance/corrections"
+   ],
+   "frame": "Today › My corrections",
+   "status": "drawn"
+  },
+  "MyMovementPage": {
+   "routes": [
+    "/app/movement/my"
+   ],
+   "frame": "Today › My trips",
+   "status": "drawn"
+  },
+  "MyPayslipsPage": {
+   "routes": [
+    "/app/my-payslips"
+   ],
+   "frame": "Today › My payslips",
+   "status": "drawn"
+  },
+  "OnboardingTourPage": {
+   "routes": [
+    "/app/onboarding"
+   ],
+   "frame": "First run · step 1 of 4 — Namaste Asha",
+   "status": "drawn"
+  },
+  "OrgOverviewPage": {
+   "routes": [
+    "/app/org"
+   ],
+   "frame": "Team › Organisation (/app/org — owner landing)",
+   "status": "drawn"
+  },
+  "OvertimeReportPage": {
+   "routes": [
+    "/app/reports/overtime"
+   ],
+   "frame": "Insight › Overtime",
+   "status": "drawn"
+  },
+  "PayrollGroupsPage": {
+   "routes": [
+    "/app/payroll-groups"
+   ],
+   "frame": "Money › Payroll groups",
+   "status": "drawn"
+  },
+  "PayrollOverviewPage": {
+   "routes": [
+    "/app/payroll"
+   ],
+   "frame": "Money › Payroll runs",
+   "status": "drawn"
+  },
+  "PendingCorrectionsQueuePage": {
+   "routes": [
+    "/app/attendance/corrections/queue"
+   ],
+   "frame": "Team › Correction approvals",
+   "status": "drawn"
+  },
+  "PipelinePage": {
+   "routes": [
+    "/app/pipeline"
+   ],
+   "frame": "Work › Pipeline",
+   "status": "drawn"
+  },
+  "PrivacyPage": {
+   "routes": [
+    "/privacy",
+    "/app/legal/privacy"
+   ],
+   "frame": "Legal document — /privacy (anonymous)",
+   "status": "drawn",
+   "alsoFrames": [
+    "Legal document — /app/legal/privacy (in shell)"
+   ]
+  },
+  "ProcessPayrollPage": {
+   "routes": [
+    "/app/payroll"
+   ],
+   "frame": "Money › Payroll run · August 2026 (draft, 2 excluded)",
+   "status": "drawn"
+  },
+  "PunchInOutPage": {
+   "routes": [
+    "/app/attendance"
+   ],
+   "frame": "Today › Punch · NOT PUNCHED IN (default)",
+   "status": "drawn"
+  },
+  "ReportSchedulesPage": {
+   "routes": [
+    "/app/reports/schedules"
+   ],
+   "frame": "Insight › Scheduled & shared reports",
+   "status": "drawn"
+  },
+  "ReportsPage": {
+   "routes": [
+    "/app/reports"
+   ],
+   "frame": "Insight › Reports",
+   "status": "drawn"
+  },
+  "SecurityPage": {
+   "routes": [
+    "/security",
+    "/app/legal/security"
+   ],
+   "frame": "Legal document — /privacy (anonymous)",
+   "status": "drawn",
+   "sharesNote": "same LegalDocumentPage template as PrivacyPage; only the body copy differs",
+   "alsoFrames": [
+    "Legal document — /app/legal/privacy (in shell)"
+   ]
+  },
+  "SecuritySettingsPage": {
+   "routes": [
+    "/app/settings/security"
+   ],
+   "frame": "Setup › Security & governance",
+   "status": "drawn"
+  },
+  "SettingsPage": {
+   "routes": [
+    "/app/settings"
+   ],
+   "frame": "Account › Settings",
+   "status": "drawn"
+  },
+  "ShiftFormPage": {
+   "routes": [
+    "/app/shifts/new"
+   ],
+   "frame": "Setup › Workforce policy › New shift (/app/shifts/new)",
+   "status": "drawn"
+  },
+  "ShiftsPage": {
+   "routes": [
+    "/app/shifts"
+   ],
+   "frame": "Setup › Workforce policy › Shifts",
+   "status": "drawn"
+  },
+  "SignupWizardPage": {
+   "routes": [
+    "/signup/wizard"
+   ],
+   "frame": "Create workspace · step 1 of 5 — Company",
+   "status": "drawn"
+  },
+  "SlaBreachReportPage": {
+   "routes": [
+    "/app/reports/sla-breach"
+   ],
+   "frame": "Insight › SLA breach",
+   "status": "drawn"
+  },
+  "SocialInboxPage": {
+   "routes": [
+    "/app/social/inbox"
+   ],
+   "frame": "Work › Social inbox",
+   "status": "drawn"
+  },
+  "SourcePerformancePage": {
+   "routes": [
+    "/app/reports/source-performance"
+   ],
+   "frame": "Insight › Source performance (/app/reports/source-performance)",
+   "status": "drawn"
+  },
+  "SplashPage": {
+   "routes": [
+    "/splash"
+   ],
+   "frame": "Splash",
+   "status": "drawn"
+  },
+  "SsoCallbackPage": {
+   "routes": [
+    "/sso/callback"
+   ],
+   "frame": "SSO callback · completing",
+   "status": "drawn"
+  },
+  "SsoConfigPage": {
+   "routes": [
+    "/app/settings/sso"
+   ],
+   "frame": "Setup › SAML single sign-on (/app/settings/sso)",
+   "status": "drawn"
+  },
+  "SubmitTemplatePage": {
+   "routes": [
+    "/app/settings/whatsapp-templates/new"
+   ],
+   "frame": "Setup › Message templates › Submit a template (/app/settings/whatsapp-templates/new)",
+   "status": "drawn"
+  },
+  "SyncHealthPage": {
+   "routes": [
+    "/app/calls/sync-health"
+   ],
+   "frame": "Team › Call sync health",
+   "status": "drawn"
+  },
+  "TasksPage": {
+   "routes": [
+    "/app/tasks"
+   ],
+   "frame": "Work › Tasks",
+   "status": "drawn"
+  },
+  "TemplateManagementPage": {
+   "routes": [
+    "/app/settings/whatsapp-templates"
+   ],
+   "frame": "Setup › Message templates (statuses are Meta’s, not ours)",
+   "status": "drawn"
+  },
+  "TermsPage": {
+   "routes": [
+    "/terms",
+    "/app/legal/terms"
+   ],
+   "frame": "Legal document — /privacy (anonymous)",
+   "status": "drawn",
+   "sharesNote": "same LegalDocumentPage template as PrivacyPage; only the body copy differs",
+   "alsoFrames": [
+    "Legal document — /app/legal/privacy (in shell)"
+   ]
+  },
+  "UsagePage": {
+   "routes": [
+    "/app/billing/usage"
+   ],
+   "frame": "Money › Plan usage (/app/billing/usage)",
+   "status": "drawn"
+  },
+  "UserDetailPage": {
+   "routes": [
+    "/app/users/:id"
+   ],
+   "frame": "Team › Employees › Employee 360",
+   "status": "drawn"
+  },
+  "UserFormPage": {
+   "routes": [
+    "/app/users/new"
+   ],
+   "frame": "Team › Employees › New employee",
+   "status": "drawn"
+  },
+  "UsersPage": {
+   "routes": [
+    "/app/users"
+   ],
+   "frame": "Team › Employees (list)",
+   "status": "drawn"
+  },
+  "WaUsagePage": {
+   "routes": [
+    "/app/billing/wa-usage"
+   ],
+   "frame": "Money › WhatsApp usage & cost (/app/billing/wa-usage)",
+   "status": "drawn"
+  },
+  "WebhookDeliveriesPage": {
+   "routes": [
+    "/app/settings/webhook-deliveries"
+   ],
+   "frame": "Setup › Connections › Webhook delivery ledger (/app/settings/webhook-deliveries)",
+   "status": "drawn"
+  },
+  "WebhookSubscriptionsPage": {
+   "routes": [
+    "/app/settings/webhooks"
+   ],
+   "frame": "Setup › Connections › Outbound webhooks (/app/settings/webhooks)",
+   "status": "drawn"
+  },
+  "WebhooksPage": {
+   "routes": [
+    "/app/webhooks"
+   ],
+   "frame": "Setup › Connections › Webhooks (/app/webhooks)",
+   "status": "drawn"
+  },
+  "WebsiteFormsPage": {
+   "routes": [
+    "/app/website-forms"
+   ],
+   "frame": "Setup › Connections › Website forms (/app/website-forms)",
+   "status": "drawn"
+  },
+  "WhatsAppBroadcastPage": {
+   "routes": [
+    "/app/whatsapp-broadcasts"
+   ],
+   "frame": "Work › Broadcasts",
+   "status": "drawn"
+  },
+  "WhatsAppConnectPage": {
+   "routes": [
+    "/app/settings/whatsapp-connect"
+   ],
+   "frame": "Setup › Connections › WhatsApp Cloud API (/app/settings/whatsapp-connect)",
+   "status": "drawn"
+  },
+  "WorkflowBuilderPage": {
+   "routes": [
+    "/app/settings/automations"
+   ],
+   "frame": "Setup › Automations",
+   "status": "drawn"
+  },
+  "WorkingHoursReportPage": {
+   "routes": [
+    "/app/reports/working-hours"
+   ],
+   "frame": "Insight › Working hours",
+   "status": "drawn"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+key  "app-shell-body"                          0, 60 .. 390, 928
+key  "page-visual-process-payroll"             16, 81 .. 56, 121
+key  "process-payroll-body"                    0, 138 .. 390, 1519
+key  "process-payroll-controls"                16, 138 .. 374, 560
+key  "process-payroll-header"                  0, 60 .. 390, 138
+text "01-Jul-2025 → 31-Jul-2025"               76, 449 .. 340, 464
+text "2 employees"                             128, 1486 .. 262, 1503
+text "2"                                       33, 1152 .. 49, 1175
+text "A finalized run can be reopened w…"      63, 645 .. 357, 873
+text "All branches"                            16, 967 .. 169, 985
+text "All branches"                            86, 289 .. 304, 310
+text "All groups"                              86, 381 .. 304, 402
+text "Anvatrix"                                56, 17 .. 166, 40
+text "Attend"                                  5, 974 .. 73, 990
+text "Draft"                                   306, 937 .. 365, 950
+text "E001 · HQ"                               29, 1298 .. 139, 1315
+text "E002 · HQ"                               29, 1408 .. 139, 1425
+text "EMPLOYEES"                               33, 1133 .. 133, 1148
+text "Finalizing can be undone. Marking…"      63, 589 .. 357, 643
+text "Live"                                    251, 974 .. 296, 990
+text "Load run"                                148, 511 .. 268, 526
+text "Monthly Payroll · 01-Jul-2025 → 3…"      16, 902 .. 271, 965
+text "Monthly Payroll"                         86, 197 .. 304, 218
+text "More"                                    329, 974 .. 374, 990
+text "Muster"                                  161, 974 .. 229, 990
+text "NET PAYABLE"                             196, 1133 .. 318, 1148
+text "NET PAYABLE"                             233, 1294 .. 337, 1307
+text "NET PAYABLE"                             233, 1404 .. 337, 1417
+text "O"                                       353, 19 .. 367, 38
+text "Overview"                                78, 966 .. 156, 998
+text "P 28 · A 2 · Leave 1"                    29, 1319 .. 215, 1351
+text "P 28 · A 2 · Leave 1"                    29, 1429 .. 215, 1461
+text "Ramesh Kumar"                            29, 1275 .. 206, 1296
+text "Run payroll"                             64, 93 .. 229, 109
+text "Search employee, code, branch…"          57, 1217 .. 361, 1238
+text "Setup"                                   313, 94 .. 357, 109
+text "Sita Devi"                               29, 1385 .. 162, 1406
+text "Step 5 of 6 · Approve"                   29, 1010 .. 307, 1029
+text "₹24,500"                                 223, 1419 .. 337, 1442
+text "₹25,790"                                 223, 1309 .. 337, 1332
+text "₹50,290"                                 196, 1152 .. 309, 1175

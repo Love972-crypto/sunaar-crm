@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- document body -->
+  <path d="M13 5h14.6L37 14.4V39a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z" fill="#188038"/>
+  <!-- folded top-right corner -->
+  <path d="M27.6 5 37 14.4h-7.4a2 2 0 0 1-2-2V5z" fill="#0B6B2E"/>
+  <!-- white spreadsheet table -->
+  <rect x="15.5" y="20.5" width="17" height="15.5" rx="1.2" fill="#ffffff"/>
+  <!-- solid green header row -->
+  <rect x="15.5" y="20.5" width="17" height="3.6" fill="#188038"/>
+  <!-- horizontal grid lines -->
+  <rect x="15.5" y="27.4" width="17" height="1.0" fill="#34A853"/>
+  <rect x="15.5" y="31.4" width="17" height="1.0" fill="#34A853"/>
+  <!-- vertical grid lines (below the header) -->
+  <rect x="20.8" y="24.1" width="1.0" height="11.9" fill="#34A853"/>
+  <rect x="26.2" y="24.1" width="1.0" height="11.9" fill="#34A853"/>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "note": "Frozen legacy references at programme gate G0. Entries may only be REMOVED (as legacy code retires), never added. See docs/programme/PROHIBITED-UI-SOURCES.md.",
+  "frozenAt": "2026-08-28",
+  "entries": [
+    "27 Aug 2026.md::FinalUIrule",
+    "27 Aug 2026.md::UIUX.md",
+    "docs/FIGMA-DESIGN-SYSTEM-AUDIT-2026-08-27.md::FinalUIrule",
+    "docs/FIGMA-DESIGN-SYSTEM-AUDIT-2026-08-27.md::UIUX.md"
+  ]
+}

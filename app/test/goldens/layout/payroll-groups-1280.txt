@@ -1,0 +1,63 @@
+key  "app-shell-body"                          72, 60 .. 1280, 1600
+key  "nav-active-bar"                          12, 89 .. 15, 109
+key  "nav-rail-surface"                        0, 60 .. 72, 1600
+key  "page-visual-payroll-groups"              100, 84 .. 140, 124
+key  "payroll-groups-body"                     72, 258 .. 1280, 759
+key  "payroll-groups-header"                   72, 60 .. 1280, 258
+text "0"                                       598, 597 .. 612, 617
+text "0"                                       779, 523 .. 793, 543
+text "0"                                       779, 597 .. 793, 617
+text "05-Jan-2026"                             1858, 523 .. 2015, 543
+text "05-Jan-2026"                             1858, 597 .. 2015, 617
+text "1"                                       458, 597 .. 472, 617
+text "1"                                       598, 523 .. 612, 543
+text "1"                                       886, 296 .. 903, 319
+text "12"                                      444, 523 .. 472, 543
+text "13"                                      500, 296 .. 532, 319
+text "2"                                       113, 296 .. 129, 319
+text "ACTION"                                  2136, 462 .. 2199, 477
+text "Active templates"                        135, 271 .. 331, 288
+text "Active"                                  1754, 527 .. 1825, 540
+text "Active"                                  1754, 601 .. 1825, 614
+text "Anvatrix"                                56, 17 .. 200, 40
+text "CREATED"                                 1858, 462 .. 1931, 477
+text "Calendar days"                           817, 523 .. 997, 543
+text "Calendar days"                           817, 597 .. 997, 617
+text "DAILY WAGE BASIS"                        821, 462 .. 989, 477
+text "DEDUCTION HEADS"                         636, 462 .. 793, 477
+text "Direct + branch defaults"                500, 323 .. 770, 339
+text "Disabled"                                1037, 597 .. 1151, 617
+text "Disabled"                                1175, 597 .. 1289, 617
+text "Disabled"                                1313, 523 .. 1427, 543
+text "Disabled"                                1313, 597 .. 1427, 617
+text "Disabled"                                1451, 523 .. 1565, 543
+text "Disabled"                                1451, 597 .. 1565, 617
+text "Disabled"                                1589, 523 .. 1703, 543
+text "Disabled"                                1589, 597 .. 1703, 617
+text "EMPLOYEES"                               378, 462 .. 472, 477
+text "EPF"                                     1041, 462 .. 1073, 477
+text "ESI"                                     1179, 462 .. 1211, 477
+text "Employees assigned"                      522, 271 .. 742, 288
+text "Enabled"                                 1037, 523 .. 1137, 543
+text "Enabled"                                 1175, 523 .. 1275, 543
+text "Factory Workers"                         140, 523 .. 354, 543
+text "GROSS HEADS"                             496, 462 .. 612, 477
+text "GROUP"                                   140, 462 .. 193, 477
+text "It applies from the next run that…"      147, 191 .. 1235, 229
+text "LWF"                                     1451, 462 .. 1483, 477
+text "Moving someone between groups doe…"      147, 153 .. 1235, 189
+text "New group"                               1064, 398 .. 1199, 413
+text "O"                                       1243, 19 .. 1257, 38
+text "Office Staff"                            140, 597 .. 311, 617
+text "PF / ESI / PT / LWF"                     886, 323 .. 1100, 339
+text "PT"                                      1313, 462 .. 1334, 477
+text "Page 1"                                  1049, 674 .. 1124, 692
+text "Payroll groups"                          148, 96 .. 372, 113
+text "STATUS"                                  1731, 462 .. 1794, 477
+text "Search group name..."                    177, 392 .. 1000, 413
+text "TDS"                                     1589, 462 .. 1621, 477
+text "Total pages: 1 | Records: 2"             140, 675 .. 949, 692
+text "UPDATED"                                 2039, 462 .. 2112, 477
+text "With statutory"                          908, 271 .. 1080, 288
+text "—"                                       2039, 523 .. 2053, 543
+text "—"                                       2039, 597 .. 2053, 617

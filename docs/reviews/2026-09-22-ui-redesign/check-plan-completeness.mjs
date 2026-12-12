@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const inventory=JSON.parse(fs.readFileSync(path.join(dir,'application-inventory.json'),'utf8'));
+const plan=fs.readFileSync(path.join(dir,'06-REDESIGN-EXECUTION-PLAN.md'),'utf8');
+const section=plan.split('## 6. Wave plan')[1]?.split('## 7.')[0]??'';
+const primaryCells=section.split('\n').filter(line=>line.startsWith('| **W')).map(line=>line.split('|')[2]).join('\n');
+const ids=[...primaryCells.matchAll(/`([a-z][a-z-]+)`/g)].map(m=>m[1]);
+const expected=inventory.capabilities.map(c=>c.id);
+const missing=expected.filter(id=>!ids.includes(id));
+const duplicate=expected.filter(id=>ids.filter(x=>x===id).length!==1&&!missing.includes(id));
+const unknown=ids.filter(id=>!expected.includes(id));
+console.log(JSON.stringify({expected:expected.length,assigned:ids.length,missing,duplicate,unknown},null,2));
+if(missing.length||duplicate.length||unknown.length)process.exitCode=1;

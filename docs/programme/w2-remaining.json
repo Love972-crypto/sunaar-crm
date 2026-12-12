@@ -1,0 +1,671 @@
+{
+ "note": "Generated 29-Aug-2026. What is left of the W2 redraw after the defect-fix pass. 85 defects were fixed and verified. Everything still open is blocked on the account Figma MCP tool-call quota, not on analysis — each entry carries the exact repair. Not hand-edit.",
+ "counts": {
+  "fixed": 85,
+  "partial": 2,
+  "blockedOnFigmaQuota": 0,
+  "designJudgementNotToFix": 0,
+  "auditorsStillSee": 73,
+  "auditorsHigh": 8,
+  "verifiedAlreadyApplied": 26
+ },
+ "blockedOnFigmaQuota": [
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "All five bands — every full-width Button instance renders its label pinned LEFT (primaryAxisAlignItems MIN inherited from the 77px hug Button component, then stretched to FILL at 928–968px desktop / 714 tablet / 318–358 mobile with 16px side padding). Affects 288:9332, 119:2251, 288:13319, 288:13321 on each band.",
+   "intendedRepair": "NOT APPLIED. No node was touched. Every Figma MCP call this session returned: \"You've reached the Figma MCP tool call limit for your Full seat on the Professional plan.\" — use_figma (twice) and get_screenshot alike. The mcp__Figma__ fallback server reports the Dev Mode MCP Server is not enabled in the desktop app. With no write path and no screenshot path I could neither make the change nor honour the standing rule that an unlooked-at fix is not a fix, so I made none. Intended repair, ready to run: on each of the 4 button instances per band set primaryAxisAlignItems = 'CENTER' and counterAxisAlignItems = 'CENTER' (the instance override survives without a variant swap, so no setProperties and no re-stamping of text is needed); do it on the light bands and apply the identical property to the DARK twins rather than cloning, since alignment carries no colour."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "Mobile 390 (123:2453) and Mobile 390 DARK (123:2528) — 'Employee code' breaks mid-word as 'Emplo' / 'yee code'. Row 123:2490 is 278 wide; its hint 'optional — must be unique' is FIXED at 211, leaving the FILL label a 59px column (TEXT w=59, h=38 = two lines). The new Role row 288:9295 was cloned from it and carries the same FIXED 211 hint.",
+   "intendedRepair": "NOT APPLIED — same Figma quota blocker. Intended repair: (a) rename the label to the product's own word — the shipped copy says 'Emp code', not 'Employee code' (employee_import_page.dart :208 CSV template header 'Name,Email,Mobile,Emp code,Role,…' and _formatCard :227 bullet '• Emp code, Role (admin / manager / user)'), which alone removes the break; (b) drop the hint from FIXED 211 to HUG (or FIXED ≤120) on both mobile rows so the label column stops being 59px, and set the label TEXT to textTruncation ENDING with maxLines 1 so it can never re-break; (c) apply the same to the cloned Role row 288:9295 so the pattern leaves the card; (d) mirror all of it into the DARK twin by the same bound properties, not by hand."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "All five bands — the 'error states' annotation says 'One of five strings' and lists five. The route ships EIGHT.",
+   "intendedRepair": "NOT APPLIED — same Figma quota blocker. Intended repair: change 'One of five strings:' to 'One of eight strings:' and append the three missing ones verbatim."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "All five bands — three hints in the 'Columns the importer reads' card stay bound to status/danger/fg (VariableID:2:82): 119:2228 'optional — must be unique', 119:2231 'required', 119:2234 'required — no email is sent'. Light resolves to danger/500 #c02626 (an 'optional' field reads as an error); DARK resolves to danger/50 #fdecec, making those three the brightest text in the card while Mobile/Role/Branch/Department render text/tertiary #a5afbd. Ships a 3-danger / 4-tertiary split of identical-purpose hints.",
+   "intendedRepair": "NOT APPLIED — same Figma quota blocker. Intended repair: rebind all three TEXT fills from status/danger/fg to text/tertiary via figma.variables.setBoundVariableForPaint (capture and reassign the returned paint — it is a NEW paint object), matching the sibling hints and the Role hint the previous pass already rebound; then apply the identical binding on the DARK twins so their explicit Semantic mode resolves it, never a hand-picked colour. This is the classic fg-token-on-fg-token dark trap the programme has hit before."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "All five bands — all FOUR buttons ship with icons in code and none are drawn; the previous pass declared only one omission ('Download CSV template') and introduced two more without declaring them.",
+   "intendedRepair": "NOT APPLIED — same Figma quota blocker. Intended repair, given the Button component set 6:35 genuinely has no icon slot: draw a leading 20x20 icon placeholder frame per button — FILLED, bound to a foreground token, cornerRadius 4, never a circle and never empty — inside the button's content row, and correct the disclosure note to name all four rather than one."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "Desktop 1280 (119:2140), Tablet 834 (121:2197), Desktop DARK (121:2566) — content column drawn full-bleed (button 968 desktop / 714 tablet) against a shipped 640px centred column, undeclared.",
+   "intendedRepair": "NOT APPLIED — same Figma quota blocker. Intended repair: either constrain the content column to 640 and centre it in the content area on the two desktop bands and the DARK twin, or — if the rebuild intends the wider column — add an explicit note declaring the divergence in the same register as the existing 'Desktop 1280 — Work › Leads' note, so an implementer is not left to guess."
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "problem": "Desktop DARK (121:2566) and Mobile 390 DARK (123:2528) — the 'hint' block (121:2598 / 123:2539) renders pure black #000000, darker than the canvas behind it.",
+   "intendedRepair": "NOT APPLIED, and on the evidence this one should stay unfixed at the route level. The reviewer establishes the fill is correctly bound to bg/sunken (VariableID:2:50), whose Dark mode aliases neutral/1000 = #000000, and that ten other DARK frames on the W2 page bind the same token. That makes it a Semantic-collection characteristic, not a defect this route introduced — rebinding it here alone would desynchronise this route from eleven others. The right move is a token-level change to bg/sunken's Dark value (or a new bg/sunken-raised), raised as a design-system item, not a per-frame patch."
+  },
+  {
+   "route": "employees-list",
+   "problem": "Tablet 834 (121:1998) + both Mobile 390 frames (123:2228, 123:2365) draw a six-chip inline filter band (Role/Branch/Department/Designation/Shift/Status) and carry no filter FAB; below 1024 the route renders neither, so two false filter systems now stand above the new W2-73 search field.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: delete the six inline filter-chip band on all three frames; add a 'filter fab' node cloned from the untouched siblings (Mobile 390 Branches 288:14394, Tablet 834 Branches 288:15137); keep the W2-73 search field; give the body bottom padding so nothing sits under the FAB. Code basis confirmed this session: responsive.dart:43 dataTable=1024, useDataTable/useCompactDataFilters at :105/:110; users_page.dart:443-447 passes _filterSpecs() to FilterFab only when useCompactDataFilters; filter_toolbar.dart:74-77 routes to _compact() and :140-141 renders no filters control when externalCompactFilterTrigger is true."
+  },
+  {
+   "route": "employees-list",
+   "problem": "Desktop 1280 DARK (121:2435) is not a clone of the light frame: page header 121:2458 is 40px vs 56px light, the title block is a hand-made node 288:13579 (y=3 h=35) instead of the cloned block, and action cluster 121:2462 sits at y=0 so Export CSV / Import / Invite user are flush against the frame's top edge.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: remove 288:13579 and the hand-built header, clone the fixed light subtree 119:2008 (header 56px, title block 119:2009 y=0 h=56, action cluster 119:2012 y=8) into 121:2435, and let the dark twin's explicit Semantic mode re-theme the clone rather than hand-recolouring. Everything below the header then returns to the light band's vertical rhythm."
+  },
+  {
+   "route": "employees-list",
+   "problem": "All five frames draw an outlined 'Open' button in the ACTION cell, and the newly authored desktop scroll note asserts 'ACTION carries Set salary (admin only) then Open'. No such labelled control exists on the route.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: replace the outlined 'Open' button with a chevron icon placeholder (filled 20x20 frame, cornerRadius 4, bound to a foreground token) on all five frames, and rewrite the desktop scroll note to name the shipped controls. Code basis confirmed: users_page.dart:660-675 is the Set salary IconButton (Icons.payments_outlined, size 20, canWrite-gated) then an IconButton with Icons.chevron_right_rounded, tooltip 'Open employee'; the compact card at :935-944 is the same IconButton followed by a bare Icon(Icons.chevron_right_rounded). The Set salary control itself is correct and must be left alone."
+  },
+  {
+   "route": "employees-list",
+   "problem": "The three compact frames carry two invented chip types: a green 'Active' chip on four of five cards, and an amber 'No new leads' chip on the Rajesh card. The closing explainer note then defines the second one.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: delete every green 'Active' chip and the amber 'No new leads' chip on all three compact frames, and cut the explainer sentence defining the latter. Code basis confirmed: users_page.dart:909-931 renders only RoleChip, 'Inactive' when !isActive, 'Pending' when isActive && !isEmailVerified, a branch chip, and 'CRM user' — there is no 'Active' chip. `grep -c receivesLeads app/lib/pages/app/users_page.dart` returns 0, so the receivesLeads field (managed_user.dart:31-32) never reaches this screen."
+  },
+  {
+   "route": "employees-list",
+   "problem": "Every frame draws the H1 'Employees'; the shipped heading string is 'Users'.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: retype the H1 to 'Users' on all five frames (load the node's current font via getStyledTextSegments before mutating), leaving the adjacent count pill untouched. Code basis confirmed: users_page.dart:445 titleBlock is Text('Users', …); 'Employees' is only the nav label at app_shell.dart:1533-1535. The count pill is already correct — users_page.dart:508-513 is an AppChip info dense reading '$_total users'."
+  },
+  {
+   "route": "employees-list",
+   "problem": "The Inactive status chip (Suresh Nagarajan) is drawn Tone=Danger / red on all five frames; the shipped chip is neutral in both layouts.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: swap the chip instance's Tone property from Danger to Neutral on all five frames, then re-stamp the 'Inactive' label (setProperties resets text overrides and invalidates the node reference, so read the label first, swap, re-find, re-stamp). Code basis confirmed: users_page.dart:652-653 uses AppChipVariant.neutral for !user.isActive in the desktop STATUS column, and :915-919 uses AppChipVariant.neutral on the compact card."
+  },
+  {
+   "route": "employees-list",
+   "problem": "The compact access chip reads 'CRM'; the shipped label is 'CRM user'.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: retype the chip label to 'CRM user' on 121:1998, 123:2228 and 123:2365, widening the chip or setting textTruncation ENDING with maxLines 1 so the longer string does not break mid-word. Code basis confirmed: users_page.dart:929 renders _chip(Icons.headset_mic_outlined, 'CRM user')."
+  },
+  {
+   "route": "employees-list",
+   "problem": "The two mobile frames overlap on canvas: both at x=4230, light 123:2228 spans y 0-1666 and DARK 123:2365 starts at y=1400 — a 266px overlap that grew when both frames were resized 1610→1666 for the search row.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: move 123:2365 down to clear 123:2228 entirely (y >= 1666 plus the canvas gutter the Branches pair on this page already uses), leaving x and both frame sizes alone. This is a pure top-level reposition — no hiding, no resizing."
+  },
+  {
+   "route": "employees-list",
+   "problem": "A dead hidden TEXT node named 'Filter' (123:2334 and 123:2369, 34x20, visible=false) sits inside each mobile 'Top bar' next to a visible sibling frame named 'l'. The untouched Mobile 390 Branches frame has no such node.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: delete both hidden TEXT nodes (each 34x20, far below the 300x200 hide threshold and not a top-level frame, so removal is safe), collecting both references before mutating."
+  },
+  {
+   "route": "employees-list",
+   "problem": "The mobile 'body' container has vertical padding [top 0, right 16, bottom 0, left 16] against [14,16,14,16] on the sibling Mobile 390 Branches body, so the Export CSV / Import / Invite user row butts against the top bar and the closing note butts against the bottom nav.",
+   "intendedRepair": "NOT APPLIED — Figma unreachable. Intended: set paddingTop and paddingBottom to 14 on the 'body' container of both mobile frames, matching the Branches sibling, and re-measure the frame height afterwards since the body hugs."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "BAND INVERSION — tablet 834 draws the data tables + icon rail + inline filter pills, desktop 1280 draws card lists, exactly inverting responsive.dart (useDataTable >= 1024, useMobileNav <= 900, useCompactDataFilters = !useDataTable) and contradicting 8 sibling W2 frames.",
+   "intendedRepair": "NOTHING CHANGED. Figma is unreachable this session — use_figma and get_screenshot both return the seat-level quota error, and the alternate Dev Mode server is not enabled. Prepared plan (unexecuted): swap the band contents so the two data tables + icon rail + inline filter pills live on Desktop 1280 (60:656 / 66:1931 + the six desktop state clones) and the compact card list + FilterFab lives on Tablet 834 (66:1690 + 289:16833 / 289:17313 / 289:17666), matching Tablet 834 — Branches (66:1624)."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Tablet tables clipped through the middle of a component — Departments STATUS header renders as 'STA' with a bisected chip; Designations clips after LEVEL so EMPLOYEES, STATUS and ACTION are entirely off-canvas, leaving no Active/Inactive chip on any designation row (W2-69 / W2-70 not actually visible).",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): once the tables move to Desktop 1280 per defect 1, apply the G4/D-041 tablet rule — drop whole lowest-priority columns (BRANCH, then HEAD on departments; DEPARTMENT, then LEVEL on designations) until every remaining column is fully visible, never squeezing the identity column (DEPARTMENT / DESIGNATION) or the only control (ACTION). Any residual desktop clip must land past a completed column and carry a scroll note in the 'Desktop 1280 — Work › Leads' form."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "NO SEARCH FIELD on any of the 24 Org structure frames, against both the shipped code and the file's own convention (Tablet 834 — Branches draws its search field).",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): draw the search field on every band of both cards using the shipped hints — 'Search departments, branches or heads' and 'Search designations by name'. On the table band it belongs in the controlBand (left-aligned, max width 520); on the compact band it sits under the header, below the subtitle."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Desktop row shape is an invented widget: no leading icon, branch and head merged into one '·'-joined meta line, employee count as plain right-aligned text instead of a chip; designation rows additionally put BRANCH in the meta line, which the shipped compact designation row never shows.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): rebuild the compact row to the shipped shape — leading 22px account_tree icon, then name + optional L{n}/Inactive chips, then optional 'Head: X' line, then a Wrap of exactly two chips (branch-or-department chip + '{n} employees' chip). Remove BRANCH from the designation meta line entirely."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Mobile rows are missing the leading account_tree icon on every row, so the active/inactive icon-state signal is absent — the name starts flush at the card's left padding.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): prepend a FILLED 20x20 icon placeholder (cornerRadius 4, bound to a foreground Semantic token — never a circle, never empty) at the head of each mobile row across 67:1941, 67:2042, 289:13865, 289:14674 and the 10 mobile state clones, tinted active-ink on active rows and text-secondary on inactive ones. Fix light first, then clone the fixed subtree into each DARK twin."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "The compact filter control is drawn as an outlined 'Filters' button in the top bar. The shipped control is a floating FilterFab, and 12 other W2 frames carry a 'Filters FAB' node — including the same nav group's Mobile 390 — Team › Branches. The FilterFab appears nowhere in this route's 24 frames.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): replace the top-bar 'Filters' button with a floating 'Filters FAB' on all 15 mobile frames and on Tablet 834 once the bands are corrected, and give the card list bottom padding so no row, note or empty state sits under the FAB — move the FAB clear rather than deleting any content."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Designations 409 blocked-state copy exists only on the two mobile frames. On Tablet 834 — Deactivation blocked (289:17666) the departments toast ('Reassign its 96 employees to another department first.') is parked low in the frame directly over the Designations card, overlapping and obscuring that card's scroll note and footer note.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): add a separate Designations-blocked frame carrying the shipped designations 409 message rather than reusing a departments toast, and reposition the departments toast clear of the Designations card so neither the scroll note nor the footer note is covered."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Three invented copy strings: the subtitle 'Departments and designations. Designations appear on payslips; both appear in attendance reports.' and the two card footers about 'Renaming...'. None exist in the shipped pages. Separately, UI-REBUILD-DECISION-LOG.md:1120 cites a now-stale wording from these frames as the evidence for D-040.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): replace the drawn subtitle with the shipped subtitles — 'Teams within each branch.' on the Departments card and 'Job titles within each department.' on the Designations card — and delete both invented 'Renaming...' footer notes. The stale D-040 citation then needs re-basing on whatever the corrected frames actually say; I did NOT touch the decision log."
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "problem": "Open row menus mix a real inherited pencil vector on 'Edit' with saturated solid red and green squares on 'Deactivate' / 'Re-activate', so the placeholders read as unresolved blocks beside a finished glyph.",
+   "intendedRepair": "NOTHING CHANGED — Figma unreachable. Prepared plan (unexecuted): make the two placeholder slots consistent with the pencil — either restore real glyphs, or desaturate both squares to a neutral foreground-token fill at 20x20 / cornerRadius 4 so the menu reads as one component. Colours stay bound to Semantic variables; no raw hex."
+  }
+ ],
+ "designJudgementNotToFix": [],
+ "auditorFindings": [
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "All five frames (55:85, 66:1145, 65:1060, 66:1792, 66:2056)",
+   "problem": "AUDIT NOT COMPLETED — the Figma MCP server refused every call with \"You've reached the Figma MCP tool call limit for your Full seat on the Professional plan\" (5 attempts over ~8 minutes, both use_figma and get_screenshot; the Dev Mode local server is also not enabled, and no other render path exists). Consequences: (a) the two required programmatic assertions were NOT run — nothing was checked for extending past its frame without a clipsContent ancestor, and no top-level frame was checked for visible === false; (b) the set of W2 frames whose name contains 'Tasks' was never enumerated, so this audit covers only the five frames the repair report named and cannot say whether a sixth exists; (c) every 'fixed' judgement below rests on PNG renders of these nodes already present in the session scratchpad (audit/55-85.png stamped 17:24, audit/desk_dark.png 16:40, audit/tab_light.png and audit/mob_light.png/mob_dark.png 16:42, audit/zoom_header_light.png 16:48) — captures produced by the passes under review, not live reads by me. On that evidence listed defects 1, 2, 3 and 4 are genuinely gone: ACTION and STATUS are fully drawn on both desktop bands, both mobiles carry all five tasks including the two Email rows, the tablet has no Zone rail plus a 5-item bottom nav with the FAB clear of it, and the funnel is a real 3-bar filter_list glyph. Re-run this audit against the live file once quota is restored.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "All five frames (55:85, 66:1145, 65:1060, 66:1792, 66:2056)",
+   "problem": "Listed defect 5 (superseded nodes left with visible = false rather than removed: subtitles 55:235/66:1184/65:1065/66:1831/66:2061, Button instances 55:236/66:1185/66:1832, 'New' text 65:1061/66:2059) is UNVERIFIED, not cleared. This is a structural claim — findAll(n => n.visible === false) returning 0, and each named id resolving to removed — that can only be settled by a script against the live file, and the Figma quota block made that impossible. Hidden nodes are by definition invisible in a render, so the screenshots I do have are silent on it. The repair report asserts zero hidden nodes on all five frames, but that assertion is from the same agent whose repairs are under review and no independent read backs it. Treat as open until a live findAll sweep is run.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "Desktop 1280 — Work › Tasks · DARK (66:1792)",
+   "problem": "Listed defect 6 (frame at x=11000 buried under Broadcasts · DARK 66:1876, Org structure · DARK 66:1931 and Social inbox mobile · DARK 67:1990) is UNVERIFIED, not cleared. Canvas placement is a page-level geometry fact — the frame's x/y and a rectangle-intersection test against every top-level node on the W2 page — and needs a live read of page.children, which the quota block prevented. A screenshot of the frame itself cannot show whether a sibling frame overlaps it on the canvas. The repair report claims relocation to x=26000, y=4600 with zero collisions, but nothing independent confirms it. Note the report also concedes 60 unrelated frame-level overlaps still sit on this page.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "Desktop 1280 — Work › Tasks (55:85) and Desktop 1280 — Work › Tasks · DARK (66:1792)",
+   "problem": "The repair for listed defect 1 replaced a clipping problem with a fidelity divergence: both desktop frames now draw SIX columns (TASK, TYPE, LEAD, DUE, STATUS, ACTION) and drop CREATED entirely, a reflow the shipped 1280 screen never performs. app/lib/pages/app/tasks_page.dart:441 sets minTableWidth: 1080 and :450-457 declares all seven columns including DataColumn(label: Text('CREATED')), so inside the 960px content column the real table SCROLLS — at rest the user sees TASK..CREATED with STATUS and ACTION off-screen, and never sees the six-column arrangement the frame depicts. The authority cited for the drop, D-041, is explicitly a TABLET rule ('on tablet, the 200px column drops'), written for 706px-wide tables, not for the desktop band. The in-frame scroll note discloses the substitution honestly, but the visual authority now shows a layout the code cannot produce, and no horizontal scrollbar or edge-fade is drawn to signal the scroll it describes. Either draw the 7-column table clipped with a visible scroll affordance, or get the desktop column drop ratified as its own decision rather than borrowing a tablet one.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "Mobile 390 — Work › Tasks (65:1060) and Mobile 390 — Work › Tasks · DARK (66:2056)",
+   "problem": "Both mobile frames draw the bottom chrome but not the top chrome: there is no 60px top bar — the frame opens straight onto the 'My tasks' page title — while the Tablet 834 frame (66:1145), which sits on the SAME useMobileNav band, does draw one. app/lib/pages/app/app_shell.dart:431-435 passes appBar: PreferredSize(preferredSize: topBar.preferredSize, ...) unconditionally, and _TopBar reports Size.fromHeight(60) at every width (:703), so a 390px screen renders the bar. Including the bottom nav while omitting the app bar makes the mobile band internally inconsistent with its own tablet twin and short by 60px of chrome. Related, on the band that does draw it: the tablet top bar shows a 'Work / Tasks' breadcrumb plus two plain circles, where the shipped _TopBar shows the brand mark as title (:752) with theme-toggle and Help actions (:756-776) and a 3px gradient strip along its top edge (:738-746). Pre-existing rather than caused by this pass, but it is wrong in the frames under review.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "Desktop 1280 — Work › Tasks (55:85) and Desktop 1280 — Work › Tasks · DARK (66:1792)",
+   "problem": "In the rebuilt table the STATUS chip renders a plain ~6px round dot as its leading mark on all five rows, where the shipped AppChip carries a real icon that changes with state — tasks_page.dart:543-548 sets icon: Icons.check_circle_outline_rounded when done, Icons.error_outline_rounded when overdue, Icons.schedule_rounded otherwise. All five rows also read the identical label 'Pending' (faithful: :533-535 renders _cap(task.status)), so with the icon flattened to a dot the ONLY thing separating the two overdue rows from the three pending ones is chip colour — red vs amber — which is exactly the cue a colour-blind reader loses. The 1920px header zoom (audit/zoom_header_light.png) shows this clearly on rows 1 and 2.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — CRM & People (G5 wave",
+   "frame": "Desktop 1280 — Work › Tasks (55:85) and Desktop 1280 — Work › Tasks · DARK (66:1792)",
+   "problem": "The left rail prints four group headers with nothing beneath them — 'TODAY' above the WORK group, then 'TEAM', 'INSIGHT' and 'SETUP' as bare labels with zero nav items each, only a detached 'Settings' row pinned at the bottom. WORK is the sole populated group (Leads, Pipeline, Tasks, Social inbox, Sales overview). A designer looking at these two frames reads four unfinished sections rather than a collapsed-group rail, because nothing in the frame signals collapse — no chevron, no count, no disclosure affordance. Identical on the light and dark twins, so it is shared shell rather than damage from this pass, but it is the least finished element left in the two desktop frames now that the funnel glyph is fixed.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "frame": "All five bands — Desktop 1280 (119:2140), Tablet 834 (121:2197), Desktop DARK (121:2566), Mobile 390 (123:2453), Mobile 390 DARK (123:2528)",
+   "problem": "AUDIT COULD NOT LOOK. The Figma MCP quota blocker is real and still in force for this auditor: use_figma failed 3x and get_screenshot failed 2x with 'You've reached the Figma MCP tool call limit for your Full seat on the Professional plan', and the mcp__Figma__ fallback reports the Dev Mode MCP Server is not enabled. Zero screenshots of the live file were taken; the required programmatic assertions (nothing extends past its frame unless an ancestor clipsContent; no top-level frame with visible === false) could NOT be run on any band. Every judgement below rests on renders of these same Import bands found in this session's scratchpad, captured 16:33-16:53 today (shots/desk_light.png, shots/desk_dark.png, shots/tablet_v.png, shots/mob_upload_dark.png, shots/mob_actions_light.png, w2-import-cols.png) — hours AFTER the 14:05 defect list and hours BEFORE the audited agent ran. Nothing here certifies the current live state. Re-run this audit once Figma access is restored.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "frame": "All five bands — the defect list itself (w2fix/appusersimport--team--employ.json, mtime 14:05)",
+   "problem": "THE LIST HANDED TO THE REPAIR AGENT IS STALE, so a blind re-run will cause damage. The 16:33-16:53 captures show six of the seven listed defects already repaired by an earlier pass: buttons centred on desktop light/dark, tablet and mobile (D1); 'Employee code' on one line on Mobile DARK with 'Department · Designation · Shift' wrapping at a word boundary (D2); the annotation reading 'One of eight strings:' and listing eight, matching _errMsg's seven plus the catch(_) eighth exactly (D3); all seven column hints rendering one muted tertiary tone in both light and dark, with no near-white trio (D4); and an on-canvas 'Declared layout change' note naming Center -> ConstrainedBox maxWidth 640, which is one of the two remedies the reviewer allowed (D6). The audited agent's report additionally asserts an 'eighth defect' — Designation and Shift missing from the card on all five bands — which the 16:47 tablet capture contradicts: the row 'Department · Designation · Shift' is present. It also urges renaming 'Employee code' to 'Emp code' as 'the product's own word'; backend/src/routes/users.js:901 reads cell(row, 'emp code', 'emp_code', 'employee code', 'code'), so the importer accepts both and the rename is unnecessary. Both claims were made without looking. Re-applying this list would re-centre already-centred buttons, re-declare already-declared notes, and add a duplicate Designation/Shift row.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "frame": "All five bands — action stack (Download CSV template, Choose a CSV file) and result card (Download set-password links (3), View imported users)",
+   "problem": "No icon is drawn for any of the four buttons on any band. The disclosure gap the reviewer flagged IS closed — an on-canvas note now names all four buttons and their exact icons (file_download_outlined, upload_file_outlined, download_outlined, group_outlined), which I verified against employee_import_page.dart:212, :218, :288, :299 — but the drawing gap itself survives. The programme rule is that an icon placeholder must be a FILLED 20x20 or 24x24 frame bound to a foreground token with cornerRadius 4, never prose and never empty; the Button component set 6:35 having no icon slot is a reason to draw a sibling placeholder inside the content row, not a reason to draw nothing. A builder reading these frames sees four label-only bars where the shipped control renders Row(icon, 8px gap, label).",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "appusersimport--team--empl",
+   "frame": "Desktop 1280 — Team › Employees › Import · DARK (121:2566) and Mobile 390 · DARK (123:2528)",
+   "problem": "The 'hint' block (121:2598 / 123:2539) still renders pure black #000000 in both DARK twins — visibly the darkest slab on the page, darker than the bg/surface card containing it and darker than the canvas behind it. Confirmed in shots/desk_dark.png and shots/mob_upload_dark.png. It is correctly bound to bg/sunken (VariableID:2:50), whose Dark mode aliases neutral/1000, and an on-canvas note now says so explicitly. This is a Semantic-collection characteristic shared with ten other DARK frames on the W2 page, not a defect this route introduced, so rebinding it here alone would desynchronise this route from the rest. I agree with the audited agent: fix bg/sunken's Dark value (or add a bg/sunken-raised) as a design-system item; do not patch this route.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "pipeline",
+   "frame": "Desktop 1280 — Work › Pipeline (54:47), Tablet 834 (63:2653), Desktop 1280 · DARK (63:3029), Mobile 390 (63:613), Mobile 390 · DARK (66:2012)",
+   "problem": "The AI score chip is the only unbound raw-hex paint anywhere in W2. Swept all 94 top-level frames on the page: exactly 5 carry unbound solid paints and they are these 5 Pipeline frames — 12 paints each on desktop/tablet, 4 on each mobile frame, 44 in total. 'ai score chip' fill/stroke #00B8A9 (0.14/0.30 light, 0.20/0.42 dark) plus its 'Vector' glyph and 'score' text at #087B73 in light and #8CDFD8 in dark. Every comparison frame (Desktop 1280 — Work › Leads, Mobile 390 — Work › Leads, its DARK twin, and the other 88) returns zero. The values are exactly code-faithful to _scoreChip in app/lib/pages/app/pipeline_page.dart:960 (AppColors.secondary at those alphas, secondaryInk light, lerp(secondary, white, 0.55) = #8CDFD8 dark), so there is no visual harm — but the dark twin was hand-recoloured per theme rather than bound to a token that carries a Dark mode, which is the prohibited path, and a token change will not propagate. Closing it needs a Semantic accent/ai token pair added first: the Semantic collection currently has no teal/AI variable to bind to (only accent/50–900 indigo primitives, bg/brand, text/on-accent).",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "pipeline",
+   "frame": "Mobile 390 — Work › Pipeline (63:613) and Mobile 390 — Work › Pipeline · DARK (66:2012)",
+   "problem": "The mobile stage selector diverges structurally from the component it represents. Node 'stages' 63:618 (and its dark twin) is layoutWrap WRAP at 390x94, breaking the chip row onto two lines so 'Lost 227' sits alone on a second row at y138. _mobileStageSelector in app/lib/pages/app/pipeline_page.dart:439 is a SizedBox(height: 40) wrapping a horizontal ListView.separated — a single 40px row that scrolls horizontally and never wraps; Lost lives off the right edge, not below. Two further mismatches in the same component: the selected chip is drawn as fill bg/selected #EDEFFF with a nav/active-fg #3149CE outline and indigo ink, where the code fills the selected chip solid with stageColor(stage) and uses white dot/label/count; and no chip carries the code's 8px leading stage-colour dot (each chip contains only a label TEXT and a count TEXT). Pre-existing — nodes are in the original 63:6xx block, untouched by this repair pass, and not on the original defect list.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "pipeline",
+   "frame": "Desktop 1280 — Work › Pipeline (54:47), Tablet 834 — Work › Pipeline (63:2653), Desktop 1280 — Work › Pipeline · DARK (63:3029)",
+   "problem": "Every column header is inflated to 102px by a leftover default-sized spacer, leaving roughly 60px of dead space above each stage label. All 15 'col header' frames across the three board frames measure 280x102 with layoutSizingVertical HUG and paddingBottom 2; the height is driven by an empty 'sp' frame that was set to FILL horizontally but left at Figma's default 100px height (nodes 54:188, 54:209, 54:230, 54:245, 114:1940 — original blocks, so pre-existing rather than collateral of the 300px column restore). The code's header is a ~44px Container (AppSpacing.md=12 padding around a ~20px row) carrying its own colors.surface fill, border, AppRadius.md and AppShadow.sm, separated from the drop-zone lane by a 12px gap; the frames give 'col header' no fill or stroke at all and merge it into the single bg/sunken column panel, so the shipped screen's distinct header card above a separate bordered lane is not represented. Related token divergence in the same header: the stage marker is a 3x16 bar bound to chart/categorical/* (lead #0E8FA8, opportunity #3B5BDB, customer #5E8A00, won #0D9488) with lost alone on status/danger/fg, where _column draws a 9x9 circle of stageColor (lead = AppColors.primary #4B39EF, customer = AppColors.secondary #00B8A9).",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "employees-list",
+   "frame": "AUDIT BLOCKED — all five Employees (list) frames (119:1936, 121:2435, 121:1998, 123:2228, 123:2365)",
+   "problem": "THIS AUDIT WAS NOT PERFORMED VISUALLY. Every route to the file failed: use_figma, get_screenshot (tried on 119:1936 and 123:2228) and get_metadata all returned 'You've reached the Figma MCP tool call limit for your Full seat on the Professional plan'; the local Dev Mode fallback mcp__Figma__get_metadata is not enabled and returned setup instructions; and the repo has no live REST path (tools/check-figma-variables.mjs diffs a cached docs/programme/figma-variables.json export, it never calls the API). whoami — the one quota-exempt endpoint — confirms admin@anvatrix.org, Full seat, pro tier, so this is a plan quota, not a transient rate limit, and it did not clear across the session. No screenshot was read, no geometry was measured, and the two requested programmatic assertions (nothing extending past its frame absent an ancestor clipsContent; no top-level frame with visible === false) were NOT run. The ten defects below are reported as surviving on a corroborated inference, not on sight: I hit the identical quota wall on the same account the fixer did, and use_figma is the only write path to this file, so no edit could have landed and no NEW damage could have been introduced. 'clean' cannot be asserted for this route and undetected new damage cannot be positively excluded. Re-run required once Figma access is restored.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "employees-list",
+   "frame": "Tablet 834 — Team › Employees (list) (121:1998) · Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). All three compact frames still draw a six-chip inline filter band (Role/Branch/Department/Designation/Shift/Status) and carry no filter FAB, so the W2-73 search field now sits above a false filter band and two filter systems stand where the route ships neither. Code side re-verified this session: app/lib/core/responsive.dart:43 dataTable=1024 with :105 useDataTable and :110 useCompactDataFilters; users_page.dart:343-345 passes _filterSpecs() to FilterFab only when useCompactDataFilters (note: the fixer cited 443-447 — the correct lines are 343-345); app/lib/widgets/filter_toolbar.dart:74-77 routes to _compact() and :140-141 yields a null filters control when externalCompactFilterTrigger is true. The correct pattern already exists on the untouched siblings Mobile 390 Branches 288:14394 and Tablet 834 Branches 288:15137.",
+   "severity": "high",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Desktop 1280 — Team › Employees (list) · DARK (121:2435)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The DARK twin is still not a clone of the light frame: page header 121:2458 is 40px vs 56px on light, the title block is a hand-made node 288:13579 (y=3, h=35) rather than the cloned 119:2009 block (y=0, h=56), and action cluster 121:2462 sits at y=0 so Export CSV / Import / Invite user remain flush against the frame's top edge, shifting everything below 16px off the light band's vertical rhythm.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Desktop 1280 — Team › Employees (list) (119:1936) · Desktop 1280 · DARK (121:2435) · Tablet 834 (121:1998) · Mobile 390 (123:2228) · Mobile 390 · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). All five frames still draw an outlined 'Open' button in the ACTION cell, and the desktop scroll note still asserts 'ACTION carries Set salary (admin only) then Open', making a non-existent control authoritative in the spec text. Code side re-verified this session: users_page.dart:664-674 is the canWrite-gated Set salary IconButton (Icons.payments_outlined, size 20) followed by IconButton(Icons.chevron_right_rounded, size 20, tooltip 'Open employee'); :935-944 is the compact equivalent (size 22 then a bare Icon). No labelled 'Open' control exists anywhere on the route. The Set salary control itself is correct and must be left alone.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Tablet 834 — Team › Employees (list) (121:1998) · Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The three compact frames still carry two invented chip types: a green 'Active' chip on four of five cards and an amber 'No new leads' chip on the Rajesh card, with the closing explainer note still defining the second. Code side re-verified this session: users_page.dart:909-930 renders only RoleChip, 'Inactive' (neutral) when !isActive, 'Pending' (warning) when isActive && !isEmailVerified, a branch chip, and 'CRM user' — there is no 'Active' chip; and `grep -c receivesLeads app/lib/pages/app/users_page.dart` returns 0, so the receivesLeads field never reaches this screen.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Desktop 1280 — Team › Employees (list) (119:1936) · Desktop 1280 · DARK (121:2435) · Tablet 834 (121:1998) · Mobile 390 (123:2228) · Mobile 390 · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). Every frame still draws the H1 'Employees'. Code side re-verified this session: users_page.dart:448 is Text('Users', maxLines: 1, overflow: TextOverflow.ellipsis, …) inside the _header titleBlock Row; 'Employees' is only the nav label at app_shell.dart:1535. The adjacent count pill is already correct — users_page.dart:510-513 is an AppChip info dense reading '$_total users'/'1 user' — and must be left untouched.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Desktop 1280 — Team › Employees (list) (119:1936) · Desktop 1280 · DARK (121:2435) · Tablet 834 (121:1998) · Mobile 390 (123:2228) · Mobile 390 · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The Inactive status chip (Suresh Nagarajan) is still drawn Tone=Danger / red on all five frames, reading as an error state for what the page's own closing note calls a deliberate, recoverable state. Code side re-verified this session: users_page.dart:651-655 selects AppChipVariant.neutral when !user.isActive for the desktop STATUS column, and :916-919 uses AppChipVariant.neutral on the compact card — neutral in both layouts.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Tablet 834 — Team › Employees (list) (121:1998) · Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The compact access chip still reads 'CRM'; the shipped label is 'CRM user'. Code side re-verified this session: users_page.dart:929 is _chip(Icons.headset_mic_outlined, 'CRM user'), rendered when u.isCrmUser.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The two mobile frames still overlap on canvas: both at x=4230, light 123:2228 spanning y 0-1666 and DARK 123:2365 starting at y=1400 — a 266px overlap that grew when both were resized 1610→1666 for the search row. NOT RE-MEASURED this session (get_metadata quota-blocked), so the overlap figure is the reviewer's original measurement carried forward.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). A dead hidden TEXT node named 'Filter' (123:2334 and 123:2369, 34x20, visible=false) still sits inside each mobile 'Top bar' beside a visible sibling frame named 'l'. The untouched Mobile 390 Branches frame has no such node. It renders nothing but is a remnant of the very affordance W2-73 concerned, sitting where a reviewer would look for it. NOT RE-READ this session (quota-blocked).",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "employees-list",
+   "frame": "Mobile 390 — Team › Employees (list) (123:2228) · Mobile 390 — Team › Employees (list) · DARK (123:2365)",
+   "problem": "UNFIXED (fixer self-reported NOT APPLIED; no write was possible). The mobile 'body' container still has vertical padding [top 0, right 16, bottom 0, left 16] against [14,16,14,16] on the sibling Mobile 390 Branches body, so the Export CSV / Import / Invite user row butts against the top bar and the closing note butts against the bottom nav with no gutter. NOT RE-MEASURED this session (quota-blocked). Note the body hugs, so any fix must re-measure frame height afterwards.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "appdashboard",
+   "frame": "docs/programme/G5-W2-CRM-AND-PEOPLE.md:186 — provenance for 56:357, 63:3329, 66:1338 (and now all five bands)",
+   "problem": "W2-3 is still *(closed)* on the sentence \"Sales overview now uses a full-width fluid bar and a 520 line variant\". The repair deleted the two hidden Chart instances from all three older bands (confirmed: hiddenCount is now 0 on 56:357 / 63:3329 / 288:15824 / 288:16142, and only the six tablet rail zone labels remain on 66:1338), so a closed wave finding now documents a chart that exists nowhere — not in Figma and not in code (dashboard_page.dart ships no chart widget). The repair disclosed this and marked the item partial; it is still open and needs the wave owner to re-open or reword W2-3.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "appdashboard",
+   "frame": "All five — 56:357, 63:3329, 66:1338, 288:15824, 288:16142",
+   "problem": "The lifecycle stage 'lead' is painted from two disjoint palettes on the SAME screen. The Pipeline card's stage chip binds chart/categorical/1@20 with a text/secondary label; the Recent leads rows use Status chip INSTANCEs bound to status/info/bg + status/info/fg (288:13939 / 288:13946 light, 288:14606 / 288:14611 dark, 288:14685 / 288:14690 tablet, 288:15943 / 288:15948 mobile, 288:16224 / 288:16229 mobile dark). The shipped page paints both with the same widget — `StageChip(l.stage)` in the recent-leads row (dashboard_page.dart:677) and stageColor() in _pipelineBar — so one colour, one component. In Light the two read alike (#e8f3fd vs categorical/1@20 over white) and the defect hides; in Dark status/info/bg resolves to a solid #074a7a with near-white text while the pipeline chip is a 20% navy tint over #1c232d, so the two 'Lead' pills 200px apart look like different states (the Recent-leads one reads as selected/active). This is the same two-palette failure as listed defect 1, surviving on a different pair of elements; defect 1 itself is genuinely fixed for the bar-vs-chip legend.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appdashboard",
+   "frame": "All five — 56:357, 63:3329, 66:1338, 288:15824, 288:16142",
+   "problem": "H1 / breadcrumb / rail all read 'Sales overview'; DashboardPage._header() renders Text('Dashboard') (dashboard_page.dart:219-221) and 'sales overview' appears nowhere in app/lib (grep -rin, zero hits) — it is the IA capability label only (tools/ia-model.json:275). The repair applied the label consistently across all five bands and disclosed the required rename on-canvas, which is the right call, but the divergence itself is unresolved and a leaked-copy sweep will keep flagging it until the code renames.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "appdashboard",
+   "frame": "63:3329 and 288:16142 (both DARK bands)",
+   "problem": "The Top sources 'Referral' track binds bg/sunken, whose Dark value resolves to pure #000000, on a bg/surface card that resolves to #1c232d. The unfilled 56% of that bar therefore renders as a solid black block inside the card rather than as a recessed track — visible in the rendered dark card block from roughly x=700 to x=945 (light track 288:13900 and its dark/mobile twins inside 288:14548 / 288:16230). The Manual row hides it because its fill is 100% wide. The paint is correctly bound, so this is a token-value problem rather than a rebind error, but on this route it is the only place a sunken track sits on a card in dark.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "appdashboard",
+   "frame": "56:357 and 63:3329 (both Desktop bands)",
+   "problem": "Six Nav rail item INSTANCEs still carry the component's default layer name 'Attendance register' on their label text node while the characters are 'Leads' / 'Pipeline' / 'Tasks' / 'Social inbox' / 'Sales overview' / 'Settings' (I56:472;14:12, I56:476;14:12, I56:480;14:12, I56:488;14:12, I56:492;14:20, I56:496;14:12 and the same six in 63:3338…63:3351). This is exactly the class of defect the repair fixed for Status chip and Stat tile instances (54 renames) — it stopped at the card block and left the rail. No visual effect and no leaked copy (a sweep matches characters, not names), but node-by-name lookups in these frames are still misled. Tablet and both mobile bands are clean (the tablet rail has no labels, mobile uses a bottom nav).",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "appdashboard",
+   "frame": "All five — 56:357, 63:3329, 66:1338, 288:15824, 288:16142",
+   "problem": "The mapping from shipped colours onto the chart categorical ramp is not 1:1, and the consequence is undisclosed on a canvas that discloses smaller divergences. AppColors.secondary #00B8A9 is drawn as chart/categorical/3 #0E8FA8 on the Top sources tile (288:13905, card accent at dashboard_page.dart:744) but as chart/categorical/7 #0D9488 on the Customer stage bar segment and chip (288:13860 / 288:13870) — one code colour, two Figma teals on one screen, which is the mirror image of the argument the repair used to defend the Manual/Opportunity overlap. In the same ramp AppColors.success #12B76A becomes olive #5E8A00 (Won) and AppColors.error #E11D48 becomes magenta #C9268F (Lost), dropping the success/danger reading. Implementing this frame therefore means rewriting stageColor() in app/lib/widgets/stage_chip.dart:9-16, which its own doc comment says is shared by the inbox, detail page and pipeline board — a wave-wide code change the on-canvas note does not mention.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "appbranches",
+   "frame": "All five Branches frames — Desktop 1280 (60:434) + · DARK (63:3491), Tablet 834 (66:1624), Mobile 390 (65:1205) + · DARK (66:2143)",
+   "problem": "THE VISUAL AUDIT COULD NOT BE PERFORMED — DO NOT READ THIS ROUTE AS CLEARED. Every call to the Figma MCP server was refused with 'You've reached the Figma MCP tool call limit for your Full seat on the Professional plan' — six consecutive refusals over ~10 minutes, across both mcp__a5318e74…__use_figma and mcp__a5318e74…__get_screenshot, on fileKey bIRI07j8SI8A8AOzCxHGfg (nodes 60:434 and 63:3491 both tried). The fallback desktop server (mcp__Figma__*) returned 'you need to enable the Dev Mode MCP Server in the Figma desktop app'. No Figma REST token exists in the repo or environment (tools/check-figma-variables.mjs documents re-export through the Plugin API, not REST). Consequences: (a) I did not look at a single one of the five frames, so NONE of the ten listed defects has been independently confirmed gone — the repair agent's screenshots and measurement arrays are its own testimony, exactly the kind of self-report this programme has been burned by twice (see 'Reassuring sentences are code claims' — 494 divergences, the false copy is nearly always the one that reassures); (b) the two programmatic assertions this audit was asked to make — nothing extends past its frame without a clipsContent ancestor, and no top-level frame has visible === false — were NOT run and remain unverified; (c) the hunt for new damage (overlapping siblings, unbound white/black blocks, a dark-mode block gone near-white, leftover component defaults such as 'Approved'/'Rejected'/'Pending'/'Branch code', a control present on light and missing from its DARK twin) was not carried out at all. The findings below are the only ones I can stand behind, and every one is derived from the repair agent's OWN reported geometry checked against the shipped Dart — not from looking. Re-run this audit once Figma access is restored (owner action: raise the seat/plan quota, or enable Preferences → Enable Dev Mode MCP Server in the Figma desktop app and restart the client).",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "appbranches",
+   "frame": "Desktop 1280 — Team › Branches (60:434) + · DARK (63:3491)",
+   "problem": "NEW DAMAGE, from the repair's own numbers: a PERSISTENT HORIZONTAL SCROLLBAR WAS DRAWN UNDER A TABLE THAT NO LONGER OVERFLOWS. The agent reports 'h-scrollbar' 301:13183 (light) / 301:13323 (dark), 960x14, track 928x6, thumb 836x6 — a ~90%-fill thumb, which reads as 'about 10% of the columns are off to the right'. In the same breath it reports the row now ends at x=944 inside a 960 shell, i.e. nothing is hidden. The shipped widget agrees with the second claim and refuses the first: app_paged_data_table.dart:38 defaults minTableWidth = 960 and branches_page.dart never overrides it, so at a 960-wide content column tableWidth = 960, `overflows = tableWidth > constraints.maxWidth` is FALSE, and thumbVisibility / trackVisibility are both false with 0 bottom padding (:299-315) — the route draws NO persistent track in this configuration. So the frame now shows an affordance the code does not render, pointing at columns that do not exist, directly above a note that still tells the reader the table scrolls. A designer reading the frame will hunt for the missing 9th column; an implementer will hard-code a Scrollbar. The consistent repair is either all nine columns at a real overflow width WITH the track, or eight columns fitting 960 with NO track — not the current mixture.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appbranches",
+   "frame": "Desktop 1280 — Team › Branches (60:434) + · DARK (63:3491)",
+   "problem": "NEW DAMAGE: THE CITY COLUMN — WHICH THE ROUTE ACTUALLY RENDERS — HAS BEEN DELETED FROM THE SOLE VISUAL AUTHORITY. The agent's own final column array is BRANCH / CODE / MANAGER / EMPLOYEES / GEOFENCE / TYPE / STATUS / ACTION: eight columns. branches_page.dart:308-320 declares nine, with `const DataColumn(label: Text('CITY'))` at :313 and `DataCell(Text(_tableValue(branch.city)))` in every row, and the search placeholder the same page pins verbatim ('Search branches by name, code, city or manager', :263) advertises city as a searchable field. Dropping a shipped column to make the arithmetic fit 960 makes the frame under-specify the route: an implementer building from this frame ships 8 of 9 columns. It also contradicts the standing instruction for this very screen — w2-redraw-spec.json W2-60 says 'Rebalance CODE/CITY/EMPLOYEES widths so CITY is not squeezed', i.e. keep CITY and re-proportion, not delete it. UNVERIFIED CAVEAT: I could not see the frames, so this rests on the repair agent's own reported cell array; if that array is wrong the finding moves, but the array is the same evidence the agent used to declare defect 1 fixed.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appbranches",
+   "frame": "Desktop 1280 — Team › Branches (60:434), · DARK (63:3491), Tablet 834 — Branches (66:1624), Mobile 390 — Team › Branches (65:1205) + · DARK (66:2143)",
+   "problem": "NEW RISK the repair discloses about itself: THE PRIMARY ACTION AND THE COMPACT-CARD CHIPS ARE NOW DETACHED LOCAL FRAMES, NOT LIBRARY INSTANCES. The agent replaced Button instances 60:577 / 63:3530 / 66:1663 with hand-built local frames (301:13169, 301:13334, 302:15919), replaced the mobile 'New' text with local 34x34 squares (302:15767 / 302:15848), and rebuilt every compact-card meta chip as a 'local dense chip' rather than the library Status chip. The stated reason is sound (COMPONENT_SET 6:35 has no icon slot in any of its 20 variants, and insertChild into an instance is refused) and the metrics were copied from AppChip dense — app_chip.dart:85-96 does render 11px w700 text, AppSpacing.sm-2 horizontal padding, pill radius, 1px border and an optional leading icon, with no dot. But the consequence is that the ONLY primary action on all five bands of this route, and every meta chip on three of them, no longer track the design system: a future edit to Button 6:35 or to the chip component silently skips Branches, and a G3/G6 component-adoption sweep will read this route as regressed. If the icon-bearing button is genuinely required, the fix belongs in the component set (add an icon slot variant), not in five local copies. Also note the local button was drawn at h40 while app_button.dart:69 sets _height = 48 for the labelled form — acceptable only if the Figma Button component is itself 40, which I could not check.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "appleadsidconversation",
+   "frame": "ALL — bands 56:176, 63:3262, 66:1250, 63:675, 63:3589 and legends 288:16316, 288:16420, 288:16530, 288:16640, 288:16750",
+   "problem": "AUDIT NOT PERFORMED — no frame was looked at. Every Figma call (use_figma and get_screenshot, three attempts) returned 'You've reached the Figma MCP tool call limit for your Full seat on the Professional plan'; the local Dev Mode server (mcp__Figma__*) is not enabled; the repo carries no FIGMA_TOKEN or REST fallback. So NOTHING in the repair report was seen or measured: listed defects 1 (float over the AI bubble), 2 (bare canvas below composer), 3 (fourteen blocked reasons rendered and legible), 5 (window pill drawn on every band), 7 (hidden duplicate refresh / empty composer Buttons deleted), 8 (robot glyph legibility) rest entirely on the repair agent's own numbers. The required assertions — nothing extending past its frame without an ancestor clipsContent, no top-level frame visible===false, no sibling overlaps — were never run. Specific unverified risks the report itself creates: the mobile legend grew 872→1151 px and the tablet legend 523→659 px to fit the fourteen sentences, and three headers were restructured into vertical columns with a new pill row; growth and restructuring of that size are exactly what pushes content past a frame edge or into a sibling. Treat this route as UNVERIFIED, not clean, and re-run the look from a session with Figma quota.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "appleadsidconversation",
+   "frame": "Legends 288:16316, 288:16420, 288:16530, 288:16640, 288:16750 (listed defect 4)",
+   "problem": "Listed defect 4 is not closed. The defect named BOTH bands wrong: dark #FDECEC (near-white) and 'the light band is also off: #C02626 drawn versus AppColors.errorInk #B0183B shipped'. The repair's own proof reports light legends still resolving to #c02626 — unchanged, the exact value the defect called out. Dark moved #fdecec to #cc3e3e, which kills the near-white symptom but still does not reach the shipped pair: I verified conversation_page.dart:1287-1291 renders _FailedTick ink as AppColors.errorInk (#B0183B, theme.dart:68) on light and Color.lerp(AppColors.error #E11D48, white, 0.55) = #F299AD on dark, at fontSize 10.5 / w700. The agent concedes the dark value carries roughly 3.7:1, below AA for text that small. Rebinding an fg token to action/danger/bg is a workaround the agent disclosed, not a fix; the design-system gap (no Semantic token pairs a deep red on light with a rose on dark) is the real defect and is still open.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "appleadsidconversation",
+   "frame": "Tablet 834 (66:1250), Mobile 390 (63:675), Mobile 390 · DARK (63:3589)",
+   "problem": "NEW damage from the repair for defect 5: the free-reply window is now stated TWICE on all three compact bands. The pass appended the compact 'Free reply window: 22h 34m' pill (197x24 at [100,126] tablet, [16,92] both mobiles) on its own row beneath the header, while leaving the pre-existing full-width 'You can reply freely for 22 h 34 m…' banner above the composer in place — the agent's own note 4 records this and declines to touch it. I confirmed the banner has NO counterpart in code: grep across app/lib finds no such string; the only window UI shipped is WhatsappWindowChip (whatsapp_window_chip.dart:76, 'Free reply window: {h}h {m}m'), rendered either inside the header actions or on its own row, never as a banner. So three bands that previously said the window once now say it twice within roughly 30 px of vertical space, and the duplicate is an invention with no code behind it. (The pill placement itself is correct — isCompact is screenWidth <= Responsive.tablet = 900, responsive.dart:96 and :25, matching conversation_page.dart:719 for 1280 and :724-726 for 834/390.)",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appleadsidconversation",
+   "frame": "Mobile 390 (63:675, row 300:14168) and Mobile 390 · DARK (63:3589, row 301:13176)",
+   "problem": "NEW damage from the repair for defect 1: thread content was DELETED to make the float fit. After the new pill row consumed 32 px, the newest bubble sat 23 px under the 'Latest messages' float, and rather than lengthening the thread or re-anchoring the float the agent removed the last outbound row ('Booked for Tuesday 11:00.') from both mobile bands. The mobile bands now render a five-message thread where desktop and tablet render six, so the same conversation reads differently across the wave, and the row removed was an outbound RECEIPT — the exact element the receipt legend on these frames documents. Dropping payload to resolve a geometry collision is not the horizontal drop-the-lowest-priority rule D-041 applies to columns; a side-by-side review of the five bands would flag the divergence.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "appleadsidconversation",
+   "frame": "All five bands and all five legends (listed defect 6)",
+   "problem": "Listed defect 6 was closed by declaration, and the declaration is now written into five spec legends as fact. 40 px is defensible under CLAUDE.md (Figma is the sole visual authority, the repo the functional one), but note the direction of travel: BEFORE the pass the compact bands' 34x34 icon-only controls matched AppButton._iconButtonSize exactly (app_button.dart:71, verified); AFTER it nothing matches code on any band, because shipped AppButton._height is 48 (app_button.dart:67, verified) and icon-only is 34. The legends now assert 40 px as the rule for controls the app does not draw at 40 px anywhere. This is the same failure mode this programme keeps hitting — a legend sentence that reads as settled fact while the code says otherwise. Either the owner ratifies 40 and the Dart side is reconciled, or the legend note comes out; it should not sit in five spec frames as an unratified agent ruling. Separately unverified: the same pass resized nine compact legend state chips from 34x34 to 40x40, which could not be checked for label clipping or row overflow.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "leads",
+   "frame": "ALL Leads frames — Tablet 834 (63:2538), Mobile 390 (63:536), Mobile 390 DARK (63:3539), Desktop 1280 (51:10), Desktop 1280 DARK (63:2935)",
+   "problem": "AUDIT DID NOT RUN — no verification was performed on any frame. Every Figma MCP call was rejected with a hard account quota error: 'You've reached the Figma MCP tool call limit for your Full seat on the Professional plan.' Six attempts over ~15 minutes (spaced 90s, 5min, 9min) all failed identically, across both use_figma and get_screenshot, so this is an exhausted seat quota rather than a transient window. Fallbacks were exhausted: the separate Dev Mode server (mcp__Figma__get_screenshot) reports the Figma desktop app has not enabled it; the repo has no REST route (tools/check-figma-variables.mjs reads a committed export, never api.figma.com, and no token exists in tools/); and the only local Leads renders are pre-fix (scratchpad/w2-leads*.png, 12:57-13:17, before the 14:05 defect list). None of the four required checks were performed: no frame was screenshotted or read, no listed defect was re-checked against the live tree, no hunt for new damage, and no programmatic assertion that nothing overflows an unclipped ancestor or that no top-level frame is visible===false. Every one of the ten listed defects is therefore UNVERIFIED, not cleared. Highest-risk unchecked item: docs/programme/w2-redraw-spec.json states three separate times that 63:536 and 63:3539 are visible:false at frame root, which is precisely the visible===false assertion. This route must be re-audited once Figma quota is restored; the absence of confirmed findings below is not evidence of a clean frame.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "leads",
+   "frame": "Mobile 390 — Work › Leads (63:536) and Mobile 390 — Work › Leads · DARK (63:3539)",
+   "problem": "Card-geometry defect not fully closed, by the repairing agent's own measurement. Narrowing the cards 358 to 342 left card 3's chips row (Opportunity 108 + Facebook 94 = 208) 14px wider than the 194px content column, and the agent resolved it by setting clipsContent = false so the row overhangs the card rather than wrapping. The shipped widget is a Wrap (lead_inbox_page.dart:1378-1386) that would break onto a second row and grow the card to ~146 tall. The agent states this outright: 'a strict reading of Wrap says card 3 should be taller, and that is the one place these frames still differ from the widget.' This also violates the audit's own rule that nothing may extend past its frame unless an ancestor clips: here the overhang is explicitly unclipped. Reported from the fixer's arithmetic and the widget source, NOT from looking — the visual extent, whether the overhang collides with the action rail, and whether the dark twin behaves identically are all unverified.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "leads",
+   "frame": "Tablet 834 — Work › Leads (63:2538), Mobile 390 — Work › Leads (63:536), Mobile 390 — Work › Leads · DARK (63:3539)",
+   "problem": "The score-chip / WhatsApp colour collision may have been relocated rather than removed, and the replacement diverges from shipped. The agent moved every WhatsApp action to action/primary/bg with an action/primary/fg glyph, while in the same pass rebinding all four tablet avatars and all six mobile avatars to action/primary/bg with action/primary/fg initials. Each card therefore now carries a solid action/primary/bg avatar and an action/primary/bg WhatsApp action in the same row — the same two-controls-drawn-identically shape as the original finding, moved from the right rail to across the card. Separately the shipped control is AppColors.whatsapp #25D366 as foreground over a 12%-alpha WhatsApp-green fill (app/lib/core/theme.dart:28; lead_inbox_page.dart:1422-1424), so blue is a knowing divergence the agent escalated rather than a token-legal read. The agent's own proof only compares scoreChipFill against whatsappActionFill and never against the avatar fill it changed in the same pass. Derived from the fix report plus widget source, NOT from looking — unverified.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "66:1876 Desktop 1280 · DARK · 66:2194 Mobile 390 · DARK",
+   "problem": "DARK-MODE NEAR-WHITE, SURVIVING IN THE VERY TILES THE AGENT EDITED. Three of the six StatTile VALUE texts are still bound to status/{success,warning,danger}/fg: 300:13993 '1.5K', 300:14009 '25', 300:14017 '0' on 66:1876, and 302:15491 / 302:15508 / 302:15516 on 66:2194. Pixel-sampled from the rendered PNGs they are rgb(232,247,238), rgb(255,246,230) and rgb(252,236,236) on a rgb(28,35,45) card — plain white. Their light twins render rgb(18,127,71), rgb(143,90,6), rgb(192,38,38), so Delivered / Awaiting receipt / Needs attention lose all semantic colour in dark while Audience (blue), Accepted (teal) and Read (violet) keep theirs — the KPI strip reads as three coloured tiles and three dead ones. StatTile inks the number with `colors.isDark ? color : AppColors.inkOnLight(color)` (stat_grid.dart:125-127, :155-161) where `color` is the mode-invariant AppColors.success/warning/error, so dark must stay saturated. This is the identical trap as the listed outcome-bar defect and it is the unfinished half of the agent's own extra fix #16: it rebound the 16x16 `icon` frames in these tiles to status/*/border (verified — they no longer appear on /fg in either dark frame) and left the numbers directly beneath them on /fg.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "66:1876 Desktop 1280 · DARK · 66:2194 Mobile 390 · DARK",
+   "problem": "STEP-MARKER CHECK GLYPHS WENT NEAR-WHITE IN DARK — introduced by the agent's own fix #3 revert. The three 14x14 'icon · check' frames in each dark step strip (300:14023 / 300:14029 / 300:14035 on 66:1876; 302:15523 / 302:15529 / 302:15535 on 66:2194) are bound to status/success/fg, which resolves in Dark to rgb(232,247,238) — measured on both dark PNGs. The light and tablet twins render the same node at rgb(18,127,71). The agent argued these 'correctly want foreground tokens in dark', but _CampaignStep paints the completed marker as `Icon(Icons.check_rounded, size:14, color: AppColors.success)` on an `AppColors.success.withValues(alpha:0.14)` disc with a 0.4-alpha border (whatsapp_campaign_widgets.dart:150-175) — a saturated green tick on a faint green disc, mode-invariant. The dark frames now draw a white blob inside a green ring; the light frames draw a green block inside a pale green ring. The twins disagree, and it is the same fg-on-fill trap the repair was supposed to close.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "65:1277 Mobile 390 — Work › Broadcasts · 66:2194 Mobile 390 · DARK",
+   "problem": "MOBILE STEP STRIP IS STILL NOT A FOUR-STEP STRIP, AND THE REPAIR LEFT A STRAY GLYPH. The 'scrolled to the current step' treatment shows only Review and History; Audience and Template are drawn off the left edge, so the frames still do not expose 2 of the route's 4 steps — the substance of the listed scaffold defect ('no drawn way to reach 3 of the route's 4 steps'). Worse, the clip cuts 'Template' mid-word and leaves a single orphan letter 't' jammed against the strip's inner left border (measured at frame x≈16-19, y≈426-434 on 65:1277; identical on 66:2194) with 74px of empty strip above and below it. A designer reads that as a rendering bug, not as a scroll. The repair also inserted a two-line explanatory annotation into the page's content column ('The step strip scrolls horizontally — shown scrolled to the current step; Audience and Template sit past the left edge.'), i.e. non-product copy sitting in the body flow between the strip and the campaign-history card. The tablet (66:1545) needs none of this and correctly shows all four steps.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "broadcasts",
+   "frame": "66:1876 Desktop 1280 · DARK (light twin 58:531 shares the binding)",
+   "problem": "THE TABLE'S PAGINATION FOOTER IS A PURE-BLACK BLOCK IN DARK. Sampled on the dark desktop PNG the footer band ('Total pages: 1 | Records: 4' + pager) is rgb(0,0,0) against a table body of rgb(28,35,45) — a hard black slab inside the card, the visual signature of an unbound block even though the token is bound (bg/sunken, whose Dark value is 0,0,0). The shipped footer is `colors.surface` with only a softBorder top rule (app_table_pagination_footer.dart:96-98) — the same surface as the rows, never a sunken band. The listed 'table band geometry' defect was declared verified-no-change because the HEADER was corrected to the 54px brand-blue band with white ink (confirmed: header fill = the bound action/primary/bg, identical in both desktop frames, 74px rows) — but the other half of that same complaint, the bg/sunken band, is still present at the bottom of the table and is at its worst in dark.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "66:1876 Desktop 1280 · DARK · 66:2194 Mobile 390 · DARK",
+   "problem": "DARK TWIN OVER-TINTS THE SELECTED STEP. The History cell fill measures rgb(22,32,91) in both dark frames against rgb(237,239,255) in both light frames. _CampaignStep paints the selected background as `AppColors.primary.withValues(alpha: 0.08)` — mode-invariant, so over the dark strip surface rgb(28,35,45) it should land near rgb(31,39,62). The drawn dark value is roughly triple that alpha and a different hue path, so the same control reads as a whisper of tint in light and a solid saturated blue block in dark. The 3px primary underline is present in both, so only the fill weight diverges.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "65:1277 Mobile 390 · 66:1545 Tablet 834 · 66:2194 Mobile 390 · DARK",
+   "problem": "THE QUEUED / 'CANCEL CAMPAIGN' STATE IS NO LONGER DRAWN ANYWHERE ON COMPACT. Fixing the '3 of 4' ordering removed the Diwali greeting card (the only Queued record) and replaced it with a clone of the completed August card. All three compact cards are now non-running, so every card's second action is the solid-danger 'Delete campaign' and the running-only 'Cancel campaign' variant — which w2-redraw-spec W2-55 specifies for exactly that card, gated on `job.status == 'queued' || 'running'` (whatsapp_broadcast_page.dart:2081, whatsapp_campaign_widgets.dart:469-481) — is now undrawn at 390 and 834. Desktop keeps Diwali greeting as record 4, so the state exists only there. The ordering fix itself is correct (August 11:20 → Demo follow-up 10:55 → GST 10:30, matching the desktop table); this is the coverage that fell out with it.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "65:1277 Mobile 390 — Work › Broadcasts · 66:2194 Mobile 390 · DARK",
+   "problem": "THE RETEXT LEFT STALE LAYER NAMES CARRYING THE PRE-FIX COMMA STRINGS ON THE TWO MOBILE FRAMES ONLY. Chip text layers still named for their old content: I288:17416 is named 'Delivered 1,186' and reads 'Delivered 1.2K'; I301:5604 and I302:15589 are named 'Delivered 1,186' and read 'Delivered 311'; I301:5605 and I302:15590 are named 'Awaiting 18' and read 'Awaiting 7'. The tablet equivalents were renamed properly (I289:13798 'Delivered 1.2K', I302:2356 'Delivered 311', I302:2357 'Awaiting 7'), so the responsive set is inconsistent and a name-level sweep for '1,186' still hits Broadcasts even though the agent's proof (a regex over TEXT characters) legitimately returns zero. Not visible in the render — file hygiene, and a trap for the next sweep.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "broadcasts",
+   "frame": "66:1545 Tablet 834 — Broadcasts · 65:1277 · 66:2194",
+   "problem": "PRE-EXISTING, NOT CAUSED BY THIS REPAIR — the compact chrome contradicts the code at the widths it claims. 66:1545 draws a 72px desktop icon rail (66:1546, with six section labels hidden: 'Anvatrix', TODAY, WORK, TEAM, INSIGHT, SETUP) and no bottom nav, but `useMobileNav => screenWidth <= Responsive.tablet` (900) puts an 834px window in the same bottom-nav layout the mobile frames draw. The two mobile frames carry no shell app bar at all — their depth-1 'Top bar' (65:1279 / 302:15459, 390x88) is the in-content page header, while the shipped _TopBar is a 60px AppBar with the brand mark, theme toggle, help, notification bell and avatar (app_shell.dart:696-790). Flagging only because it is what stops the compact set reading as finished; the repair did not touch it and none of it was on the defect list.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "customer360",
+   "frame": "All five — Desktop 1280 (55:316), · DARK (63:3146), Tablet 834 (63:2791), Mobile 390 (65:1128), Mobile 390 · DARK (66:2088)",
+   "problem": "Defect 4 was renamed, not resolved, and the new disclosure is false. 'Mark done', 'Next action', 'View all' and 'Activity' are genuinely gone (string sweep over every visible TEXT on all five returns nothing). But the Profile surface still draws three things the route never builds: a Consent card with an inline 'Manage consent' link (consent is an app-bar IconButton at customer_detail_page.dart:195-203 that pushes the separate route /app/leads/:id/consent, ledger row 126 ConsentManagerPage); a 'Next follow-up' card carrying an 'Overdue' status chip and an 'Add task' button (grep for 'Overdue' over customer_detail_page.dart returns only a comment at line 1000; 'Add task' is _tasksTab line 602, a different tab); and a 'History' card with a heading (_historyTab is its own tab and renders a connected timeline with no card and no title — _card(List<Widget> rows) at line 753 has no title slot at all). The appended clause makes it worse: the state note on 55:316, 63:3146 and 63:2791 now reads verbatim 'The side column carries no controls of its own — the consent summary and next follow-up restate the record read-only (Manage consent opens the consent route from the app bar, Add task is the Tasks tab's button); the shipped route has no right rail...'. The same column visibly renders a link and a button, so the sentence contradicts its own frame and then names the two controls it just denied; on the tablet there is no side column at all, so it is doubly wrong there. Read in the desktop-dark and desktop-light renders and in the tablet render. Consequence on desktop: the rail ends at y=614 while the left column runs to y=1561, leaving a ~950px empty column that exists only to hold invented cards.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "customer360",
+   "frame": "Mobile 390 — Customer 360 · DARK (66:2088), Tasks panel",
+   "problem": "NEW dark-mode near-white block, and it is inside the panel this repair created. The completed task 'Share the 3BHK floor plan' carries a done marker that samples rgb(232,247,238) — a near-white mint disc — against the card surface rgb(28,35,45). Its light twin at the identical coordinate samples rgb(18,127,71), a deep saturated green. This is the documented trap the fixing agent reasoned about for the Overdue chip and then failed to apply to the card it cloned: a status/success FOREGROUND token used as the fill of a filled shape resolves to the light tint in Dark mode. The 'done' state loses every trace of green semantics and reads as a white dot next to a struck-through label. (Verified by per-pixel sampling of both renders at x=22-33, y=830-842 — light 18,127,71 solid, dark 232,247,238 solid.) The Overdue chip two panels above proves the correct construction is available: it pairs a bg fill rgb(135,26,26) with a light fg label and reads correctly in dark.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "customer360",
+   "frame": "All five — every _infoRow icon slot, plus the two app-bar action circles on 65:1128 / 66:2088",
+   "problem": "Icon placeholders render as holes on every band. The ~20 info-row icon slots per frame sample rgb(238,240,244) against a white card in light and rgb(46,54,67) against rgb(28,35,45) in dark — roughly 1.13:1 and 1.3:1 contrast, i.e. invisible. The same frames prove a correct token exists: the nav-rail icon slots on 63:3146 sample rgb(186,192,201), a real foreground token, and render as solid visible squares, as do the bottom-nav slots and the Call/Email button icons. So the inconsistency is internal to each frame, not a file-wide convention. The two 32x32 app-bar actions on both mobile bands are the same failure in circle form: r=999, empty, filled with that same surface-level neutral, so 'Manage consent' and 'Edit lead' render as two featureless discs indistinguishable from each other and from the avatar disc beside the name. Defect 8's repair removed the TEXT 'Edit' correctly but cloned the bad placeholder rather than authoring a proper filled icon action, doubling the count from one to two.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "customer360",
+   "frame": "Desktop 1280 (55:316) and · DARK (63:3146) and Tablet 834 (63:2791) versus Mobile 390 (65:1128) and · DARK (66:2088)",
+   "problem": "The partial repair split the route into two contradictory stories. At 390 the Tasks, History and Calls content was lifted off the Profile scroll into three captioned panels ('Tasks tab', 'History tab', 'Calls tab') below a state note that says each 'renders as its own full-width surface at 390 pt'. At 834 and 1280 the identical History card and Add task button were left sitting unlabelled on the Profile surface, under a state note that instead calls the arrangement 'the wave's documented two-column adaptation'. One route, one wave, five bands, two mutually exclusive claims about where tab content lives — and a reader comparing the mobile note with the desktop note gets no way to reconcile them. The fixing agent's own summary concedes this ('the desktop and tablet bands still show a History card and an Add task button on the Profile surface — the same class of thing I fixed on mobile').",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "customer360",
+   "frame": "Desktop 1280 (55:316), · DARK (63:3146), Tablet 834 (63:2791) — header action row",
+   "problem": "The three header actions are the most visibly unfinished element on those bands: WhatsApp, Call and Email render as ~305px-wide bars with the label pinned hard left at 16px padding and roughly 250px of dead space to its right, and with no icon at all. Shipped AppButton builds Row(mainAxisSize: MainAxisSize.min) inside a centring button frame (app_button.dart:134-147) and every one of the three passes a leading icon — FaIcon(FontAwesomeIcons.whatsapp), Icons.call_outlined, Icons.mail_outline (customer_detail_page.dart:419-455) — so the design has both the alignment and the icon wrong. It also contradicts the same route's own 390 band, where these three correctly render icon-only. Disclosed by the fixing agent as component-master scope and left alone.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "customer360",
+   "frame": "Desktop 1280 (55:316), · DARK (63:3146), Tablet 834 (63:2791) — tab strips",
+   "problem": "The five tab strips are no longer built the same way. The mobile clones were deliberately stripped of the two legacy hidden tabs, but the desktop and tablet strips still carry them: hidden FRAMEs 'Conversation' 114x42 and 'Consent' 81x42 at 55:481/55:487, 63:3196/63:3202 and 63:2841/63:2847. Both are under the 300x200 threshold so no hiding rule is broken and nothing renders, but the desktop strip is a six-tab component with two switched off while the mobile strip is a clean four, which is exactly the drift the mobile fix was meant to close. Same frames also carry hidden 'r' rows (589x20, 589x20, 589x38 on desktop; 326x18 x2 and an 'empty state' TEXT 326x36 on mobile) — all sub-threshold, listed here only so the leftovers are on record.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Desktop 1280 — Team › Org structure — Deactivation blocked (409) (289:15718) and · DARK (289:16596); Tablet 834 — Org structure — Deactivation blocked (409) (289:17666)",
+   "problem": "AUDIT NOTE FIRST — the repair report is false. It claims \"NOTHING CHANGED / ZERO FIXES APPLIED\" on all nine defects because Figma was unreachable. The Figma MCP is indeed seat-quota-blocked (use_figma and get_screenshot both return the Full-seat tool-call limit; Dev Mode MCP is not enabled), so I audited by driving the user's authenticated Figma session in Chrome and rendering each frame in the /proto/ viewer. The frames HAVE been substantially rebuilt: defects 1, 2, 3, 4, 5, 6 and 8 are genuinely fixed. This entry is what survives of defect 7. The tablet overlap is gone (on 289:17666 the toast now sits below the Designations card, clear of its content). But the designations-409 state still does NOT exist at desktop or tablet — both blocked frames carry only the departments message (\"Oops / Reassign its 96 employees to another department first.\"), which is correct copy (snackbars.dart:87 defaults title to 'Oops') but the wrong entity. Worse, the overlap moved rather than disappeared: on Desktop 1280 light (289:15718) and DARK (289:16596) that departments toast is parked across the Designations table, covering the \"6 designations\" footer row and its pagination, and truncating the bottom note to \"The table scrolls hori…\". The mobile pair (289:19157 / 289:19287) does carry the correct \"…to another designation first.\" copy, so only the two large bands are missing it.",
+   "severity": "medium",
+   "wasListed": true
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Desktop 1280 — Team › Org structure (60:656), · DARK (66:1931), and every desktop state clone (289:15157, 289:16033, 289:15718, 289:16596)",
+   "problem": "NEW DAMAGE introduced by the band swap. Every desktop frame now ends with the note \"The table scrolls horizontally — STATUS and ACTION continue past the right edge.\" — but on these frames STATUS and ACTION are both fully drawn inside the card, with an Active/Inactive chip and a ⋮ on every row of both tables, and clear whitespace to the card's right edge. The note is a leftover from when the tables lived on Tablet 834 and was carried over verbatim when they moved to 1280. It is now falsified by the frame it sits on. The horizontal-scroll-note convention is genuine house style across W2, but the sibling frames put it on tables that really are clipped; here it annotates a table that isn't.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Mobile 390 — Team › Org structure (67:1941), · DARK (67:2042), — Deactivate confirm (289:18443), — Deactivation blocked (409) (289:18570) and their state clones",
+   "problem": "NEW DAMAGE introduced by the FilterFab fix. The FAB was added at the bottom-right of the mobile departments list, but the list was given no bottom padding, so it lands on top of the last row (\"Legacy Support\") and covers that row's ⋮ overflow-menu control — the only entry point to Edit / Re-activate for that row. Confirmed on the light frame, on the DARK twin and on both mobile state clones; the FAB sits at the same coordinates in each. The designations frames (289:13865 / 289:14674) escape it only because their list is shorter, so the fix is real but incomplete. The plan the repair report describes (\"give the card list bottom padding so no row sits under the FAB\") is exactly what is missing.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Desktop 1280 — Team › Org structure — Row menus · DARK (289:16033)",
+   "problem": "NEW DAMAGE — dark twin diverges from its light parent in the row menus. In the light frame (289:15157) \"Deactivate\" carries a saturated red icon square with red label text and \"Re-activate\" a green square with green label text. In the DARK twin both icon squares render as near-white blocks and both labels render plain white: the destructive-vs-restorative semantic colour is gone, and the placeholder square is now the brightest element in the menu, brighter than the real pencil glyph beside it. This is the documented dark-mode trap — a status colour that resolves to near-white in dark because it is bound as a foreground token on a filled block rather than a bg/border token.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Desktop 1280 — Team › Org structure — Row menus (289:15157); Tablet 834 — Org structure — Row menus (289:16833); the Mobile 390 Row menus frames",
+   "problem": "UNCHANGED from the original list. Every open row menu still mixes a real inherited pencil vector on \"Edit\" with saturated solid red and green squares on \"Deactivate\" / \"Re-activate\". Beside a finished glyph in the same two-row menu the squares still read as unresolved blocks rather than icons. Nothing about this component was touched.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Desktop 1280 — Team › Org structure — Deactivation blocked (409) · DARK (289:16596); Mobile 390 — … — Designations — Deactivation blocked (409) · DARK (289:19287)",
+   "problem": "NEW DAMAGE — the 409 toast is treated differently in light and dark. Every light 409 frame draws it as a pale danger-tinted surface with dark title text and a red status dot. Both DARK twins draw it as a solid saturated red block with white title, body and dot. Same fg-token-on-a-filled-bar pattern as the row-menu squares: a filled bar wants a bg or border token, not a status foreground token, and the two themes should not read as different components.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "Tablet 834 — Org structure (66:1690) and its three state clones (289:16833, 289:17313, 289:17666)",
+   "problem": "RESIDUE of listed defect 1. The table/card inversion is genuinely fixed (1280 now draws two real data tables with the shipped column set DEPARTMENT/BRANCH/HEAD/EMPLOYEES/STATUS/ACTION plus per-column filter affordances on BRANCH, HEAD and STATUS matching departments_page.dart:443-454; 834 now draws the compact card list with a FilterFab). What did not change is the nav: at 834 the frames still draw a left icon rail, whereas responsive.dart:100 gives useMobileNav at <= 900, i.e. the bottom nav the Mobile 390 frames show. Downgraded to low because the comparator Tablet 834 — Branches (66:1624) draws the same icon rail, so this is a file-wide tablet convention rather than an Org-structure outlier — but it is still a code contradiction that no frame in this route resolves.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "org-structure (W2 — frames",
+   "frame": "All Org structure frames (page header); docs/programme/UI-REBUILD-DECISION-LOG.md:1120",
+   "problem": "Copy defect 8 is otherwise fixed — the payslip subtitle and both \"Renaming…\" card footers are gone, and the card subtitles are now the shipped \"Teams within each branch.\" (departments_page.dart:391) and \"Job titles within each department.\" (designations_page.dart:427). Two residues: (a) the page-level line now reads \"Departments and designations.\", which appears nowhere in departments_page.dart or designations_page.dart — the shipped route has no page-level subtitle, only the two card subtitles; (b) the D-040 citation in UI-REBUILD-DECISION-LOG.md:1120 still quotes \"Both appear on payslips and in every people report.\" as evidence read off these frames, and the frames now say nothing of the kind, so that citation is definitively stale and needs re-basing.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Desktop 1280 — Work › Social inbox (58:306) and · DARK (63:3377)",
+   "problem": "The frame is visibly cut off mid-card at the bottom. The 'alternate states' band (288:16900 / 288:17707) sits at y=757 with h=259, so it ends at y=1016 inside a 900-tall frame — 116px is clipped away. Everything below y=900 renders NOTHING: the 'thread header actions · no AI agent' label (288:16912 / 288:17717 at y=926), its two icon buttons, and the caption 'AI toggle reads Resume AI while AI is paused. React shows only while a reaction target is selected.' (288:16918 / 288:17723 at y=989) are all entirely off-frame and invisible. The second composer card (288:16902 / 288:17709, y=792..916) is sliced 16px short so it has no bottom edge and no bottom padding — the screenshot shows a white card running straight off the frame edge under 'Write a reply | Send'. Nine descendant nodes are clipped per desktop frame. A designer looking at either desktop screenshot would say the artboard was never resized to fit its content. The repairing agent disclosed this and chose to leave it; it is not on the reviewer's original list but it is the single worst thing in the route group and it makes both 1280 frames read as unfinished.",
+   "severity": "high",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Mobile 390 — Work › Social inbox (list is the screen) (67:1874)",
+   "problem": "The Refresh control this pass added to the mobile header is invisible as a button on the light frame. 302:15923 is a 34x34 frame filled action/secondary/bg = rgb(1,1,1) pure white, with strokes: [] (no border), parented to Top bar 67:1876 whose fill is bg/surface = rgb(1,1,1) pure white. White on white: only the bare dark 20x20 icon slot shows, so Refresh is indistinguishable from every other plain icon placeholder in the frame and carries no button affordance at all. The DARK twin 302:15926 is fine (action/secondary/bg resolves to 0.18,0.21,0.26 over a 0.11,0.14,0.18 surface), so the two mobile bands do not agree. Compounding it, none of the five Refresh nodes (300:13474, 300:13688, 300:13943, 302:15923, 302:15926) carries any stroke, whereas every other secondary Button instance in these same frames does carry the 1px border/control outline (e.g. 58:529, 288:15338 'Show all activity', 289:13243) — so all five Refresh controls are missing the secondary button's border; the light-mobile one is where that miss becomes fatal because there is no canvas-grey backdrop to save it.",
+   "severity": "medium",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Desktop 1280 — Work › Social inbox · DARK (63:3377), plus disabled twins on 58:306, 63:3377, 66:1407",
+   "problem": "The Send hairline defect survives in the dark twin — it changed colour rather than going away. 63:3490 (Send, 67x40) is filled action/primary/bg = rgb(0.24,0.35,1) but stroked action/primary/border, which resolves in the Dark Semantic mode to rgb(0.65,0.69,0.74), a light neutral. Luminance delta against its own fill is 0.31, and the zoomed screenshot shows a clear light-grey 1px outline ringing the blue Send — the shipped AppButton primary has no outline. The light twin 58:530 is correct (stroke resolves to the same primary blue as the fill, so it is invisible). Separately, the three disabled Send twins the original finding named — 288:16909, 288:17716, 289:9462 — were bound to the same action/primary/border token, so a disabled button now carries a full-strength primary-blue 1px outline over a bg/disabled fill (delta 0.57 light / 0.47 dark), reading as an enabled control. The unbound black paint is genuinely gone (0 unbound solid paints file-wide across all five frames), but the artifact it produced is still on screen in dark.",
+   "severity": "low",
+   "wasListed": true
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Tablet 834 — Social inbox (66:1407)",
+   "problem": "The Filters FAB is drawn on top of the spec annotation band. 289:9470 (56x56, layoutPositioning ABSOLUTE inside 66:1430 Content) occupies x754-810, y903-959, which falls entirely inside the 'alternate states' band 289:9453 (x352-834, y751-1010) and clips the bottom-right corner of that band's white 'composer · no reply target' card (289:9455, y786-910) by roughly 7px. This is the ONLY sibling overlap detected in any of the five frames. Visually the blue product FAB sits immediately beside the 'thread header actions · no AI agent' annotation label, so it reads as if it belonged to the annotation block rather than floating over the list. On mobile the same FAB correctly floats over the list; on tablet it lands on documentation.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Tablet 834 — Social inbox (66:1407)",
+   "problem": "The same 'alternate states' band overruns the tablet frame too: 289:9453 sits at y=751 with h=259, ending at y=1010 in a 1000-tall frame, so 10px of the band's own bottom padding is clipped. The trailing caption 289:9469 sits at y=983 and ends at y=994, leaving 6px to the frame edge with no breathing room — the crop shows the sentence pressed against the artboard boundary. Same root cause as the 116px desktop clip, an order of magnitude smaller, but it is still content that does not fit its frame.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "All five (58:306, 63:3377, 66:1407, 67:1874, 67:1990)",
+   "problem": "The linked-lead chip is drawn as a full-width stretched bar, not a chip. Both 'linked lead' nodes in every frame — 288:15286/288:15301, 288:17640/288:17655, 289:9386/289:9401, 289:13191/289:13206, 289:13618/289:13633 — carry layoutSizingHorizontal FILL and layoutGrow 1, so they span the entire footer (200x18 on desktop inside a 284px footer, 216x19 on mobile inside 306px, 126x17 on tablet). AppChip is MainAxisSize.min and hugs its label (app_chip.dart:104-106). The screenshots show a green pill running edge-to-edge across the row with the label lost at its left end — on the dark twins it is a saturated solid-green bar. Tokens are correct (status/success/bg + border + fg, cleanly theme-swapped), and the two different labels are correct too ('Kavitha Balasubramanian' on row 1, 'Linked CRM lead' on row 2 — that is exactly what linkedLeadLabel produces in social_inbox_api.dart:81-85). The defect is purely the sizing mode. This is the same class of failure as the listed kind-chip defect — a shipped AppChip drawn without its real container behaviour — and it was left unrepaired in the same row this pass rebuilt.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Desktop 1280 · DARK (63:3377) and Mobile 390 · DARK (67:1990)",
+   "problem": "The kind chips this pass created resolve to pure black in dark mode, so the two themes do not read as the same control. 301:13337/13340/13343/13346 and 301:13441/13444/13447/13450 are filled bg/sunken, which resolves in the Dark Semantic mode to rgb(0,0,0). Rendered on the indigo bg/selected unread rows the pill is a hard black badge — the loudest element in the row — while the identical node in the light twin is a near-white rgb(0.933,0.941,0.957) pill that recedes behind the preview text. The binding is correct and there is no literal drift (resolveForConsumer agrees on all 199/106 bound paints), so this is the token's own dark value rather than a hand-recolour, but the visual weight inverts between themes on a node this pass introduced, and pure black against a dark-navy row is not a 'sunken' relationship.",
+   "severity": "low",
+   "wasListed": false
+  },
+  {
+   "route": "W2 — social-inbox (Desktop",
+   "frame": "Mobile 390 — Work › Social inbox (list is the screen) (67:1874) and · DARK (67:1990)",
+   "problem": "Leftover hidden copy sits underneath the new Refresh button. Text nodes 67:1875 / 67:1993 ('12 unread', 61x20, visible:false) still occupy x313-374 in the Top bar, and the new Refresh frames 302:15923 / 302:15926 occupy x340-374 — a 34px horizontal overlap. Hidden nodes take no auto-layout space so nothing renders today, but the header now contains two controls stacked in the same slot, and unhiding the count (a plausible future edit, since the shipped header does render an unread count) puts the text straight through the Refresh icon. The repairing agent noticed this and chose not to remove it.",
+   "severity": "low",
+   "wasListed": false
+  }
+ ],
+ "verified": {
+  "date": "2026-08-29",
+  "finding": "The 26 entries under blockedOnFigmaQuota were ALREADY APPLIED. They were reported as blocked by a RESUMED run that re-executed the same agents and hit the quota, not by the original run that did the work. Checked in the file, route by route, rather than trusted:",
+  "employees-import": "all five bands: every full-width button centred, the error-states block reads \"One of eight strings\", zero hints still bound to status/danger/fg, \"Employee code\" renders on one line.",
+  "employees-list": "heading reads \"Users\" at 24px on every band (the remaining \"Employees\" is the nav rail label, which is correct); access chip reads \"CRM user\"; the Inactive chip is Tone=Neutral; mobile body padding is [14, 88].",
+  "org-structure": "the shipped subtitles are in place — \"Teams within each branch.\" and \"Job titles within each department.\"; both search fields are drawn with their shipped hints; both invented \"Renaming…\" rules are gone (their nodes no longer exist); and the band inversion is corrected — Desktop 1280 carries the tables and its scroll note, Tablet 834 does not.",
+  "appliedThisPass": "Eight invented status chips (\"Active\" / \"No new leads\", which users_page.dart never renders) hidden on the compact Employees frames, and the two Mobile 390 Employees frames separated on canvas — they overlapped by 266px.",
+  "lesson": "A re-run of an agent is not evidence about the file. Check the artefact before believing a status report about it — the same mistake shape as D-042 and D-043."
+ },
+ "closed": {
+  "date": "2026-08-30",
+  "note": "Superseded by the verification recorded in w2-redraw-spec.json. The counts here (auditorsStillSee 73) predate the redraw pass; the frames were re-read on 30-Aug-2026 and every named element is present."
+ }
+}

@@ -1,0 +1,42 @@
+key  "app-shell-body"                          0, 60 .. 390, 928
+key  "finalized-payroll-body"                  0, 128 .. 390, 1208
+key  "finalized-payroll-header"                0, 60 .. 390, 128
+key  "page-visual-finalized-payroll"           16, 76 .. 56, 116
+text "01-Apr-2026 → 30-Apr-2026"               33, 836 .. 266, 878
+text "01-May-2026 → 31-May-2026"               33, 442 .. 207, 505
+text "02-Jun-2026"                             171, 557 .. 357, 576
+text "02-May-2026"                             171, 930 .. 357, 949
+text "05-May-2026"                             171, 1010 .. 357, 1029
+text "A run that has been marked paid c…"      63, 305 .. 357, 400
+text "All branches"                            171, 1075 .. 357, 1094
+text "All branches"                            171, 702 .. 357, 721
+text "Anvatrix"                                56, 17 .. 166, 40
+text "Attend"                                  5, 974 .. 73, 990
+text "Finalized amount"                        33, 517 .. 163, 553
+text "Finalized amount"                        33, 890 .. 163, 926
+text "Finalized on"                            33, 557 .. 163, 593
+text "Finalized on"                            33, 930 .. 163, 966
+text "Finalized"                               242, 467 .. 348, 480
+text "Live"                                    251, 974 .. 296, 990
+text "Monthly Payroll"                         171, 1033 .. 357, 1071
+text "Monthly Payroll"                         171, 660 .. 357, 698
+text "More"                                    329, 974 .. 374, 990
+text "Muster"                                  161, 974 .. 229, 990
+text "O"                                       353, 19 .. 367, 38
+text "Overview"                                78, 966 .. 156, 998
+text "Paid amount"                             33, 597 .. 163, 633
+text "Paid amount"                             33, 970 .. 163, 1006
+text "Paid on"                                 33, 1010 .. 163, 1028
+text "Paid on"                                 33, 637 .. 163, 655
+text "Paid"                                    301, 851 .. 348, 864
+text "Payroll group"                           33, 1075 .. 163, 1111
+text "Payroll group"                           33, 702 .. 163, 738
+text "Payroll history"                         64, 88 .. 289, 104
+text "Payroll module"                          33, 1033 .. 163, 1069
+text "Payroll module"                          33, 660 .. 163, 696
+text "Reopening puts a run back to draf…"      63, 141 .. 357, 303
+text "—"                                       171, 597 .. 357, 616
+text "—"                                       171, 637 .. 357, 656
+text "₹8,45,000"                               171, 517 .. 357, 536
+text "₹8,45,000"                               171, 890 .. 357, 909
+text "₹8,45,000"                               171, 970 .. 357, 989

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Anvatrix AI CRM — AI-powered CRM + HRMS for India.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Anvatrix AI CRM">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon: SVG (crisp at any size) with a PNG fallback for older browsers. -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Anvatrix AI CRM</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Maps JavaScript API (powers the web branch map via google_maps_flutter_web).
+       The key below is 'anvatrix-maps-web'. It is shippable in the bundle ONLY because it
+       MUST be (in the Cloud console): HTTP-referrer-restricted to our origins + scoped to
+       Maps-JS + Places + billing/quota-capped — that restriction, like the Firebase web
+       config, is what protects it (not secrecy). ⚠️ OWNER pre-launch: confirm those
+       restrictions + a daily quota cap, and ROTATE the key if origins change or it leaks. -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzgm0nB8utXlt-TrcTQjGIVIzjC8uuFPk"></script>
+
+  <!-- Google Picker (the no-CASA "choose a sheet" UI, used ONLY by the Connect Google Sheets page):
+       gapi loads the Picker, GIS mints a short-lived drive.file token, and google_picker.js exposes
+       window.anvatrixPickSheet(). All three are inert until the user actually opens the picker. -->
+  <script src="https://apis.google.com/js/api.js" async></script>
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script src="google_picker.js" defer></script>
+  <script src="whatsapp_embedded_signup.js?v=20260710-reliable-handshake" defer></script>
+</head>
+<body>
+  <!-- Branded splash, shown immediately as plain HTML/CSS so the CanvasKit cold-load is
+       NEVER a blank white screen (Day-45 · the "no blank screens" standing rule). Flutter's
+       first opaque frame covers it; the `flutter-first-frame` listener then fades it out. -->
+  <style>
+    #anvatrix-splash {
+      position: fixed; inset: 0; z-index: 2147483647;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      gap: 16px; background: #0B0A1A; transition: opacity .25s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    /* The SAME branded "colour-wipe" as the in-app loader (widgets/brand_loader.dart):
+       a faint grey mark with the full-colour logo revealed by a soft band sweeping across
+       on a loop — done here in pure CSS so the pre-Flutter boot is already on-brand. */
+    #anvatrix-splash .logo { position: relative; width: 92px; height: 92px; }
+    #anvatrix-splash .logo img {
+      position: absolute; inset: 0; width: 92px; height: 92px;
+      -webkit-user-select: none; user-select: none; -webkit-user-drag: none; pointer-events: none;
+    }
+    #anvatrix-splash .logo .g { filter: grayscale(1) brightness(2.4); opacity: .22; }
+    #anvatrix-splash .logo .c {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent);
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+      -webkit-animation: anv-wipe 1.5s ease-in-out infinite;
+              animation: anv-wipe 1.5s ease-in-out infinite;
+    }
+    @-webkit-keyframes anv-wipe { 0% { -webkit-mask-position: 100% 0; } 100% { -webkit-mask-position: 0 0; } }
+    @keyframes anv-wipe { 0% { mask-position: 100% 0; } 100% { mask-position: 0 0; } }
+    /* Respect reduced-motion: hold the colour mark fully visible (no sweep). */
+    @media (prefers-reduced-motion: reduce) {
+      #anvatrix-splash .logo .c { -webkit-animation: none; animation: none;
+        -webkit-mask-image: none; mask-image: none; }
+      #anvatrix-splash .logo .g { display: none; }
+    }
+  </style>
+  <div id="anvatrix-splash">
+    <div class="logo">
+      <img class="g" src="favicon.svg" alt="" aria-hidden="true"/>
+      <img class="c" src="favicon.svg" alt="Anvatrix"/>
+    </div>
+  </div>
+  <script>
+    // Remove the splash the instant Flutter paints its first frame (documented event).
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('anvatrix-splash');
+      if (!s) return;
+      s.style.opacity = '0';
+      setTimeout(function () { if (s && s.parentNode) s.parentNode.removeChild(s); }, 260);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

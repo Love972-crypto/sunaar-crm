@@ -1,0 +1,32 @@
+# Keep the production image small + secret-free. Anything matched here is NOT
+# copied into the build context, so it can never end up in the image.
+
+# Dependencies are installed inside the image (npm ci), never copied from host.
+node_modules
+
+# Secrets — NEVER bake .env into an image (it holds DB/JWT/Razorpay/SMTP creds).
+.env
+.env.*
+*.env
+# The Firebase service-account JSON is injected at runtime as a Render Secret File,
+# never copied into the image.
+firebase-service-account.json
+
+# Tests + test artifacts — not needed at runtime.
+test
+tests
+**/*.test.js
+coverage
+
+# VCS + tooling noise.
+.git
+.gitignore
+.dockerignore
+Dockerfile
+*.md
+.vscode
+.idea
+npm-debug.log*
+
+# Load-test harness (dev only).
+loadtest

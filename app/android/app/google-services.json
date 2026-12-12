@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "428790526300",
+    "project_id": "anvatrix-crm",
+    "storage_bucket": "anvatrix-crm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:428790526300:android:b4a208d90aca5776e39199",
+        "android_client_info": {
+          "package_name": "com.anvatrix.aicrm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFTrgXFnOwnLDZmWr-PRZ2f9dxOeQfRPA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

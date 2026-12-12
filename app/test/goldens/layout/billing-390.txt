@@ -1,0 +1,52 @@
+key  "app-shell-body"                          0, 60 .. 390, 1528
+key  "billing-body"                            0, 109 .. 390, 1779
+key  "billing-header"                          0, 60 .. 390, 109
+text "/mo"                                     102, 819 .. 142, 838
+text "/mo"                                     103, 1131 .. 142, 1150
+text "/mo"                                     135, 1468 .. 174, 1487
+text "/mo"                                     70, 536 .. 110, 555
+text "10 users"                                59, 875 .. 357, 892
+text "20K leads"                               60, 1213 .. 357, 1230
+text "2K leads"                                59, 901 .. 357, 918
+text "3 users"                                 60, 592 .. 357, 609
+text "50 users"                                60, 1187 .. 357, 1204
+text "500 leads"                               60, 618 .. 357, 635
+text "AI follow-ups"                           59, 1628 .. 357, 1645
+text "Anvatrix"                                56, 17 .. 166, 40
+text "Attend"                                  5, 1574 .. 73, 1590
+text "Billing & plans"                         16, 76 .. 374, 97
+text "Call recording"                          59, 1602 .. 357, 1619
+text "Call recording"                          60, 1265 .. 357, 1282
+text "Current plan"                            122, 674 .. 293, 694
+text "ERP integration"                         59, 1654 .. 357, 1671
+text "Enterprise"                              33, 1407 .. 357, 1430
+text "Everything to get started"               34, 502 .. 352, 520
+text "For large organizations"                 33, 1434 .. 326, 1452
+text "For scaling sales teams"                 34, 1097 .. 327, 1115
+text "For small, growing teams"                33, 785 .. 339, 803
+text "Free"                                    34, 475 .. 357, 498
+text "Growth"                                  34, 1070 .. 252, 1093
+text "Live"                                    251, 1574 .. 296, 1590
+text "Monthly"                                 90, 397 .. 186, 416
+text "More"                                    329, 1574 .. 374, 1590
+text "Muster"                                  161, 1574 .. 229, 1590
+text "O"                                       353, 19 .. 367, 38
+text "Overview"                                78, 1566 .. 156, 1598
+text "POPULAR"                                 275, 1074 .. 349, 1088
+text "Starter"                                 33, 758 .. 357, 781
+text "Unlimited leads"                         59, 1550 .. 357, 1567
+text "Unlimited users"                         59, 1524 .. 357, 1541
+text "Upgrade"                                 156, 1324 .. 261, 1339
+text "Upgrade"                                 156, 1714 .. 261, 1729
+text "Upgrade"                                 156, 987 .. 261, 1002
+text "WhatsApp BSP"                            59, 1576 .. 357, 1593
+text "WhatsApp BSP"                            59, 927 .. 357, 944
+text "WhatsApp BSP"                            60, 1239 .. 357, 1256
+text "WhatsApp usage & cost is billed b…"      63, 122 .. 357, 194
+text "WhatsApp usage & cost"                   54, 321 .. 350, 341
+text "Yearly"                                  218, 397 .. 300, 416
+text "You are on the Free plan."               79, 244 .. 357, 282
+text "₹0"                                      34, 543 .. 66, 559
+text "₹1,499"                                  33, 1475 .. 131, 1491
+text "₹799"                                    33, 826 .. 98, 842
+text "₹999"                                    34, 1138 .. 99, 1154

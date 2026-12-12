@@ -1,0 +1,22 @@
+{
+  "$comment": [
+    "Places where the code KNOWINGLY differs from what a gate would otherwise",
+    "assert. Every entry needs a reason, a consequence and an owner, because the",
+    "alternative is a gate quietly weakened until it checks nothing.",
+    "",
+    "This is not a suppression list. A gate still reports each deviation on every",
+    "run; the entry only stops it failing the build."
+  ],
+  "fontsNotBundled": [],
+  "$resolved": [
+    {
+      "what": "fontsNotBundled",
+      "families": [
+        "Noto Sans Devanagari",
+        "Roboto Mono"
+      ],
+      "date": "2026-08-28",
+      "note": "Both families are now bundled in app/pubspec.yaml. Noto Sans Devanagari at 400/500/600/700 - the four weights the contract uses - and Roboto Mono at 400, the only weight `mono/md` declares. Verified from the TTF cmap that all four Devanagari faces carry U+0905, U+0915, U+093F and U+0964, and from OS/2 usWeightClass that they are genuinely four distinct weights. The list is kept EMPTY rather than deleted so the next unbundled family still fails S4 rather than finding no structure to attach to."
+    }
+  ]
+}

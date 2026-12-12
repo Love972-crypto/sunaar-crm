@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "jetro": {
+      "type": "stdio",
+      "command": "C:\\Users\\samir\\.jetro\\runtime\\node-win32-x64.exe",
+      "args": [
+        "C:\\Users\\samir\\.jetro\\mcp-server\\index.js"
+      ],
+      "env": {
+        "JET_WORKSPACE": "d:\\Apps\\Anvatrix AI CRM",
+        "JET_API_URL": "https://api.jetro.ai",
+        "PATH": "C:\\Users\\samir\\.jetro\\runtime;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin\\x64;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin;C:\\Python314\\Scripts\\;C:\\Python314\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\nodejs\\;C:\\ProgramData\\chocolatey\\bin;C:\\Program Files\\Tailscale\\;C:\\Program Files\\GitHub CLI\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;C:\\Program Files\\dotnet\\;C:\\Program Files\\Git LFS;C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2026.2.1\\;c:\\Users\\samir\\AppData\\Local\\Programs\\cursor\\resources\\app\\codeBin;C:\\Users\\samir\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\samir\\AppData\\Roaming\\npm;C:\\flutter\\bin;C:\\Users\\samir\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\samir\\AppData\\Local\\Pub\\Cache\\bin;C:\\Users\\samir\\AppData\\Local\\Pub\\Cache\\bin;D:\\Apps\\PyCharm\\PyCharm 2026.1.3\\bin;C:\\Users\\samir\\.local\\bin;c:\\users\\samir\\appdata\\roaming\\python\\python314\\scripts;C:\\Users\\samir\\.dotnet\\tools;C:\\Users\\samir\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.2-full_build\\bin;"
+      }
+    }
+  }
+}

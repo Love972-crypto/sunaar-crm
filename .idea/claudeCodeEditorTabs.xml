@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeEditorTabs">
+    <option name="activeSessionId" value="109daab7-cf68-4a6e-b094-6581f5d57620" />
+    <option name="openSessionIds">
+      <list>
+        <option value="cb4ccb59-92f6-4fe5-b273-19617fafd12d" />
+        <option value="6e8bc660-28e1-4c8b-ab37-b83c5e8253cb" />
+        <option value="e3aebd60-1db6-475e-977c-8135c2577d34" />
+        <option value="5c81fd36-ce8f-4d53-9343-e2cbe5b4dcdc" />
+        <option value="109daab7-cf68-4a6e-b094-6581f5d57620" />
+      </list>
+    </option>
+    <option name="sessionPaths">
+      <map>
+        <entry key="cb4ccb59-92f6-4fe5-b273-19617fafd12d" value="/sessions/new" />
+      </map>
+    </option>
+    <option name="sessionTitles">
+      <map>
+        <entry key="cb4ccb59-92f6-4fe5-b273-19617fafd12d" value="Claude Code" />
+      </map>
+    </option>
+  </component>
+</project>

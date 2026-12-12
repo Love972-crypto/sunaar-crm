@@ -1,0 +1,39 @@
+key  "app-shell-body"                          0, 60 .. 390, 1528
+key  "page-visual-payroll-groups"              16, 76 .. 56, 116
+key  "payroll-groups-body"                     0, 357 .. 390, 1046
+key  "payroll-groups-header"                   0, 60 .. 390, 357
+text "0 heads"                                 215, 888 .. 304, 906
+text "1 employee"                              52, 888 .. 180, 906
+text "1 head"                                  240, 672 .. 317, 690
+text "1"                                       273, 395 .. 289, 418
+text "1"                                       346, 1471 .. 356, 1481
+text "12 employees"                            52, 672 .. 205, 690
+text "13"                                      151, 395 .. 184, 418
+text "2 groups"                                16, 579 .. 374, 597
+text "2"                                       29, 395 .. 45, 418
+text "Active templates"                        51, 370 .. 117, 387
+text "Active"                                  278, 627 .. 348, 640
+text "Active"                                  278, 862 .. 348, 875
+text "Anvatrix"                                56, 17 .. 166, 40
+text "Attend"                                  5, 1574 .. 73, 1590
+text "Calendar days"                           52, 746 .. 357, 763
+text "Calendar days"                           52, 936 .. 357, 953
+text "Created 05-Jan-2026"                     52, 694 .. 294, 712
+text "Created 05-Jan-2026"                     52, 910 .. 294, 928
+text "Direct + branch defaults"                151, 422 .. 239, 454
+text "ESI"                                     81, 723 .. 114, 735
+text "Employees assigned"                      173, 370 .. 239, 387
+text "Factory Workers"                         33, 622 .. 243, 664
+text "It applies from the next run that…"      63, 237 .. 357, 332
+text "Live"                                    251, 1574 .. 296, 1590
+text "More"                                    329, 1574 .. 374, 1590
+text "Moving someone between groups doe…"      63, 145 .. 357, 235
+text "Muster"                                  161, 1574 .. 229, 1590
+text "O"                                       353, 19 .. 367, 38
+text "Office Staff"                            33, 857 .. 243, 878
+text "Overview"                                78, 1566 .. 156, 1598
+text "PF / ESI / PT / LWF"                     273, 422 .. 361, 454
+text "PF"                                      40, 723 .. 63, 735
+text "Payroll groups"                          64, 88 .. 274, 104
+text "Search group name..."                    57, 491 .. 361, 512
+text "With statutory"                          295, 370 .. 361, 387

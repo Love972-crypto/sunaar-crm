@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__9f7f42ea-8995-49bb-bbd3-d01e4ef4a6c2__use_figma"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo MANDATORY UI/UX GATE (Figma-first, 28-Aug-2026): Before ANY UI or UX change - pages, screens, widgets, dialogs, styles, layout, theme, icons, motion, on-screen copy - you MUST read docs/programme/FIGMA-SOURCE-MANIFEST.md then docs/programme/PROHIBITED-UI-SOURCES.md then the route row in docs/programme/ROUTE-ROLE-STATE-LEDGER.md. Figma frames are the ONLY visual source. UIUX.md and FinalUIrule.md are deleted and permanently prohibited as design sources. Do not start production screen implementation before gates G0-G4 are approved.",
+            "statusMessage": "Loading Figma-first UI gate",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "echo MANDATORY DATABASE MIGRATION GATE: Before schema, RLS, index, constraint, seed, backfill, or migrate SQL work, READ the Database Migration Gate in AGENTS.md. The owner runs only npm run migrate:all for normal catch-up; every migration needs registry, RLS when tenant-scoped, strict probes, repeat-no-op safety, and tests. Agents NEVER execute a DB-writing migration.",
+            "statusMessage": "Loading migration gate",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

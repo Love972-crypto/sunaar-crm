@@ -1,0 +1,4927 @@
+{
+ "generatedFrom": "app/lib/core/router.dart + app/lib/pages/app/app_shell.dart",
+ "routeCount": 127,
+ "personas": [
+  {
+   "id": "anon",
+   "label": "signed out",
+   "role": null,
+   "crm": false
+  },
+  {
+   "id": "owner",
+   "label": "super_admin (owner)",
+   "role": "super_admin",
+   "crm": true
+  },
+  {
+   "id": "admin-crm",
+   "label": "admin - CRM",
+   "role": "admin",
+   "crm": true
+  },
+  {
+   "id": "admin-hr",
+   "label": "admin - HR-only",
+   "role": "admin",
+   "crm": false
+  },
+  {
+   "id": "manager-crm",
+   "label": "manager - CRM",
+   "role": "manager",
+   "crm": true
+  },
+  {
+   "id": "manager-hr",
+   "label": "manager - HR-only",
+   "role": "manager",
+   "crm": false
+  },
+  {
+   "id": "user-crm",
+   "label": "user - CRM",
+   "role": "user",
+   "crm": true
+  },
+  {
+   "id": "user-hr",
+   "label": "user - HR-only",
+   "role": "user",
+   "crm": false
+  }
+ ],
+ "reachablePerPersona": {
+  "anon": 12,
+  "owner": 113,
+  "admin-crm": 123,
+  "admin-hr": 79,
+  "manager-crm": 70,
+  "manager-hr": 52,
+  "user-crm": 40,
+  "user-hr": 27
+ },
+ "rows": [
+  {
+   "path": "/splash",
+   "line": 831,
+   "pages": [
+    "SplashPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/",
+   "line": 832,
+   "pages": [
+    "LandingPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "-> /app/org",
+    "admin-crm": "-> /app/attendance",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/login",
+   "line": 833,
+   "pages": [
+    "LoginPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [
+    "auth_api",
+    "sso_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "-> /app/org",
+    "admin-crm": "-> /app/attendance",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/signup",
+   "line": 838,
+   "pages": [],
+   "aliasOnly": true,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "-> /app/org",
+    "admin-crm": "-> /app/attendance",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/signup/wizard",
+   "line": 839,
+   "pages": [
+    "SignupWizardPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [
+    "auth_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "-> /app/org",
+    "admin-crm": "-> /app/attendance",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/privacy",
+   "line": 843,
+   "pages": [
+    "PrivacyPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/terms",
+   "line": 847,
+   "pages": [
+    "TermsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/security",
+   "line": 848,
+   "pages": [
+    "SecurityPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/dpa",
+   "line": 852,
+   "pages": [
+    "DpaPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/grievance",
+   "line": 853,
+   "pages": [
+    "GrievancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/legal/privacy",
+   "line": 857,
+   "pages": [
+    "PrivacyPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": "settings",
+   "title": "Privacy Policy",
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/legal/terms",
+   "line": 866,
+   "pages": [
+    "TermsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": "settings",
+   "title": "Terms of Service",
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/legal/security",
+   "line": 875,
+   "pages": [
+    "SecurityPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": "settings",
+   "title": "Security",
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/legal/dpa",
+   "line": 884,
+   "pages": [
+    "DpaPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": "settings",
+   "title": "Data Processing Agreement",
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/legal/grievance",
+   "line": 893,
+   "pages": [
+    "GrievancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": "settings",
+   "title": "Grievance Redressal",
+   "family": "Public & legal",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app",
+   "line": 902,
+   "pages": [
+    "LeadInboxPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "leads",
+   "apis": [
+    "customer_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/onboarding",
+   "line": 906,
+   "pages": [
+    "OnboardingTourPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [
+    "onboarding_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/attendance",
+   "line": 910,
+   "pages": [
+    "PunchInOutPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "attendance",
+   "apis": [
+    "attendance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/org",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/attendance/history",
+   "line": 914,
+   "pages": [
+    "MyAttendancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/org",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/attendance/register",
+   "line": 921,
+   "pages": [
+    "AttendanceRegisterPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "attendance-register",
+   "apis": [
+    "attendance_api",
+    "shift_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/attendance/permissions",
+   "line": 928,
+   "pages": [
+    "AttendancePermissionsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "attendance-permissions",
+   "apis": [
+    "attendance_permissions_api",
+    "branch_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/attendance/corrections",
+   "line": 934,
+   "pages": [
+    "MyCorrectionsHistoryPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [
+    "attendance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/attendance/corrections/queue",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/attendance/corrections/queue",
+   "line": 938,
+   "pages": [
+    "PendingCorrectionsQueuePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "corrections-queue",
+   "apis": [
+    "attendance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/attendance/corrections",
+    "user-hr": "-> /app/attendance/corrections"
+   }
+  },
+  {
+   "path": "/app/attendance/corrections/:id",
+   "line": 945,
+   "pages": [
+    "CorrectionDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "attendance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/leave",
+   "line": 953,
+   "pages": [],
+   "aliasOnly": true,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/leave/queue",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/leave/balance",
+   "line": 962,
+   "pages": [
+    "LeaveBalancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [
+    "leave_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/leave/queue",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/leave/history",
+   "line": 966,
+   "pages": [
+    "LeaveHistoryPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "leave",
+   "apis": [
+    "leave_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/leave/queue",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/leave/queue",
+   "line": 970,
+   "pages": [
+    "LeaveApprovalPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "leave-queue",
+   "apis": [
+    "leave_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/leave/history",
+    "user-hr": "-> /app/leave/history"
+   }
+  },
+  {
+   "path": "/app/leave/balance-summary",
+   "line": 974,
+   "pages": [
+    "LeaveBalanceSummaryPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "leave-balances",
+   "apis": [
+    "branch_api",
+    "leave_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/leave/history",
+    "user-hr": "-> /app/leave/history"
+   }
+  },
+  {
+   "path": "/app/leave/:id",
+   "line": 978,
+   "pages": [
+    "LeaveDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "leave_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/holidays",
+   "line": 983,
+   "pages": [
+    "HolidayCalendarPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "holidays",
+   "apis": [
+    "branch_api",
+    "holiday_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/my-payslips",
+   "line": 989,
+   "pages": [
+    "MyPayslipsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "my-payslips",
+   "apis": [
+    "payslip_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/org",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/dashboard",
+   "line": 993,
+   "pages": [
+    "DashboardPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "dashboard",
+   "apis": [
+    "dashboard_api",
+    "sync_health_api",
+    "task_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/org",
+   "line": 1000,
+   "pages": [
+    "OrgOverviewPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "org-overview",
+   "apis": [
+    "dashboard_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/hr-policy",
+   "line": 1005,
+   "pages": [
+    "HrPolicyPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "hr-policy",
+   "apis": [
+    "config_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/movement/my",
+   "line": 1013,
+   "pages": [
+    "MyMovementPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "movement-my",
+   "apis": [
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/movement/queue",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/movement/queue",
+   "line": 1017,
+   "pages": [
+    "MovementQueuePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "movement-queue",
+   "apis": [
+    "branch_api",
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/movement/my",
+    "user-hr": "-> /app/movement/my"
+   }
+  },
+  {
+   "path": "/app/movement/live",
+   "line": 1021,
+   "pages": [
+    "MovementLivePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "movement-live",
+   "apis": [
+    "branch_api",
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/movement/my",
+    "user-hr": "-> /app/movement/my"
+   }
+  },
+  {
+   "path": "/app/movement/history",
+   "line": 1025,
+   "pages": [
+    "MovementHistoryPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "movement-reports",
+   "apis": [
+    "branch_api",
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/movement/my",
+    "user-hr": "-> /app/movement/my"
+   }
+  },
+  {
+   "path": "/app/movement/settings",
+   "line": 1029,
+   "pages": [
+    "MovementSettingsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "movement-settings",
+   "apis": [
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/movement/my",
+    "manager-hr": "-> /app/movement/my",
+    "user-crm": "-> /app/movement/my",
+    "user-hr": "-> /app/movement/my"
+   }
+  },
+  {
+   "path": "/app/movement/:id",
+   "line": 1033,
+   "pages": [
+    "MovementDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "attendance_api",
+    "movement_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/leave-types",
+   "line": 1039,
+   "pages": [
+    "LeaveTypesPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "leave-types",
+   "apis": [
+    "leave_type_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/pipeline",
+   "line": 1043,
+   "pages": [
+    "PipelinePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "pipeline",
+   "apis": [
+    "customer_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/tasks",
+   "line": 1047,
+   "pages": [
+    "TasksPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "tasks",
+   "apis": [
+    "task_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/calls",
+   "line": 1051,
+   "pages": [
+    "CallLogsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "calls",
+   "apis": [
+    "call_log_api",
+    "call_sync_api",
+    "customer_api",
+    "settings_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/calls/sync-health",
+    "admin-crm": "Android only (web -> /app)",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "Android only (web -> /app)",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "Android only (web -> /app)",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/calls/sync-health",
+   "line": 1055,
+   "pages": [
+    "SyncHealthPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "sync-health",
+   "apis": [
+    "sync_health_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/calls/coaching-queue",
+   "line": 1060,
+   "pages": [
+    "CoachingQueuePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "coaching-queue",
+   "apis": [
+    "call_log_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/calls/report",
+   "line": 1064,
+   "pages": [
+    "CallReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "call-report",
+   "apis": [
+    "call_log_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "web only (Android -> /app)",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/source-performance",
+   "line": 1068,
+   "pages": [
+    "SourcePerformancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": "source-performance",
+   "apis": [
+    "source_performance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/funnel",
+   "line": 1073,
+   "pages": [
+    "FunnelReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "funnel_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/crm",
+   "line": 1079,
+   "pages": [
+    "CrmReportsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "crm-reports",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/crm-settings",
+   "line": 1083,
+   "pages": [
+    "CrmSettingsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "crm-settings",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/embed",
+   "line": 1089,
+   "pages": [
+    "EmbedManagerPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "embed_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/reports/crm",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/reports/crm",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/embed/:token",
+   "line": 1093,
+   "pages": [
+    "EmbedViewPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Public embed",
+   "navId": null,
+   "apis": [
+    "embed_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "token-invalid",
+    "token-expired"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/sso/callback",
+   "line": 1099,
+   "pages": [
+    "SsoCallbackPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Entry & identity",
+   "navId": null,
+   "apis": [
+    "sso_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid-credentials",
+    "locked",
+    "expired-session",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "YES",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/reports/agent-productivity",
+   "line": 1106,
+   "pages": [
+    "AgentProductivityReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "agent_productivity_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/sla-breach",
+   "line": 1111,
+   "pages": [
+    "SlaBreachReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "sla_breach_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/schedules",
+   "line": 1116,
+   "pages": [
+    "ReportSchedulesPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "report_schedule_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/custom",
+   "line": 1121,
+   "pages": [
+    "CustomReportsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "saved_report_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/reports/daily-punch",
+   "line": 1129,
+   "pages": [
+    "DailyPunchReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "reports_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/reports/working-hours",
+   "line": 1133,
+   "pages": [
+    "WorkingHoursReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "reports_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/reports/leave-taken",
+   "line": 1137,
+   "pages": [
+    "LeaveTakenReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "reports_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/reports/corrections",
+   "line": 1141,
+   "pages": [
+    "CorrectionReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "reports_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/reports/overtime",
+   "line": 1145,
+   "pages": [
+    "OvertimeReportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": null,
+   "apis": [
+    "reports_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/reports",
+   "line": 1152,
+   "pages": [
+    "ReportsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "reports",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/whatsapp-broadcasts",
+   "line": 1156,
+   "pages": [
+    "WhatsAppBroadcastPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "whatsapp-broadcasts",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/integrations",
+   "line": 1160,
+   "pages": [
+    "IntegrationsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "integrations",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/settings",
+   "line": 1164,
+   "pages": [
+    "SettingsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "settings",
+   "apis": [
+    "notification_api",
+    "settings_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/settings/custom-fields",
+   "line": 1169,
+   "pages": [
+    "CustomFieldsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [
+    "custom_field_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/ai-agents",
+   "line": 1173,
+   "pages": [
+    "AiAgentsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [
+    "ai_agent_api",
+    "whatsapp_template_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/security",
+   "line": 1177,
+   "pages": [
+    "SecuritySettingsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "security",
+   "apis": [
+    "security_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/sso",
+   "line": 1181,
+   "pages": [
+    "SsoConfigPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "sso",
+   "apis": [
+    "sso_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/email-suppression",
+   "line": 1185,
+   "pages": [
+    "EmailSuppressionPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [
+    "email_suppression_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/whatsapp-templates",
+   "line": 1189,
+   "pages": [
+    "TemplateManagementPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "whatsapp-templates",
+   "apis": [
+    "whatsapp_template_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/whatsapp-templates/new",
+   "line": 1193,
+   "pages": [
+    "SubmitTemplatePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "customer_api",
+    "upload_api",
+    "whatsapp_connect_api",
+    "whatsapp_template_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/automations",
+   "line": 1200,
+   "pages": [
+    "WorkflowBuilderPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [
+    "automation_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/automations/new",
+   "line": 1204,
+   "pages": [
+    "AutomationFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/automations/runs",
+   "line": 1216,
+   "pages": [
+    "AutomationRunsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [
+    "automation_runs_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/automations/:id/edit",
+   "line": 1220,
+   "pages": [
+    "AutomationFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/whatsapp-connect",
+   "line": 1227,
+   "pages": [
+    "WhatsAppConnectPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "whatsapp-connect",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/settings/webhooks",
+   "line": 1233,
+   "pages": [
+    "WebhookSubscriptionsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [
+    "webhook_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/webhook-deliveries",
+   "line": 1237,
+   "pages": [
+    "WebhookDeliveriesPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [
+    "webhook_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/audit-log",
+   "line": 1244,
+   "pages": [
+    "AuditLogPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "audit-log",
+   "apis": [
+    "audit_log_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/dpdp",
+   "line": 1259,
+   "pages": [
+    "DpdpDsrPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "dpdp",
+   "apis": [
+    "dpdp_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/settings/data-export",
+   "line": 1263,
+   "pages": [
+    "DataExportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "data-export",
+   "apis": [
+    "dpdp_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/settings",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/settings"
+   }
+  },
+  {
+   "path": "/app/social/facebook-connect",
+   "line": 1267,
+   "pages": [
+    "FacebookConnectPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "facebook-connect",
+   "apis": [
+    "facebook_connect_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/social/instagram-connect",
+   "line": 1274,
+   "pages": [
+    "FacebookConnectPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "instagram-connect",
+   "apis": [
+    "facebook_connect_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/social/inbox",
+   "line": 1282,
+   "pages": [
+    "SocialInboxPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "social-inbox",
+   "apis": [
+    "ai_agent_api",
+    "social_inbox_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/social/instagram-inbox",
+   "line": 1288,
+   "pages": [],
+   "aliasOnly": true,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/social/google-sheets-connect",
+   "line": 1292,
+   "pages": [
+    "GoogleSheetsConnectPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "google-sheets-connect",
+   "apis": [
+    "google_sheets_connect_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/website-forms",
+   "line": 1296,
+   "pages": [
+    "WebsiteFormsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": "website-forms",
+   "apis": [
+    "lead_forms_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/lead-webhooks",
+   "line": 1300,
+   "pages": [
+    "LeadWebhooksPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "lead-webhooks",
+   "apis": [
+    "lead_webhooks_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/webhooks",
+   "line": 1304,
+   "pages": [
+    "WebhooksPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "connected-webhooks",
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/settings/whatsapp-broadcasts",
+   "line": 1310,
+   "pages": [],
+   "aliasOnly": true,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/settings",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/settings",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/billing",
+   "line": 1314,
+   "pages": [
+    "BillingPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Configuration",
+   "navId": "billing",
+   "apis": [
+    "billing_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "saving",
+    "destructive-confirm"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/billing/wa-usage",
+   "line": 1318,
+   "pages": [
+    "WaUsagePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "wa-usage",
+   "apis": [
+    "billing_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/billing/usage",
+   "line": 1323,
+   "pages": [
+    "UsagePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Content surface",
+   "navId": "usage",
+   "apis": [
+    "billing_api",
+    "sync_health_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-data-in-range",
+    "partial-data"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/branches",
+   "line": 1328,
+   "pages": [
+    "BranchesPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "branches",
+   "apis": [
+    "branch_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/branches/new",
+   "line": 1332,
+   "pages": [
+    "BranchFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "branch_api",
+    "geocoding_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/branches",
+    "manager-hr": "-> /app/branches",
+    "user-crm": "-> /app/branches",
+    "user-hr": "-> /app/branches"
+   }
+  },
+  {
+   "path": "/app/assets",
+   "line": 1336,
+   "pages": [
+    "AssetManagementPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "assets",
+   "apis": [
+    "asset_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app/my-assets",
+    "user-hr": "-> /app/my-assets"
+   }
+  },
+  {
+   "path": "/app/my-assets",
+   "line": 1346,
+   "pages": [
+    "MyAssetsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "my-assets",
+   "apis": [
+    "asset_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "-> /app/org",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "YES",
+    "user-hr": "YES"
+   }
+  },
+  {
+   "path": "/app/branches/:id/edit",
+   "line": 1354,
+   "pages": [
+    "BranchFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "branch_api",
+    "geocoding_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/branches",
+    "manager-hr": "-> /app/branches",
+    "user-crm": "-> /app/branches",
+    "user-hr": "-> /app/branches"
+   }
+  },
+  {
+   "path": "/app/branches/:id",
+   "line": 1361,
+   "pages": [
+    "BranchDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "branch_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/users",
+   "line": 1366,
+   "pages": [
+    "UsersPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "users",
+   "apis": [
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/users/new",
+   "line": 1370,
+   "pages": [
+    "UserFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "branch_api",
+    "department_api",
+    "designation_api",
+    "payroll_group_api",
+    "shift_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/users",
+    "manager-hr": "-> /app/users",
+    "user-crm": "-> /app/users",
+    "user-hr": "-> /app/users"
+   }
+  },
+  {
+   "path": "/app/users/import",
+   "line": 1374,
+   "pages": [
+    "EmployeeImportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/users",
+    "manager-hr": "-> /app/users",
+    "user-crm": "-> /app/users",
+    "user-hr": "-> /app/users"
+   }
+  },
+  {
+   "path": "/app/users/:id",
+   "line": 1378,
+   "pages": [
+    "UserDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "attendance_api",
+    "compensation_api",
+    "document_api",
+    "leave_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/departments",
+   "line": 1383,
+   "pages": [
+    "DepartmentsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "departments",
+   "apis": [
+    "branch_api",
+    "department_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/departments/new",
+   "line": 1391,
+   "pages": [
+    "DepartmentsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "branch_api",
+    "department_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/departments",
+    "manager-hr": "-> /app/departments",
+    "user-crm": "-> /app/departments",
+    "user-hr": "-> /app/departments"
+   }
+  },
+  {
+   "path": "/app/designations",
+   "line": 1395,
+   "pages": [
+    "DesignationsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "designations",
+   "apis": [
+    "department_api",
+    "designation_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/designations/new",
+   "line": 1399,
+   "pages": [
+    "DesignationsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "department_api",
+    "designation_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/designations",
+    "manager-hr": "-> /app/designations",
+    "user-crm": "-> /app/designations",
+    "user-hr": "-> /app/designations"
+   }
+  },
+  {
+   "path": "/app/shifts",
+   "line": 1403,
+   "pages": [
+    "ShiftsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "shifts",
+   "apis": [
+    "shift_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "YES",
+    "manager-hr": "YES",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/shifts/new",
+   "line": 1407,
+   "pages": [
+    "ShiftFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "shift_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app/shifts",
+    "manager-hr": "-> /app/shifts",
+    "user-crm": "-> /app/shifts",
+    "user-hr": "-> /app/shifts"
+   }
+  },
+  {
+   "path": "/app/payroll/finalized",
+   "line": 1415,
+   "pages": [
+    "FinalizedPayrollPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "finalized-payroll",
+   "apis": [
+    "payroll_run_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/payroll",
+   "line": 1419,
+   "pages": [
+    "PayrollOverviewPage",
+    "ProcessPayrollPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "payroll-overview",
+   "apis": [
+    "branch_api",
+    "payroll_group_api",
+    "payroll_run_api",
+    "payslip_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/payroll-groups",
+   "line": 1430,
+   "pages": [
+    "PayrollGroupsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "payroll-groups",
+   "apis": [
+    "branch_api",
+    "payroll_group_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/loan-advance",
+   "line": 1436,
+   "pages": [
+    "LoanAdvancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "loan-advance",
+   "apis": [
+    "loans_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/arrears",
+   "line": 1442,
+   "pages": [
+    "ArrearsPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "arrears",
+   "apis": [
+    "loans_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/fnf",
+   "line": 1450,
+   "pages": [
+    "FnfSettlementPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "fnf",
+   "apis": [
+    "fnf_api",
+    "user_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "YES",
+    "manager-crm": "-> /app",
+    "manager-hr": "-> /app",
+    "user-crm": "-> /app",
+    "user-hr": "-> /app"
+   }
+  },
+  {
+   "path": "/app/import",
+   "line": 1456,
+   "pages": [
+    "ImportWizardPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": "import-leads",
+   "apis": [
+    "import_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/import/consent",
+   "line": 1464,
+   "pages": [
+    "ConsentImportPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": "consent-import",
+   "apis": [
+    "import_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/imports",
+   "line": 1469,
+   "pages": [
+    "ImportHistoryPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Data operation",
+   "navId": "import-history",
+   "apis": [
+    "import_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "no-results-after-filter",
+    "partial-page",
+    "bulk-selection",
+    "export-in-progress"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "-> /app/attendance",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "-> /app/attendance",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/leads/new",
+   "line": 1484,
+   "pages": [
+    "LeadFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "customer_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/leads/:id/edit",
+   "line": 1488,
+   "pages": [
+    "LeadFormPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [
+    "customer_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/leads/:id/conversation",
+   "line": 1497,
+   "pages": [
+    "ConversationPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "ai_agent_api",
+    "customer_api",
+    "whatsapp_template_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/leads/:id/consent",
+   "line": 1509,
+   "pages": [
+    "ConsentManagerPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "customer_api",
+    "parental_consent_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/leads/:id",
+   "line": 1516,
+   "pages": [
+    "CustomerDetailPage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Detail surface",
+   "navId": null,
+   "apis": [
+    "customer_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "not-found",
+    "stale",
+    "related-empty"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  }
+ ]
+}

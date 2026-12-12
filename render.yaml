@@ -1,0 +1,216 @@
+# ============================================================================
+# Anvatrix AI CRM — Render Blueprint (Day 70 go-live)
+# ----------------------------------------------------------------------------
+# ONE web service: the Node/Express backend (backend/Dockerfile). The background
+# sweepers (reminder / sla / importCleanup / dunning / attendanceReminder /
+# leaveAccrual / onboardingDrip) run IN-PROCESS inside this same service — they
+# are started by start() in src/server.js. So V1 needs NO separate worker /
+# cron service; one always-on web instance covers everything.
+#
+# HOW TO USE
+#   1. Push this file at the repo root.
+#   2. Render dashboard → New → Blueprint → pick this repo → it reads render.yaml.
+#   3. Every env var below is `sync: false` → Render does NOT read a value from
+#      git; you paste each one in the dashboard (or its "Environment" group).
+#      Real secrets (DB password, JWT, Razorpay live, SMTP, R2) live ONLY there.
+#   4. See LAUNCH-RUNBOOK.md §1 (the full var checklist) + §2 (deploy steps).
+#
+# Rollback: Render keeps every prior deploy → service → "Deploys" → a previous
+# build → "Rollback to this deploy" (1-click). See LAUNCH-RUNBOOK.md §9.
+# ============================================================================
+
+services:
+  - type: web
+    name: anvatrix-backend
+    runtime: docker            # build from backend/Dockerfile (NOT a buildpack)
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend   # build context = backend/ (matches the Dockerfile COPY paths)
+    region: singapore          # nearest to the India SMB userbase + the Neon Singapore DB
+    plan: starter              # always-on (the in-process sweepers must not sleep). Bump if needed.
+    healthCheckPath: /health   # the trivial root-of-/health liveness; NEVER /health/db (that hits Neon)
+    autoDeploy: true           # deploy on push to the connected branch (turn off if you prefer manual)
+    # No buildCommand/startCommand here: the Dockerfile's `CMD ["node","src/server.js"]`
+    # is the start command, and `npm ci --omit=dev` happens in the image build.
+    envVars:
+      # ── Server ────────────────────────────────────────────────────────────
+      - key: NODE_ENV
+        value: production       # safe to commit — not a secret; drives isProd (fail-closed CORS, etc.)
+      - key: PORT
+        value: "3000"           # the container EXPOSEs 3000; Render maps the public 443 → this
+      - key: LOG_LEVEL
+        value: info
+      - key: APP_BASE_URL
+        sync: false             # https://crm.anvatrix.org  (the Flutter web app origin)
+      - key: API_BASE_URL
+        sync: false             # https://crmapi.anvatrix.org  (this backend's own public base)
+      - key: CORS_ORIGINS
+        sync: false             # https://crm.anvatrix.org,https://admin.anvatrix.org (fail-CLOSED if empty in prod)
+
+      # ── Postgres / Neon (one endpoint, three RLS role identities) ──────────
+      - key: DATABASE_URL
+        sync: false             # postgres://anvatrix_app:***@HOST/anvatrix?sslmode=require  (runtime app role)
+      - key: PGSSLMODE
+        value: require          # Neon requires TLS
+      - key: PG_POOL_MAX
+        value: "10"
+      - key: PG_ADMIN_POOL_MAX
+        value: "5"
+      # The RLS-enforced runtime role (anvatrix_app) — what the server connects as.
+      - key: ANVATRIX_APP_DB_USER
+        sync: false
+      - key: ANVATRIX_APP_DB_PASSWORD
+        sync: false
+      # The cross-tenant/platform runtime role (anvatrix_platform_app) — pre-auth, webhooks, platform.
+      - key: ANVATRIX_PLATFORM_DB_USER
+        sync: false
+      - key: ANVATRIX_PLATFORM_DB_PASSWORD
+        sync: false
+      # The OWNER role (neondb_owner) — DDL + seeds ONLY. The long-running server never
+      # opens it; it is needed by the one-time migrate/seed CLI runs (LAUNCH-RUNBOOK §3),
+      # which you run from a Render Shell or your laptop. Set it if you run migrations
+      # via a Render Shell on this service.
+      - key: PGUSER
+        sync: false
+      - key: PGPASSWORD
+        sync: false
+      - key: PGHOST
+        sync: false             # optional — only if you use discrete PG* instead of DATABASE_URL
+      - key: PGDATABASE
+        value: anvatrix
+      - key: PGPORT
+        value: "5432"
+
+      # ── JWT secrets ────────────────────────────────────────────────────────
+      - key: JWT_SECRET
+        sync: false             # shared fallback
+      - key: JWT_SECRET_TENANT
+        sync: false
+      - key: JWT_SECRET_PLATFORM
+        sync: false
+      - key: JWT_ISSUER
+        value: https://crmapi.anvatrix.org
+
+      # ── Email provider (Day 106) — Resend HTTP transport; SMTP below is the rollback ──
+      # Flip EMAIL_PROVIDER to 'resend' ONLY after the Resend domain shows Verified + mail-tester
+      # passes. To roll back: set EMAIL_PROVIDER=smtp (the SMTP_* block stays populated). RESEND_API_KEY
+      # is required when provider=resend (the server refuses to boot without it in prod).
+      - key: EMAIL_PROVIDER
+        value: smtp
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+
+      # ── SMTP / mail (legacy fallback — one sender for invoices, dunning, OTP, reset, drip) ─────
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: Anvatrix AI CRM
+      - key: MAIL_FROM_EMAIL
+        sync: false             # e.g. billing@anvatrix.org (must align with SPF/DKIM)
+
+      # ── Cloudflare R2 (private import bucket + public images bucket) ────────
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false             # PRIVATE — imports + invoice PDFs
+      - key: R2_ENDPOINT
+        sync: false             # https://<account>.r2.cloudflarestorage.com
+      - key: R2_REGION
+        value: auto
+      - key: R2_PUBLIC_BUCKET
+        sync: false             # PUBLIC — logos/avatars
+      - key: R2_PUBLIC_BASE_URL
+        sync: false             # https://pub-xxxx.r2.dev (or a custom domain)
+
+      # ── Google Maps Platform (Places; server-side only) ─────────────────────
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+
+      # ── Razorpay (LIVE keys at go-live) ──────────────────────────────────────
+      - key: RAZORPAY_KEY_ID
+        sync: false             # rzp_live_*** at launch
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false             # SAME string as the Razorpay dashboard webhook secret
+
+      # ── GST seller profile (drives seed-gst-settings.js — the seller row) ───
+      - key: GST_SELLER_LEGAL_NAME
+        sync: false
+      - key: GST_SELLER_STATE_CODE
+        sync: false             # 2-digit GST state code (e.g. 24 = Gujarat)
+      - key: GST_SELLER_GSTIN
+        sync: false             # 15-char GSTIN
+      - key: GST_SELLER_TRADE_NAME
+        sync: false             # optional
+      - key: GST_SELLER_ADDRESS
+        sync: false             # optional
+      - key: GST_SELLER_PAN
+        sync: false             # optional
+      - key: GST_SELLER_EMAIL
+        sync: false             # optional (e.g. billing@anvatrix.org)
+
+      # ── Firebase Cloud Messaging (push) ──────────────────────────────────────
+      # firebase-admin reads a service-account JSON file at FIREBASE_SERVICE_ACCOUNT_PATH.
+      # On Render, add the JSON as a Secret File (Settings → Secret Files), then point
+      # this var at its mount path (e.g. /etc/secrets/firebase-service-account.json).
+      - key: FIREBASE_SERVICE_ACCOUNT_PATH
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+
+      # ── Sentry (error monitoring — set AFTER the first deploy, §7) ───────────
+      - key: SENTRY_DSN
+        sync: false             # unset = Sentry stays a no-op; set the real project DSN in prod
+
+      # ── Shared Anvatrix Meta App (Facebook/Instagram Lead Ads — Day 111) ─────
+      # ONE Meta App (App ID 1020276163723511) serves every tenant. Inbound FB/IG
+      # `leadgen` webhooks hit /v1/webhooks/meta and are HMAC-verified with META_APP_SECRET;
+      # the GET subscription handshake checks META_VERIFY_TOKEN. If EITHER is unset the
+      # webhook acks-and-DROPS every lead ({skipped:meta_not_configured}) and the callback
+      # URL can never be verified in the Meta App Dashboard → no FB lead ever reaches the
+      # CRM. See docs/social-media/facebook.md.
+      - key: META_APP_ID
+        sync: false             # 1020276163723511 (non-secret; Meta App → Settings → Basic)
+      - key: META_APP_SECRET
+        sync: false             # Meta App → Settings → Basic → App Secret (KEEP SECRET)
+      - key: META_VERIFY_TOKEN
+        sync: false             # any strong random string; paste the SAME value into
+                                # Meta App → Webhooks → "Verify token"
+      - key: WA_EMBEDDED_SIGNUP_CONFIG_ID
+        sync: false             # 1717802672672363 (Meta WhatsApp Embedded Signup config)
+      # META_GRAPH_API_VERSION (default v26.0) / META_MAX_LEADGEN_ITEMS (default 100)
+      # have safe defaults in src/config.js — leave UNSET unless you must override.
+
+      # ── First platform_owner (npm run seed:platform — run once) ──────────────
+      - key: PLATFORM_OWNER_EMAIL
+        sync: false
+      - key: PLATFORM_OWNER_NAME
+        value: Platform Owner
+      - key: PLATFORM_OWNER_MOBILE
+        sync: false
+      - key: PLATFORM_OWNER_PASSWORD
+        sync: false
+
+      # ── Bootstrap super_admin (npm run seed — optional dev/demo tenant) ──────
+      - key: BOOTSTRAP_EMAIL
+        sync: false
+      - key: BOOTSTRAP_PASSWORD
+        sync: false
+
+      # Sweeper tunables (REMINDER_*, SLA_*, DUNNING_*, ATT_REMINDER_*,
+      # LEAVE_ACCRUAL_*, ONBOARDING_DRIP_*) all have safe defaults in src/config.js —
+      # leave them UNSET in prod. Only override one if you must (see backend/.env.example).

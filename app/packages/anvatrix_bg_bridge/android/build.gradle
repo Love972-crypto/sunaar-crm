@@ -1,0 +1,40 @@
+// Minimal library module. AGP + Kotlin versions come from the host project's
+// settings.gradle.kts plugins block (declared there with `apply false`), so this
+// module deliberately has NO buildscript classpath of its own — one classloader,
+// zero version skew with the app.
+//
+// Built-in Kotlin (Flutter 3.44+): this module intentionally does NOT apply the Kotlin
+// Gradle Plugin itself. Flutter's FlutterPluginUtils.detectApplyingKotlinGradlePlugin
+// sees no KGP declared here and applies it for us, which (a) still compiles this module's
+// Kotlin and (b) keeps this plugin OUT of the "plugins that apply KGP" build warning.
+// Do NOT re-declare the Kotlin Gradle Plugin here — that re-triggers the warning and,
+// on AGP 9, also breaks compilation of this module.
+group = "com.anvatrix.bg_bridge"
+version = "0.1.0"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "com.anvatrix.bg_bridge"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 24
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Pin the Kotlin jvmTarget to 17 once the Kotlin plugin is on the project (Flutter applies
+// it for us). `plugins.withId` defers this until the `kotlin` extension exists, so it never
+// fails at evaluation time, and this line does not match Flutter's KGP-application regex.
+plugins.withId("kotlin-android") {
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        }
+    }
+}

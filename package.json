@@ -1,0 +1,16 @@
+{
+  "name": "anvatrix-ai-crm-gates",
+  "private": true,
+  "description": "Repository-root manifest. It exists only to give the programme gates one command. CI runs the same command in .github/workflows/gates.yml.",
+  "scripts": {
+    "gates": "node tools/check-ui-sources.mjs && node tools/check-ia-coverage.mjs && node tools/check-contrast.mjs && node tools/check-wave-briefs.mjs && node tools/check-figma-variables.mjs && node tools/check-design-system.mjs && node tools/check-frame-coverage.mjs && node tools/check-frame-contrast.mjs && node tools/check-frame-twins.mjs && node tools/check-frame-overflow.mjs",
+    "check:ui-sources": "node tools/check-ui-sources.mjs",
+    "check:ia-coverage": "node tools/check-ia-coverage.mjs",
+    "check:contrast": "node tools/check-contrast.mjs",
+    "check:wave-briefs": "node tools/check-wave-briefs.mjs",
+    "check:design-system": "node tools/check-design-system.mjs",
+    "build:design-system": "node tools/build-design-system-doc.mjs && node tools/build-design-tokens-dart.mjs",
+    "check:frame-contrast": "node tools/check-frame-contrast.mjs",
+    "check:figma-variables": "node tools/check-figma-variables.mjs"
+  }
+}

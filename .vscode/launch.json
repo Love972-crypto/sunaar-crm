@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "App · Chrome · LOCAL backend",
+      "cwd": "app",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "App · Android · LOCAL backend (emulator)",
+      "cwd": "app",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": ["--dart-define=API_BASE_URL=http://10.0.2.2:3000"]
+    },
+    {
+      "name": "App · Chrome · PRODUCTION backend",
+      "cwd": "app",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define=API_BASE_URL=https://crmapi.anvatrix.org"]
+    }
+  ]
+}

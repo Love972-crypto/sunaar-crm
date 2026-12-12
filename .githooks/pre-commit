@@ -1,0 +1,22 @@
+#!/bin/sh
+# Programme gates, run only when a staged file could break one.
+#
+# This repository has no CI, so `npm run gates` is the entire enforcement story
+# and it depends on someone running it. This hook makes that automatic for the
+# paths that matter. It is NOT enabled by default — enable it once per clone:
+#
+#     git config core.hooksPath .githooks
+#
+# Skip it for a single commit with `git commit --no-verify`.
+
+staged=$(git diff --cached --name-only)
+
+echo "$staged" | grep -qE '^(tools/|docs/programme/|packages/anvatrix_ds/|app/lib/core/theme\.dart|app/pubspec\.yaml)' || exit 0
+
+echo "[pre-commit] running programme gates..."
+if ! npm run --silent gates; then
+  echo ""
+  echo "[pre-commit] BLOCKED. Fix the above, or commit with --no-verify if you"
+  echo "             genuinely mean to land it red and have said so somewhere."
+  exit 1
+fi

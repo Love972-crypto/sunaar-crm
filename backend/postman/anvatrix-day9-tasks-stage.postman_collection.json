@@ -1,0 +1,264 @@
+{
+  "info": {
+    "name": "Anvatrix CRM — Day 9 Tasks + Stage (/v1)",
+    "description": "Day-9 endpoints (apptask Day 9 / Finalblueprint §7.5, §6.2/§6.3).\n\nWHAT'S NEW vs Day 8:\n  • POST /v1/customers/:id/tasks   — create a follow-up task on a customer\n  • GET  /v1/tasks?assigned_to=me&due=today — my task list (role-scoped + RLS-scoped)\n  • PATCH /v1/tasks/:id            — update / complete a task (completing stamps completed_at)\n  • POST /v1/customers/:id/stage   — atomic pipeline-stage move (writes history + updates customer)\n  • Role-based visibility (RBAC): agent sees own, branch_manager sees branch, admin sees all.\n\nHOW TO USE:\n1. Import this file into Postman (File > Import).\n2. Open '0. Login', put your BOOTSTRAP_EMAIL / BOOTSTRAP_PASSWORD in the body, Send. access_token saves automatically.\n3. Run '1. Create customer' → customer_id saves automatically.\n4. Run 2 → 3 → 4 in order (create task → list my tasks today → complete task). task_id chains automatically.\n5. '5. Move stage' needs a {{stage_id}}: you have no pipeline stages yet, so first run the SEED SQL from the chat (it prints stage ids), paste one into the stage_id collection variable, then Send.\n6. '6. Get customer 360' shows the tasks[] and stage_transitions[] you just created.\n\nEdit the {{base_url}} variable if your server isn't on http://localhost:3000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "access_token", "value": "" },
+    { "key": "customer_id", "value": "" },
+    { "key": "task_id", "value": "" },
+    { "key": "stage_id", "value": "" },
+    { "key": "task_due", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0. Login (saves access_token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test('login 200', () => pm.response.to.have.status(200));",
+              "if (json.access_token) {",
+              "  pm.collectionVariables.set('access_token', json.access_token);",
+              "  console.log('access_token saved (', json.access_token.length, 'chars )');",
+              "} else {",
+              "  console.log('NO access_token — check email/password');",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@anvatrix.org\",\n  \"password\": \"REPLACE_WITH_YOUR_BOOTSTRAP_PASSWORD\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["auth", "login"]
+        },
+        "description": "Replace email/password with the super_admin you seeded (BOOTSTRAP_EMAIL / BOOTSTRAP_PASSWORD in .env)."
+      }
+    },
+    {
+      "name": "1. Create customer (saves customer_id)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('created (201) or deduped (200)', () => pm.expect([200, 201]).to.include(pm.response.code));",
+              "const json = pm.response.json();",
+              "if (json.customer && json.customer.id) {",
+              "  pm.collectionVariables.set('customer_id', json.customer.id);",
+              "  console.log('customer_id =', json.customer.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "day9-postman-cust-001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Day9 Test Lead\",\n  \"phone\": \"9811122233\",\n  \"city\": \"Delhi\",\n  \"temperature\": \"warm\",\n  \"source\": { \"source\": \"manual\", \"utm_source\": \"postman\" }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers"]
+        },
+        "description": "Creates a fresh lead to hang tasks + a stage move off. (If you created this number before, you'll get a 200 dedupe — still fine, customer_id is saved.)"
+      }
+    },
+    {
+      "name": "2. Create task on customer (saves task_id)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// due = TODAY 18:00 IST, so the due=today filter in request 3 always matches.",
+              "const ist = new Date(Date.now() + 5.5 * 60 * 60 * 1000);",
+              "const y = ist.getUTCFullYear();",
+              "const m = String(ist.getUTCMonth() + 1).padStart(2, '0');",
+              "const d = String(ist.getUTCDate()).padStart(2, '0');",
+              "pm.collectionVariables.set('task_due', y + '-' + m + '-' + d + 'T18:00:00+05:30');",
+              "console.log('task_due =', pm.collectionVariables.get('task_due'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('task created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json.task && json.task.id) {",
+              "  pm.collectionVariables.set('task_id', json.task.id);",
+              "  console.log('task_id =', json.task.id, '| status:', json.task.status, '| assignee:', json.task.assigned_to_user_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Follow up call with Day9 lead\",\n  \"type\": \"call\",\n  \"due_at\": \"{{task_due}}\",\n  \"description\": \"Day-9 test task — discuss requirements\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}/tasks",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}", "tasks"]
+        },
+        "description": "Creates a task on the customer. Assignee defaults to the customer's owner, else you. due_at is auto-set to today 18:00 IST by the pre-request script so request 3 (due=today) matches."
+      }
+    },
+    {
+      "name": "3. List my tasks (due today)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('list 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "console.log('my tasks due today — total:', json.total);",
+              "pm.test('the task I just created shows up', () =>",
+              "  pm.expect(json.data.map(t => t.id)).to.include(pm.collectionVariables.get('task_id')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/tasks?assigned_to=me&due=today",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "tasks"],
+          "query": [
+            { "key": "assigned_to", "value": "me" },
+            { "key": "due", "value": "today", "description": "today | overdue | upcoming | week" },
+            { "key": "status", "value": "pending", "disabled": true }
+          ]
+        },
+        "description": "Returns { data, page, limit, total }. Role-scoped: as super_admin you'd see all; an agent sees only their own. due windows are computed in IST."
+      }
+    },
+    {
+      "name": "4. Complete task (PATCH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('completed (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('completed_at got stamped', () => pm.expect(json.task.completed_at).to.not.eql(null));",
+              "console.log('status:', json.task.status, '| completed_at:', json.task.completed_at);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/tasks/{{task_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "tasks", "{{task_id}}"]
+        },
+        "description": "Marks the task completed. Setting status='completed' auto-stamps completed_at; moving it back to any other status clears completed_at."
+      }
+    },
+    {
+      "name": "5. Move stage (needs {{stage_id}})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('stage moved (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "console.log('changed:', json.changed, '| stage_id:', json.customer && json.customer.stage_id, '| lifecycle:', json.customer && json.customer.lifecycle_stage);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "day9-postman-stage-001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to_stage_id\": \"{{stage_id}}\",\n  \"reason\": \"Qualified on the call\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}/stage",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}", "stage"]
+        },
+        "description": "Atomic stage move: appends a row to customer_stage_transitions (from→to, dwell time, who, why) AND updates the customer. PREREQUISITE: set the {{stage_id}} collection variable to a real pipeline_stages id — run the SEED SQL from the chat first (it prints stage ids), then paste one here. A 'won'/'lost' stage also flips lifecycle_stage + stamps won_at/lost_at."
+      }
+    },
+    {
+      "name": "6. Get customer 360 (tasks + history)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('360 ok (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "console.log('tasks:', json.tasks.length, '| stage_transitions:', json.stage_transitions.length, '| sources:', json.sources.length);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/v1/customers/{{customer_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "customers", "{{customer_id}}"]
+        },
+        "description": "Full profile. tasks[] is now populated (Day 9) and stage_transitions[] shows the move from request 5."
+      }
+    }
+  ]
+}

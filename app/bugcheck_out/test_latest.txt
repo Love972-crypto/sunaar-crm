@@ -1,0 +1,465 @@
+00:00 +0: loading D:/Apps/Anvatrix AI CRM/app/test/api_client_429_test.dart
+00:00 +0: D:/Apps/Anvatrix AI CRM/app/test/api_client_429_test.dart: 429 stashes the clamped Retry-After + toast flag, then rethrows
+00:00 +1: D:/Apps/Anvatrix AI CRM/app/test/api_client_429_test.dart: missing Retry-After header → defaults to 60s
+00:00 +2: D:/Apps/Anvatrix AI CRM/app/test/api_client_429_test.dart: absurd Retry-After is clamped to 120s (no lock-out)
+00:00 +3: D:/Apps/Anvatrix AI CRM/app/test/api_client_429_test.dart: 429 on the /auth/refresh path does NOT clear the session
+00:13 +4: D:/Apps/Anvatrix AI CRM/app/test/app_boot_render_test.dart: AnvatrixApp boots with the FCM provider wiring and renders without crashing
+00:15 +5: D:/Apps/Anvatrix AI CRM/app/test/app_shell_render_test.dart: Nav labels render PAINTED without a RenderFlex overflow
+00:16 +6: D:/Apps/Anvatrix AI CRM/app/test/app_shell_render_test.dart: Nav labels render PAINTED without a RenderFlex overflow
+00:16 +7: D:/Apps/Anvatrix AI CRM/app/test/app_shell_render_test.dart: Desktop rail (collapsed) renders without an overflow
+00:17 +8: D:/Apps/Anvatrix AI CRM/app/test/attendance_views_render_test.dart: MyAttendancePage — records render a summary card + fine total
+00:18 +9: D:/Apps/Anvatrix AI CRM/app/test/attendance_views_render_test.dart: MyAttendancePage — records render a summary card + fine total
+00:18 +10: D:/Apps/Anvatrix AI CRM/app/test/attendance_views_render_test.dart: MyAttendancePage — records render a summary card + fine total
+00:19 +11: D:/Apps/Anvatrix AI CRM/app/test/attendance_views_render_test.dart: MyAttendancePage — records render a summary card + fine total
+00:20 +12: D:/Apps/Anvatrix AI CRM/app/test/billing_render_test.dart: renders the 4 plan cards + title + monthly price
+00:20 +13: D:/Apps/Anvatrix AI CRM/app/test/billing_render_test.dart: renders the 4 plan cards + title + monthly price
+00:22 +14: D:/Apps/Anvatrix AI CRM/app/test/billing_render_test.dart: renders the 4 plan cards + title + monthly price
+00:22 +15: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchesPage renders the branch list
+00:22 +16: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchesPage renders the branch list
+00:22 +17: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchesPage renders the branch list
+00:23 +18: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchesPage renders the branch list
+00:23 +19: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchesPage renders the branch list
+00:24 +20: D:/Apps/Anvatrix AI CRM/app/test/brand_date_range_picker_test.dart: showBrandDateRange opens a centered Dialog; Apply disabled until a range
+00:24 +21: D:/Apps/Anvatrix AI CRM/app/test/brand_date_range_picker_test.dart: showBrandDateRange opens a centered Dialog; Apply disabled until a range
+00:24 +22: D:/Apps/Anvatrix AI CRM/app/test/brand_date_range_picker_test.dart: showBrandDateRange opens a centered Dialog; Apply disabled until a range
+00:24 +23: D:/Apps/Anvatrix AI CRM/app/test/brand_date_range_picker_test.dart: showBrandDateRange opens a centered Dialog; Apply disabled until a range
+00:24 +24: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:24 +25: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:24 +26: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:24 +27: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:25 +28: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:25 +29: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:25 +30: D:/Apps/Anvatrix AI CRM/app/test/brand_logo_render_test.dart: BrandLogo renders the vector mark (SvgPicture), not a raster
+00:25 +31: D:/Apps/Anvatrix AI CRM/app/test/billing_render_test.dart: empty plan catalog shows an empty state (no blank area)
+00:26 +32: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchFormPage (create) blocks submit when the branch code is empty
+00:26 +33: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchFormPage (create) blocks submit when the branch code is empty
+00:26 +34: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchFormPage (create) blocks submit when the branch code is empty
+00:26 +35: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchFormPage (create) blocks submit when the branch code is empty
+00:27 +36: D:/Apps/Anvatrix AI CRM/app/test/branches_render_test.dart: BranchFormPage (create) blocks submit when the branch code is empty
+00:27 +37: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: unsupported platforms show a clear Android-only state
+00:27 +38: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: unsupported platforms show a clear Android-only state
+00:28 +39: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: unsupported platforms show a clear Android-only state
+00:28 +40: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: unsupported platforms show a clear Android-only state
+00:29 +41: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: unsupported platforms show a clear Android-only state
+00:29 +42: D:/Apps/Anvatrix AI CRM/app/test/consent_manager_render_test.dart: renders all 7 channels + do-not-contact with no crash
+00:29 +43: D:/Apps/Anvatrix AI CRM/app/test/consent_manager_render_test.dart: renders all 7 channels + do-not-contact with no crash
+00:29 +44: D:/Apps/Anvatrix AI CRM/app/test/consent_manager_render_test.dart: renders all 7 channels + do-not-contact with no crash
+00:29 +45: D:/Apps/Anvatrix AI CRM/app/test/consent_manager_render_test.dart: renders all 7 channels + do-not-contact with no crash
+00:29 +46: D:/Apps/Anvatrix AI CRM/app/test/consent_manager_render_test.dart: renders all 7 channels + do-not-contact with no crash
+00:30 +47: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:30 +48: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:30 +49: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:30 +50: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +51: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +52: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +53: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +54: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +55: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +56: D:/Apps/Anvatrix AI CRM/app/test/conversation_page_render_test.dart: open window → free-form composer + bubbles render
+00:31 +57: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: populated local calls render stats, search, and type dropdown
+00:31 +58: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: populated local calls render stats, search, and type dropdown
+00:32 +59: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: populated local calls render stats, search, and type dropdown
+00:32 +60: D:/Apps/Anvatrix AI CRM/app/test/corrections_render_test.dart: detail: a 404 → "Request not available" (the deep-link safety net)
+00:34 +61: D:/Apps/Anvatrix AI CRM/app/test/corrections_render_test.dart: detail: a 404 → "Request not available" (the deep-link safety net)
+00:34 +62: D:/Apps/Anvatrix AI CRM/app/test/corrections_render_test.dart: detail: a 404 → "Request not available" (the deep-link safety net)
+00:34 +63: D:/Apps/Anvatrix AI CRM/app/test/corrections_render_test.dart: detail: a 404 → "Request not available" (the deep-link safety net)
+00:35 +64: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: OEM guide dropdown is searchable
+00:35 +65: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:35 +66: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:35 +67: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:35 +68: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:35 +69: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:36 +70: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:36 +71: D:/Apps/Anvatrix AI CRM/app/test/customer_detail_render_test.dart: Customer detail opens in a sheet-width frame without an infinite-height crash
+00:36 +72: D:/Apps/Anvatrix AI CRM/app/test/corrections_render_test.dart: queue: empty → the three tabs + the pending empty state
+00:36 +73: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:37 +74: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:37 +75: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:37 +76: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:37 +77: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:38 +78: D:/Apps/Anvatrix AI CRM/app/test/call_logs_page_render_test.dart: sync setup and dropdowns render across target widths
+00:38 +79: D:/Apps/Anvatrix AI CRM/app/test/customer_window_chip_test.dart: open window → live countdown chip
+00:38 +80: D:/Apps/Anvatrix AI CRM/app/test/customer_window_chip_test.dart: open window → live countdown chip
+00:39 +81: D:/Apps/Anvatrix AI CRM/app/test/custom_fields_render_test.dart: renders the field list with type + preset badges
+00:39 +82: D:/Apps/Anvatrix AI CRM/app/test/custom_fields_render_test.dart: renders the field list with type + preset badges
+00:39 +83: D:/Apps/Anvatrix AI CRM/app/test/custom_fields_render_test.dart: renders the field list with type + preset badges
+00:40 +84: D:/Apps/Anvatrix AI CRM/app/test/custom_fields_render_test.dart: renders the field list with type + preset badges
+00:40 +85: D:/Apps/Anvatrix AI CRM/app/test/custom_fields_render_test.dart: renders the field list with type + preset badges
+00:40 +86: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:40 +87: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:40 +88: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:41 +89: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:42 +90: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:42 +91: D:/Apps/Anvatrix AI CRM/app/test/dashboard_render_test.dart: Dashboard renders KPIs + pipeline + tasks from the API (not blank)
+00:42 +92: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:42 +93: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:42 +94: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:42 +95: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:42 +96: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:42 +97: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +98: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +99: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +100: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +101: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +102: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +103: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +104: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +105: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +106: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +107: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +108: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +109: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:43 +110: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:45 +111: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:45 +112: D:/Apps/Anvatrix AI CRM/app/test/day64_render_test.dart: HolidayCalendarPage — admin, 1 branch auto-selects + shows holiday
+00:46 +113: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:46 +114: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:46 +115: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +116: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +117: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +118: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +119: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +120: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentsPage renders the list
+00:47 +121: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationsPage renders the list
+00:48 +122: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationsPage renders the list
+00:48 +123: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationsPage renders the list
+00:48 +124: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:48 +125: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:48 +126: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +127: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +128: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +129: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +130: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +131: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +132: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +133: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: renders the form: heading, email field, Send + Cancel
+00:49 +134: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationFormPage (add) renders fields + Create
+00:49 +135: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationFormPage (add) renders fields + Create
+00:49 +136: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: Add department opens as a COMPACT dialog (no full-page AppBar)
+00:49 +137: D:/Apps/Anvatrix AI CRM/app/test/forgot_password_dialog_render_test.dart: Send reset link → POSTs the email + shows the confirmation
+00:50 +138: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationFormPage (add) blocks submit on empty name
+00:50 +139: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationFormPage (add) blocks submit on empty name
+00:50 +140: D:/Apps/Anvatrix AI CRM/app/test/departments_render_test.dart: DepartmentFormPage does not overflow at 390px
+00:50 +141: D:/Apps/Anvatrix AI CRM/app/test/designations_render_test.dart: DesignationsPage card does not overflow at 360px
+00:50 +142: D:/Apps/Anvatrix AI CRM/app/test/import_history_render_test.dart: Import history lists runs + shows Undo only on the undoable one
+00:50 +143: D:/Apps/Anvatrix AI CRM/app/test/import_history_render_test.dart: Import history lists runs + shows Undo only on the undoable one
+00:52 +144: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ mobile (icon-only primary)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/import_wizard_upload_mobile.png": Pixel test failed, 31.59%, 103968px diff detected.
+Failure feedback can be found at /D:/Apps/Anvatrix%20AI%20CRM/app/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///D:/Apps/Anvatrix%20AI%20CRM/app/test/import_wizard_golden_test.dart:51:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:53 +144 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +144 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ mobile (icon-only primary) [E]
+  Test failed. See exception logs above.
+  The test description was: golden: upload step @ mobile (icon-only primary)
+  
+00:53 +145 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +146 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +147 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +148 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +149 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Upload step renders (not blank); primary CTA disabled until a file is picked
+00:53 +150 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ desktop (labeled buttons)
+00:54 +151 -1: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ desktop (labeled buttons)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/import_wizard_upload_desktop.png": Pixel test failed, 50.87%, 406923px diff
+detected.
+Failure feedback can be found at /D:/Apps/Anvatrix%20AI%20CRM/app/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///D:/Apps/Anvatrix%20AI%20CRM/app/test/import_wizard_golden_test.dart:59:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:54 +151 -2: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_render_test.dart: Encoding → Continue loads the preview + renders the column-mapping step
+00:54 +151 -2: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ desktop (labeled buttons) [E]
+  Test failed. See exception logs above.
+  The test description was: golden: upload step @ desktop (labeled buttons)
+  
+00:54 +152 -2: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: encoding step @ mobile
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/import_wizard_encoding_mobile.png": Pixel test failed, 43.73%, 143937px diff
+detected.
+Failure feedback can be found at /D:/Apps/Anvatrix%20AI%20CRM/app/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///D:/Apps/Anvatrix%20AI%20CRM/app/test/import_wizard_golden_test.dart:69:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:54 +152 -3: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: shows the 4 real transparent plans — no Custom / Contact sales
+00:54 +152 -3: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: encoding step @ mobile [E]
+  Test failed. See exception logs above.
+  The test description was: golden: encoding step @ mobile
+  
+00:55 +153 -3: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: shows the 4 real transparent plans — no Custom / Contact sales
+00:55 +153 -3: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: column-mapping step @ mobile (no overflow)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/import_wizard_columns_mobile.png": Pixel test failed, 40.13%, 132084px diff
+detected.
+Failure feedback can be found at /D:/Apps/Anvatrix%20AI%20CRM/app/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///D:/Apps/Anvatrix%20AI%20CRM/app/test/import_wizard_golden_test.dart:79:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:55 +153 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: shows the 4 real transparent plans — no Custom / Contact sales
+00:55 +153 -4: D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: column-mapping step @ mobile (no overflow) [E]
+  Test failed. See exception logs above.
+  The test description was: golden: column-mapping step @ mobile (no overflow)
+  
+00:55 +154 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: shows the 4 real transparent plans — no Custom / Contact sales
+00:56 +155 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +156 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +157 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +158 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +159 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +160 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +161 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +162 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +163 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +164 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +165 -4: D:/Apps/Anvatrix AI CRM/app/test/landing_pricing_render_test.dart: no overflow at the 2x2 width (700px)
+00:56 +166 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: create mode renders "New lead" + "Create lead" + all 4 sections
+00:56 +167 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: create mode renders "New lead" + "Create lead" + all 4 sections
+00:58 +168 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_render_test.dart: LeadInboxPage renders header + empty state (not blank)
+00:58 +169 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_render_test.dart: LeadInboxPage renders header + empty state (not blank)
+00:59 +170 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_render_test.dart: LeadInboxPage renders header + empty state (not blank)
+00:59 +171 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+00:59 +172 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+00:59 +173 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+00:59 +174 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+00:59 +175 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+01:00 +176 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+01:00 +177 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_inbox_tour_test.dart: first-run tour spotlights the search step for a signed-in user
+01:01 +178 -4: D:/Apps/Anvatrix AI CRM/app/test/leave_render_test.dart: balance: CL card + gender-restricted ML row with its note
+01:01 +179 -4: D:/Apps/Anvatrix AI CRM/app/test/leave_render_test.dart: balance: CL card + gender-restricted ML row with its note
+01:02 +180 -4: D:/Apps/Anvatrix AI CRM/app/test/leave_render_test.dart: balance: CL card + gender-restricted ML row with its note
+01:02 +181 -4: D:/Apps/Anvatrix AI CRM/app/test/leave_render_test.dart: balance: CL card + gender-restricted ML row with its note
+01:02 +182 -4: D:/Apps/Anvatrix AI CRM/app/test/legal_pages_render_test.dart: DpaPage renders with the dual-role + Singapore data-residency copy
+01:02 +183 -4: D:/Apps/Anvatrix AI CRM/app/test/legal_pages_render_test.dart: DpaPage renders with the dual-role + Singapore data-residency copy
+01:03 +184 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: valid international phone is accepted (not falsely rejected)
+01:03 +185 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: valid international phone is accepted (not falsely rejected)
+01:03 +186 -4: D:/Apps/Anvatrix AI CRM/app/test/loader_render_test.dart: BrandLoader renders the icon without crashing
+01:03 +187 -4: D:/Apps/Anvatrix AI CRM/app/test/loader_render_test.dart: BrandLoader renders the icon without crashing
+01:03 +188 -4: D:/Apps/Anvatrix AI CRM/app/test/loader_render_test.dart: BrandLoader renders the icon without crashing
+01:03 +189 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: name accepts accented letters and rejects punctuation-only garbage
+01:03 +190 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: name accepts accented letters and rejects punctuation-only garbage
+01:03 +191 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: name accepts accented letters and rejects punctuation-only garbage
+01:03 +192 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: name accepts accented letters and rejects punctuation-only garbage
+01:03 +193 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: name accepts accented letters and rejects punctuation-only garbage
+01:03 +194 -4: D:/Apps/Anvatrix AI CRM/app/test/login_hero_render_test.dart: renders + animates without error (wide then narrow)
+01:04 +195 -4: D:/Apps/Anvatrix AI CRM/app/test/login_hero_render_test.dart: renders + animates without error (wide then narrow)
+01:04 +196 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: selecting Married reveals the Anniversary field; clearing hides it
+01:04 +197 -4: D:/Apps/Anvatrix AI CRM/app/test/notification_center_render_test.dart: panel opens + loads WITHOUT a "setState during build" crash
+01:04 +198 -4: D:/Apps/Anvatrix AI CRM/app/test/notification_center_render_test.dart: panel opens + loads WITHOUT a "setState during build" crash
+01:05 +199 -4: D:/Apps/Anvatrix AI CRM/app/test/notification_center_render_test.dart: panel opens + loads WITHOUT a "setState during build" crash
+01:05 +200 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: editing a legacy landline lead (phone unchanged) still saves
+01:05 +201 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: editing a legacy landline lead (phone unchanged) still saves
+01:05 +202 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: editing a legacy landline lead (phone unchanged) still saves
+01:05 +203 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: editing a legacy landline lead (phone unchanged) still saves
+01:05 +204 -4: D:/Apps/Anvatrix AI CRM/app/test/lead_form_test.dart: editing a legacy landline lead (phone unchanged) still saves
+01:06 +205 -4: D:/Apps/Anvatrix AI CRM/app/test/onboarding_tour_render_test.dart: Step 0 (Welcome) renders at 360px without overflow
+01:06 +206 -4: D:/Apps/Anvatrix AI CRM/app/test/onboarding_tour_render_test.dart: Step 0 (Welcome) renders at 360px without overflow
+01:07 +207 -4: D:/Apps/Anvatrix AI CRM/app/test/onboarding_tour_render_test.dart: Step 0 (Welcome) renders at 360px without overflow
+01:08 +208 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:08 +209 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:08 +210 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:08 +211 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:08 +212 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:09 +213 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:09 +214 -4: D:/Apps/Anvatrix AI CRM/app/test/pipeline_render_test.dart: Pipeline renders all 5 stage columns with the lead, no crash
+01:09 +215 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +216 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +217 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +218 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +219 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +220 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:09 +221 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:10 +222 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:10 +223 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: not punched in + a GPS fix → PUNCH IN button + at-branch distance
+01:10 +224 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:10 +225 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:10 +226 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:10 +227 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +228 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +229 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +230 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +231 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +232 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +233 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +234 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +235 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +236 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +237 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +238 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +239 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +240 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +241 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +242 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +243 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +244 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +245 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +246 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +247 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +248 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +249 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +250 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +251 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +252 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +253 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +254 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +255 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +256 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:11 +257 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: admin sees an editable Workspace + My profile
+01:12 +258 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: ShiftsPage renders the list with time + overnight + offs
+01:12 +259 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: ShiftsPage renders the list with time + overnight + offs
+01:12 +260 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: ShiftsPage renders the list with time + overnight + offs
+01:12 +261 -4: D:/Apps/Anvatrix AI CRM/app/test/punch_render_test.dart: web · Grant access → a fix returns → PUNCH IN (permission flips via the fix)
+01:13 +262 -4: D:/Apps/Anvatrix AI CRM/app/test/settings_render_test.dart: a non-admin sees Workspace READ-ONLY (no Save) but can edit profile
+01:13 +263 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: ShiftsPage shows the empty state
+01:13 +264 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:13 +265 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:13 +266 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:13 +267 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:13 +268 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:13 +269 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:14 +270 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:14 +271 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:14 +272 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:14 +273 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:15 +274 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Company step renders at 360px without overflow
+01:15 +275 -4: D:/Apps/Anvatrix AI CRM/app/test/splash_render_test.dart: Splash shows the branded colour-wipe mark, then routes to login when signed out (native)
+01:15 +276 -4: D:/Apps/Anvatrix AI CRM/app/test/splash_render_test.dart: Splash shows the branded colour-wipe mark, then routes to login when signed out (native)
+01:15 +277 -4: D:/Apps/Anvatrix AI CRM/app/test/splash_render_test.dart: Splash shows the branded colour-wipe mark, then routes to login when signed out (native)
+01:15 +278 -4: D:/Apps/Anvatrix AI CRM/app/test/splash_render_test.dart: Splash shows the branded colour-wipe mark, then routes to login when signed out (native)
+01:16 +279 -4: D:/Apps/Anvatrix AI CRM/app/test/splash_render_test.dart: Splash shows the branded colour-wipe mark, then routes to login when signed out (native)
+01:16 +280 -4: D:/Apps/Anvatrix AI CRM/app/test/stage_age_chip_test.dart: null enteredAt → renders nothing (degrades cleanly)
+01:16 +281 -4: D:/Apps/Anvatrix AI CRM/app/test/stage_age_chip_test.dart: null enteredAt → renders nothing (degrades cleanly)
+01:16 +282 -4: D:/Apps/Anvatrix AI CRM/app/test/stage_age_chip_test.dart: null enteredAt → renders nothing (degrades cleanly)
+01:16 +283 -4: D:/Apps/Anvatrix AI CRM/app/test/stage_event_parse_test.dart: StageEvent.fromJson parses duration_ms when the API sends it as a STRING (BIGINT)
+01:16 +284 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +285 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +286 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +287 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +288 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +289 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +290 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: Single mode by default (flat fine field + preview + toggle)
+01:16 +291 -4: D:/Apps/Anvatrix AI CRM/app/test/signup_wizard_render_test.dart: Step 3 (Plan): renders Free + Starter with the 7-day trial copy
+01:16 +292 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: switching to Tiered reveals Add tier + a tier row
+01:17 +293 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: switching to Tiered reveals Add tier + a tier row
+01:17 +294 -4: D:/Apps/Anvatrix AI CRM/app/test/shifts_render_test.dart: fine editor: switching to Tiered reveals Add tier + a tier row
+01:17 +295 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:17 +296 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:19 +297 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:19 +298 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:19 +299 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:20 +300 -4: D:/Apps/Anvatrix AI CRM/app/test/template_render_test.dart: list renders templates with status badge + category chip
+01:20 +301 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage renders the user list with role chips + badges
+01:20 +302 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage renders the user list with role chips + badges
+01:20 +303 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage renders the user list with role chips + badges
+01:21 +304 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage renders the user list with role chips + badges
+01:21 +305 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: overage state: usage, per-category counts, and an estimated (uncharged) overage
+01:21 +306 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: overage state: usage, per-category counts, and an estimated (uncharged) overage
+01:22 +307 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: overage state: usage, per-category counts, and an estimated (uncharged) overage
+01:22 +308 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: overage state: usage, per-category counts, and an estimated (uncharged) overage
+01:22 +309 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: overage state: usage, per-category counts, and an estimated (uncharged) overage
+01:22 +310 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage shows "No branch assigned" for a null-branch manager
+01:22 +311 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: within-allowance state: no overage
+01:22 +312 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage shows an error + Retry
+01:22 +313 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: all-free state: zero billable, free service replies shown (not a broken ₹0)
+01:22 +314 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage hides Invite for a branch_manager (RBAC affordance)
+01:22 +315 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage hides Invite for a branch_manager (RBAC affordance)
+01:22 +316 -4: D:/Apps/Anvatrix AI CRM/app/test/wa_usage_render_test.dart: not-entitled (Free plan) shows upgrade, NOT a fake "unlimited"
+01:22 +317 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserFormPage (invite) renders fields + Send invite
+01:22 +318 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserFormPage (invite) renders fields + Send invite
+01:23 +319 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserFormPage (invite) blocks submit on empty required fields
+01:23 +320 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserDetailPage renders profile + Edit for an admin
+01:23 +321 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserDetailPage surfaces a pending invite + Resend
+01:23 +322 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserDetailPage hides write actions for a branch_manager
+01:24 +323 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UsersPage card does not overflow at 360px
+01:24 +324 -4: D:/Apps/Anvatrix AI CRM/app/test/users_render_test.dart: UserFormPage does not overflow at 390px
+01:24 +325 -4: Some tests failed.
+
+Failing tests:
+  D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: column-mapping step @ mobile (no overflow)
+  D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: encoding step @ mobile
+  D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ desktop (labeled buttons)
+  D:/Apps/Anvatrix AI CRM/app/test/import_wizard_golden_test.dart: golden: upload step @ mobile (icon-only primary)

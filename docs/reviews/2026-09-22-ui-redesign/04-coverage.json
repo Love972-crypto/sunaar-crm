@@ -1,0 +1,519 @@
+[
+  {
+    "capabilityId": "marketing",
+    "summary": "Static product site with section navigation and signup/login entry.",
+    "journey": [
+      "Navigate sections, inspect static pricing, enter signup/login."
+    ],
+    "criticalStates": [
+      "responsive navigation",
+      "anchor navigation",
+      "content/link integrity"
+    ],
+    "permissions": [
+      "public"
+    ],
+    "evidence": [
+      {
+        "path": "tools/ia-model.json",
+        "line": 64
+      },
+      {
+        "path": "app/lib/pages/landing/landing_page.dart",
+        "line": 64
+      },
+      {
+        "path": "app/lib/pages/landing/sections/pricing_section.dart",
+        "line": 17
+      }
+    ],
+    "unverified": [
+      "Live marketing claims and plan-catalog price parity not checked."
+    ]
+  },
+  {
+    "capabilityId": "public-legal",
+    "summary": "Five public policy pages with English/Hindi copy.",
+    "journey": [
+      "Open privacy/terms/security/DPA/grievance; toggle language; follow contact links."
+    ],
+    "criticalStates": [
+      "English/Hindi toggle",
+      "long text and links",
+      "public chrome"
+    ],
+    "permissions": [
+      "public"
+    ],
+    "evidence": [
+      {
+        "path": "tools/ia-model.json",
+        "line": 75
+      },
+      {
+        "path": "app/lib/pages/legal/legal_scaffold.dart",
+        "line": 78
+      },
+      {
+        "path": "app/lib/pages/legal/legal_scaffold.dart",
+        "line": 140
+      }
+    ],
+    "unverified": [
+      "Legal copy currency/approval not revalidated."
+    ]
+  },
+  {
+    "capabilityId": "in-app-legal",
+    "summary": "Same policies inside authenticated app hosting.",
+    "journey": [
+      "Open policy from account/settings; toggle language; return to app."
+    ],
+    "criticalStates": [
+      "in-shell hosting",
+      "English/Hindi",
+      "long text and contacts"
+    ],
+    "permissions": [
+      "authenticated"
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/core/router.dart",
+        "line": 858
+      },
+      {
+        "path": "app/lib/pages/legal/legal_scaffold.dart",
+        "line": 140
+      }
+    ],
+    "unverified": [
+      "New explicit hosting contract must replace legacy styling inference."
+    ]
+  },
+  {
+    "capabilityId": "my-pay",
+    "summary": "Employee self-scoped published/pending payslip list and fresh signed download.",
+    "journey": [
+      "Read periods; refresh list; request fresh URL; launch external document."
+    ],
+    "criticalStates": [
+      "loading",
+      "empty",
+      "fetch error/retry",
+      "pending",
+      "downloading",
+      "missing file/storage",
+      "launch failure"
+    ],
+    "permissions": [
+      "non-owner authenticated employee route",
+      "backend self-list",
+      "employee-list manager/admin scoped"
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/core/router.dart",
+        "line": 746
+      },
+      {
+        "path": "app/lib/pages/app/my_payslips_page.dart",
+        "line": 68
+      },
+      {
+        "path": "backend/src/routes/payslips.js",
+        "line": 187
+      }
+    ],
+    "unverified": [
+      "No runtime signed download verified; API month filter exists but current page does not expose it."
+    ]
+  },
+  {
+    "capabilityId": "payroll-runs",
+    "summary": "Draft computation, typed adjustments, reviewed finalization, paid ledger transition and frozen history.",
+    "journey": [
+      "Create/adopt draft; recompute; adjust; finalize; publish; payout CSV; pay; inspect history."
+    ],
+    "criticalStates": [
+      "duplicate run",
+      "dirty/stale recompute",
+      "unclosed period",
+      "zero employees",
+      "draft/finalized/paid",
+      "irreversible pay",
+      "payout/publish error"
+    ],
+    "permissions": [
+      "Flutter owner/admin",
+      "backend manager read where allowed",
+      "admin mutation and payout"
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/core/router.dart",
+        "line": 1416
+      },
+      {
+        "path": "backend/src/routes/payrollRuns.js",
+        "line": 1943
+      },
+      {
+        "path": "backend/src/routes/payrollRuns.js",
+        "line": 2137
+      },
+      {
+        "path": "app/lib/pages/app/finalized_payroll_page.dart",
+        "line": 1024
+      },
+      {
+        "path": "backend/src/services/payrollRun.js",
+        "line": 254
+      }
+    ],
+    "unverified": [
+      "No payroll journey executed; generic saveLineOverride is not implemented; preview endpoint is not evidence of frontend flow."
+    ]
+  },
+  {
+    "capabilityId": "payroll-rules",
+    "summary": "Payroll group configuration and branch/employee assignment.",
+    "journey": [
+      "Filter groups; edit full config; assign/unassign; deactivate/reactivate."
+    ],
+    "criticalStates": [
+      "validation",
+      "whole-config replace",
+      "assignment paging/selection",
+      "inactive",
+      "group_in_use"
+    ],
+    "permissions": [
+      "Flutter owner/admin",
+      "backend manager read",
+      "admin write"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/payrollGroups.js",
+        "line": 46
+      },
+      {
+        "path": "backend/src/routes/payrollGroups.js",
+        "line": 222
+      },
+      {
+        "path": "app/lib/pages/app/payroll_groups_page.dart",
+        "line": 1866
+      }
+    ],
+    "unverified": [
+      "Loaded-set group summary scope should be retained or deliberately changed."
+    ]
+  },
+  {
+    "capabilityId": "settlements",
+    "summary": "Loan/arrears ledgers and frozen full-final settlement with asset clearance.",
+    "journey": [
+      "Create/edit permitted amounts; inspect logs; recompute FnF; review; finalize/definalize/pay."
+    ],
+    "criticalStates": [
+      "active/closed/cancelled loan",
+      "pending/paid/cancelled arrears",
+      "draft/finalized/paid FnF",
+      "no salary source",
+      "asset clearance",
+      "stale asset snapshot",
+      "irreversible pay"
+    ],
+    "permissions": [
+      "Flutter owner/admin",
+      "backend manager read",
+      "admin mutations"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/loans.js",
+        "line": 114
+      },
+      {
+        "path": "backend/src/routes/arrears.js",
+        "line": 105
+      },
+      {
+        "path": "backend/src/services/fnfSettlement.js",
+        "line": 16
+      },
+      {
+        "path": "backend/src/routes/fnf.js",
+        "line": 311
+      },
+      {
+        "path": "backend/src/routes/fnf.js",
+        "line": 550
+      }
+    ],
+    "unverified": [
+      "No live ledger transitions tested; local versus server filter semantics must remain explicit.",
+      "Arrears UI exposes pending-only edits, but backend PATCH has no existing-status lock; preserves below-paid amount guard."
+    ]
+  },
+  {
+    "capabilityId": "billing",
+    "summary": "Subscription catalog/checkout plus current seat/lead caps and estimated WhatsApp usage.",
+    "journey": [
+      "Read plan/status; choose cycle; subscribe/renew; launch checkout; refresh; inspect usage/month."
+    ],
+    "criticalStates": [
+      "catalog error",
+      "subscription read degraded",
+      "trial/active/past_due/suspended/cancelled/expired",
+      "launch failure",
+      "unlimited",
+      "disabled WhatsApp",
+      "estimated cost",
+      "message-label versus conversation-cost inconsistency",
+      "pending overage invoice without auto-charge"
+    ],
+    "permissions": [
+      "Flutter owner/admin",
+      "catalog any signed-in tenant member",
+      "subscription/usage admin only"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/billing.js",
+        "line": 44
+      },
+      {
+        "path": "backend/src/routes/billing.js",
+        "line": 86
+      },
+      {
+        "path": "app/lib/pages/app/billing_page.dart",
+        "line": 81
+      },
+      {
+        "path": "app/lib/models/usage_summary.dart",
+        "line": 1
+      },
+      {
+        "path": "app/lib/models/wa_usage.dart",
+        "line": 1
+      },
+      {
+        "path": "backend/src/services/messagingCosts.js",
+        "line": 70
+      },
+      {
+        "path": "backend/test/whatsapp-overage.test.js",
+        "line": 130
+      }
+    ],
+    "unverified": [
+      "No live payment/provider/configuration checked; no invoice-history screen found.",
+      "Billing unit semantics require explicit reconciliation before new labels; no monetary logic changed."
+    ]
+  },
+  {
+    "capabilityId": "sales-reports",
+    "summary": "CRM hub and source/funnel/productivity/SLA reports with distinct scopes and meanings.",
+    "journey": [
+      "Choose report; date filter when supported; inspect aggregates/drill-through; export returned data."
+    ],
+    "criticalStates": [
+      "loading/error/empty",
+      "zero denominator",
+      "unavailable revenue",
+      "SLA500 cap",
+      "branch scope",
+      "export failure"
+    ],
+    "permissions": [
+      "CRM persona except owner",
+      "source/funnel owner/admin",
+      "productivity/SLA manager tier with branch scope"
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/core/router.dart",
+        "line": 564
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 150
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 253
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 350
+      },
+      {
+        "path": "backend/src/routes/reports.js",
+        "line": 471
+      }
+    ],
+    "unverified": [
+      "No runtime scopes or export rendering tested; SLA has no historical date filter."
+    ]
+  },
+  {
+    "capabilityId": "call-report",
+    "summary": "All-calls exact-paged/filterable report and separately scoped summary.",
+    "journey": [
+      "Choose IST dates/agent/branch; inspect KPIs/list; apply list-only filters; playback/download; full CSV."
+    ],
+    "criticalStates": [
+      "self/branch/tenant",
+      "summary/list differing totals",
+      "table-only filters",
+      "missing recording",
+      "unsupported browser audio",
+      "refresh/export failure"
+    ],
+    "permissions": [
+      "CRM persona except owner",
+      "manager tier Android/web",
+      "plain user web route and backend self scope"
+    ],
+    "evidence": [
+      {
+        "path": "app/lib/core/router.dart",
+        "line": 792
+      },
+      {
+        "path": "backend/src/routes/calls.js",
+        "line": 1091
+      },
+      {
+        "path": "backend/src/routes/calls.js",
+        "line": 1123
+      },
+      {
+        "path": "backend/src/routes/calls.js",
+        "line": 3489
+      },
+      {
+        "path": "app/lib/services/call_log_api.dart",
+        "line": 395
+      }
+    ],
+    "unverified": [
+      "No real call/audio/device evidence gathered; summary does not accept table-only filters."
+    ]
+  },
+  {
+    "capabilityId": "report-builder",
+    "summary": "Admin catalog-based bounded leads report builder and saved definitions.",
+    "journey": [
+      "Select columns/typed filters/group; run; inspect; save/rerun/delete; export result."
+    ],
+    "criticalStates": [
+      "catalog/list/run failure",
+      "validation",
+      "grouped/column mode",
+      "empty",
+      "1000-row limit",
+      "save/export error"
+    ],
+    "permissions": [
+      "owner/admin CRM persona"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/savedReports.js",
+        "line": 16
+      },
+      {
+        "path": "backend/src/services/customReportQuery.js",
+        "line": 12
+      },
+      {
+        "path": "app/lib/pages/app/custom_reports_page.dart",
+        "line": 732
+      }
+    ],
+    "unverified": [
+      "Backend PATCH exists but client has no update method; no unbounded export supported."
+    ]
+  },
+  {
+    "capabilityId": "report-delivery",
+    "summary": "Admin scheduled CSV reports and funnel embed token management.",
+    "journey": [
+      "Create/edit schedule and recipients; activate/delete; mint/copy/toggle/delete public token."
+    ],
+    "criticalStates": [
+      "invalid recipients",
+      "never-run/sent/no_recipients/error",
+      "auto-disabled",
+      "immutable report key",
+      "token cap",
+      "expiry/revocation"
+    ],
+    "permissions": [
+      "admin CRUD",
+      "productivity/SLA schedule recipients admin only",
+      "funnel/source recipients any active tenant user",
+      "public embed funnel only"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/reportSchedules.js",
+        "line": 32
+      },
+      {
+        "path": "backend/src/services/reportScheduleTiming.js",
+        "line": 13
+      },
+      {
+        "path": "backend/src/jobs/reportScheduleSweeper.js",
+        "line": 91
+      },
+      {
+        "path": "backend/src/routes/embed.js",
+        "line": 61
+      }
+    ],
+    "unverified": [
+      "No scheduled mail executed; allowedDomains client property is unsupported by strict backend."
+    ]
+  },
+  {
+    "capabilityId": "shared-dashboard",
+    "summary": "Unauthenticated opaque-token funnel dashboard.",
+    "journey": [
+      "Open share/iframe; fetch read-only server payload; display arbitrary rows/columns."
+    ],
+    "criticalStates": [
+      "loading",
+      "unavailable without guessed cause",
+      "network/server error",
+      "responsive long payload",
+      "active/expiry checked before cache"
+    ],
+    "permissions": [
+      "public token possession only"
+    ],
+    "evidence": [
+      {
+        "path": "backend/src/routes/embed.js",
+        "line": 138
+      },
+      {
+        "path": "backend/src/routes/embed.js",
+        "line": 173
+      },
+      {
+        "path": "app/test/embed_public_view_test.dart",
+        "line": 57
+      }
+    ],
+    "unverified": [
+      "No runtime iframe/cache/revocation test executed; view count is computations not page views."
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+-- ============================================================================
+-- Day 92 — optional admin-chosen campaign NAME for WhatsApp broadcasts.
+--
+-- The campaign was always titled by the template name; admins want to name their own
+-- campaigns. Adds a nullable `name` column (the UI falls back to template_name when null,
+-- so existing rows are unaffected). The Day-92 broadcasts API now SELECTs/INSERTs `name`
+-- → run this FIRST or GET /v1/whatsapp/broadcasts 500s ("column j.name does not exist").
+--
+-- ADDITIVE + idempotent. anvatrix.wa_broadcast_jobs is RLS-enabled but a nullable column
+-- needs no rls.sql change. OWNER-HAND:
+--   cd backend && node db/run-sql.js migrate-wa-broadcast-name.sql
+-- ============================================================================
+ALTER TABLE anvatrix.wa_broadcast_jobs ADD COLUMN IF NOT EXISTS name TEXT;

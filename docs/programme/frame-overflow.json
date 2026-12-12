@@ -1,0 +1,312 @@
+{
+  "_note": "Text that does not FIT the box it was drawn in. check-frame-contrast reads what the frames PAINT; check-frame-twins reads whether a dark twin still MATCHES its light frame; check-frame-coverage reads which frames EXIST. None of them reads whether a text node is WIDER than the auto-layout parent that has to hold it, and a frame whose helper sentence is 269px wide inside a 101px column is unimplementable no matter how well it scores on all three. Measured live 11-Sep-2026 (D-383) by walking every top-level frame on every page and comparing each visible TEXT node's width against its auto-layout parent's inner content width.",
+  "_measuredOn": "2026-09-11",
+  "_figmaFileKey": "bIRI07j8SI8A8AOzCxHGfg",
+  "_method": {
+    "walk": "Manual iterative walk. findAllWithCriteria({types:['TEXT']}) was tried FIRST and reported only 2 frames — it does not descend into INSTANCE sub-trees, which is where every form-field label and helper lives. The corrected walk found 21. A census is silent about what it cannot reach.",
+    "tops": "page.children, plus the children of any SECTION at page level, so a frame parked inside a section is still walked.",
+    "visibility": "EFFECTIVE visibility — an ancestor with visible=false hides the node even when node.visible is true. 3294 of 25580 text nodes are effectively hidden and are not measured.",
+    "rule": "node.width > (parent.width - parent.paddingLeft - parent.paddingRight) + 0.5, and only when the parent has a real layoutMode. The half-pixel allowance keeps Figma's own float rounding out of the result.",
+    "notMeasured": "Vertical overflow, and text inside a parent with layoutMode NONE (absolutely positioned text sets its own box, so 'wider than its parent' says nothing there)."
+  },
+  "_walked": {
+    "frames": 584,
+    "textNodes": 25586,
+    "effectivelyHidden": 3302,
+    "pages": [
+      [
+        "README & Status",
+        10,
+        20
+      ],
+      [
+        "Color",
+        3,
+        153
+      ],
+      [
+        "Typography",
+        1,
+        46
+      ],
+      [
+        "Spacing & Grid",
+        1,
+        48
+      ],
+      [
+        "Breakpoints",
+        1,
+        10
+      ],
+      [
+        "Elevation",
+        1,
+        37
+      ],
+      [
+        "Iconography",
+        0,
+        0
+      ],
+      [
+        "Motion",
+        1,
+        29
+      ],
+      [
+        "Components (pilot) - moves to file 01 on library publish",
+        2,
+        34
+      ],
+      [
+        "Pilot (G4) - moves to file 03 on library publish",
+        23,
+        935
+      ],
+      [
+        "W1 - Entry & Core (G5 wave)",
+        40,
+        980
+      ],
+      [
+        "W3 - Communications (G5 wave)",
+        24,
+        1075
+      ],
+      [
+        "W2 - CRM & People (G5 wave)",
+        127,
+        6579
+      ],
+      [
+        "W5 - Operations & Setup (G5 wave)",
+        122,
+        6423
+      ],
+      [
+        "W4 - Workforce (G5 wave)",
+        83,
+        3698
+      ],
+      [
+        "W6 - Insight & Money (G5 wave)",
+        85,
+        3746
+      ],
+      [
+        "States in context (G5)",
+        17,
+        280
+      ],
+      [
+        "W7 - Public & legal (G5 wave)",
+        17,
+        899
+      ],
+      [
+        "W8 - Public embed (G5 wave)",
+        10,
+        142
+      ],
+      [
+        "Superseded - DO NOT IMPLEMENT",
+        16,
+        452
+      ]
+    ],
+    "_pagesNote": "Every page in the file, including the superseded one — a frame is not excused from being measurable because nobody will build it. The per-page frame and text counts sum exactly to the totals above, which is how a truncated re-export is caught."
+  },
+  "_buckets": {
+    "_note": "Bucket is a pure function of the worst overflow on the frame, so the gate recomputes it rather than trusting this file's word for it.",
+    "severe": ">= 50px — the drawing cannot be built as drawn",
+    "moderate": ">= 5px and < 50px — one control or sentence is too long for its slot",
+    "hairline": "< 5px — Figma's own float rounding, or a HUG text one glyph wider than a fixed sibling"
+  },
+  "frames": [
+    {
+      "id": "103:2884",
+      "name": "Desktop 1280 - Setup › Imports › History · DARK",
+      "width": 1280,
+      "page": "W5 - Operations & Setup (G5 wave)",
+      "hits": [
+        {
+          "id": "499:3093",
+          "text": "—",
+          "w": 88,
+          "inner": 79,
+          "parent": "499:3092",
+          "parentName": "cell"
+        }
+      ]
+    },
+    {
+      "id": "3906:12636",
+      "name": "Desktop 1280 - Setup › Imports › History",
+      "width": 1280,
+      "page": "W5 - Operations & Setup (G5 wave)",
+      "hits": [
+        {
+          "id": "3906:12684",
+          "text": "—",
+          "w": 88,
+          "inner": 79,
+          "parent": "3906:12683",
+          "parentName": "cell"
+        }
+      ]
+    },
+    {
+      "id": "169:2",
+      "name": "Elevation - ink, and why dark has none",
+      "width": 1132,
+      "page": "Elevation",
+      "hits": [
+        {
+          "id": "169:26",
+          "text": "y 12 · blur 28 · spread -4",
+          "w": 139,
+          "inner": 136,
+          "parent": "169:24",
+          "parentName": "level 4"
+        }
+      ]
+    },
+    {
+      "id": "105:793",
+      "name": "Desktop 1280 - Insight › Custom report (builder)",
+      "width": 1280,
+      "page": "W6 - Insight & Money (G5 wave)",
+      "hits": [
+        {
+          "id": "I600:29487;34:27",
+          "text": "Indiranagar",
+          "w": 75,
+          "inner": 72.67,
+          "parent": "I600:29487;34:26",
+          "parentName": "Frame"
+        }
+      ]
+    },
+    {
+      "id": "107:3853",
+      "name": "Desktop 1280 - Insight › Custom report (builder) · DARK",
+      "width": 1280,
+      "page": "W6 - Insight & Money (G5 wave)",
+      "hits": [
+        {
+          "id": "I597:2823;34:27",
+          "text": "Indiranagar",
+          "w": 75,
+          "inner": 72.67,
+          "parent": "I597:2823;34:26",
+          "parentName": "Frame"
+        }
+      ]
+    },
+    {
+      "id": "75:172",
+      "name": "Desktop 1280 - Insight › Call report",
+      "width": 1280,
+      "page": "W3 - Communications (G5 wave)",
+      "hits": [
+        {
+          "id": "I75:349;17:23",
+          "text": "00:02:48",
+          "w": 149,
+          "inner": 147.2,
+          "parent": "75:349",
+          "parentName": "Stat tile"
+        }
+      ]
+    },
+    {
+      "id": "80:795",
+      "name": "Desktop 1280 - Insight › Call report · DARK",
+      "width": 1280,
+      "page": "W3 - Communications (G5 wave)",
+      "hits": [
+        {
+          "id": "I80:844;17:23",
+          "text": "00:02:48",
+          "w": 149,
+          "inner": 147.2,
+          "parent": "80:844",
+          "parentName": "Stat tile"
+        }
+      ]
+    },
+    {
+      "id": "107:2972",
+      "name": "Mobile 390 - Insight › Custom report (builder)",
+      "width": 390,
+      "page": "W6 - Insight & Money (G5 wave)",
+      "hits": [
+        {
+          "id": "I597:2746;34:27",
+          "text": "Indiranagar",
+          "w": 67,
+          "inner": 65.33,
+          "parent": "I597:2746;34:26",
+          "parentName": "Frame"
+        }
+      ]
+    },
+    {
+      "id": "107:4465",
+      "name": "Mobile 390 - Insight › Custom report (builder) · DARK",
+      "width": 390,
+      "page": "W6 - Insight & Money (G5 wave)",
+      "hits": [
+        {
+          "id": "I597:2900;34:27",
+          "text": "Indiranagar",
+          "w": 67,
+          "inner": 65.33,
+          "parent": "I597:2900;34:26",
+          "parentName": "Frame"
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "_note": "Every frame above overflows TODAY and is recorded, not excused. The gate fails on a frame that is not listed, on a listed frame whose bucket has changed, and on a listed frame that has stopped overflowing — the list can only shrink. Fixing one means editing an approved Figma frame, which is the owner's call, never an agent's.",
+    "severe": [],
+    "moderate": [
+      "103:2884",
+      "3906:12636"
+    ],
+    "hairline": [
+      "169:2",
+      "105:793",
+      "107:3853",
+      "75:172",
+      "80:795",
+      "107:2972",
+      "107:4465"
+    ]
+  },
+  "_openQuestions": {
+    "Q-OVF-1": "CLOSED 11-Sep-2026 — `D-385`. The four mobile form frames are out of this file.",
+    "Q-OVF-2": "CLOSED 11-Sep-2026 — `D-387`. Broadcasts step text back to FILL; 294px nodes now 110 and 24.",
+    "Q-OVF-3": "CLOSED 11-Sep-2026 — `D-387`. The Leave types Button instance hugs again: 52 -> 132.",
+    "Q-OVF-4": "CLOSED 11-Sep-2026 — `D-387`. The Trip history placeholder is 'Search trips', 80px in a 183px control.",
+    "Q-OVF-5": "The seven hairline frames need no ruling; they are baselined so a real regression cannot hide among them.",
+    "Q-OVF-6": "PARTLY CLOSED 11-Sep-2026. The owner ruled: fix the Punch sentence, leave the em-dash. 88:177 / 93:1461 wrap at 294 and are out of this file. 103:2884 / 3906:12636 stay baselined - 9px of an em-dash past a cell is cosmetic, and a baseline that still holds it keeps a real regression from hiding among the hairlines.",
+    "Q-OVF-7": "OPEN, and recorded rather than gated. This census measures TEXT nodes only. The Lead inbox ACTION cell proved the blind spot: a FRAME can overrun its parent too, and no gate saw it. A first non-text census found 183 frames where a horizontal row's children do not fit - but most of the worst are rows that scroll ON PURPOSE (attendance's 36-child 'days' strip, Pipeline's 'Board', Lead inbox's own 'stage tabs', whose frame note says in as many words that it scrolls horizontally). Extending the gate without a rule that tells a deliberate scroller from an accidental clip would baseline 183 mostly-noise entries, which is the rot this file's own baseline note warns against. The owner ruled on 12-Sep: record the blind spot, do not extend the gate yet."
+  },
+  "_remeasured": {
+    "on": "2026-09-11",
+    "why": "Two repair rounds in one day, both authorised by the owner. The first (D-385) fixed the four mobile form frames. The second (D-387) fixed the last three severe pairs: Broadcasts' step text nodes were stuck at 294px from an older container and are FILL again; the Leave types Button instance had been hand-resized to 52px around a 100px label and hugs again at 132; and the Trip history placeholder took the product's OWN compact string, 'Search trips', which movement_history_page.dart:494 already uses for the narrow case. A third round the same day (D-387, Q-OVF-6) wrapped the Punch blocked-state sentence: it was clipped 26px, and it is the one line that tells a blocked user how to unblock themselves. Its twin pair re-measures to exactly its committed 390x852 at 78/78 nodes, so no geometry moved and frame-twins.json again needed no edit. A fourth round on 12-Sep (D-389) repaired Lead inbox: an EMPTY 393x100 spacer that inflated the control band from 68 to 124, the count drawn a second time in that band, and an ACTION track of 55 holding a cell whose own three 20px icon slots at gap 8 need 76. The two hidden count texts are why effectivelyHidden moved 3300 -> 3302; the census itself is unchanged at 9 frames, and the twin pair re-measures to exactly its committed 1280x900 at 366/402 nodes.",
+    "was": {
+      "frames": 21,
+      "severe": 10
+    },
+    "now": {
+      "frames": 9,
+      "severe": 0,
+      "moderate": 2
+    },
+    "walk": "Identical method and denominator throughout: 584 frames, 25586 text nodes, 3300 effectively hidden. NOTHING SEVERE AND NOTHING FUNCTIONAL IS LEFT. What remains is one cosmetic pair - an em-dash 9px past a table cell, in both modes - and seven sub-5px float-rounding cases."
+  }
+}

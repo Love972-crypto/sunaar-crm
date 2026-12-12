@@ -1,0 +1,2646 @@
+{
+  "generatedAt": "2026-09-22T17:53:42.977Z",
+  "coverageFiles": [
+    "01-coverage.json",
+    "02-coverage.json",
+    "03-coverage.json",
+    "04-coverage.json"
+  ],
+  "coveredCapabilities": 56,
+  "totalCapabilities": 56,
+  "missing": [],
+  "unknown": [],
+  "duplicate": [],
+  "invalidEvidence": [],
+  "coverage": [
+    {
+      "capabilityId": "authentication",
+      "summary": "Login, signup OTP/provision, SSO callback and credential recovery across Flutter and server HTML.",
+      "journey": "Restore session or authenticate; validate OTP/consents; persist session; enter role home.",
+      "criticalStates": [
+        "invalid credentials",
+        "unverified email",
+        "OTP expired or throttled",
+        "dirty exit",
+        "external redirect",
+        "callback failure",
+        "transient refresh",
+        "expired session"
+      ],
+      "permissions": "Public entry; server validates identities. Post-login route guard applies role, CRM and platform scope.",
+      "evidence": [
+        {
+          "path": "app/lib/pages/login_page.dart",
+          "line": 124
+        },
+        {
+          "path": "app/lib/pages/signup_wizard_page.dart",
+          "line": 206
+        },
+        {
+          "path": "app/lib/pages/sso_callback_page.dart",
+          "line": 37
+        },
+        {
+          "path": "backend/src/routes/auth.js",
+          "line": 613
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 835
+        }
+      ],
+      "unverified": [
+        "Live identity-provider exchange and email delivery",
+        "Browser autofill and Android keyboard/Back on devices"
+      ],
+      "report": "01-coverage.json"
+    },
+    {
+      "capabilityId": "onboarding",
+      "summary": "Four-step first-run tour with best-effort tenant progress and skip/finish routing.",
+      "journey": "Read completion state; welcome/team/leads/all-set; mark completion best effort; enter app.",
+      "criticalStates": [
+        "already completed",
+        "progress timeout",
+        "skip",
+        "Back",
+        "failed progress write"
+      ],
+      "permissions": "Authenticated route; actions retain destination guards.",
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/onboarding_tour_page.dart",
+          "line": 63
+        },
+        {
+          "path": "backend/src/routes/onboarding.js",
+          "line": 48
+        }
+      ],
+      "unverified": [
+        "New-tenant runtime tour and action completion"
+      ],
+      "report": "01-coverage.json"
+    },
+    {
+      "capabilityId": "settings",
+      "summary": "Personal/workspace settings, notifications, branding, tenant documents, legal contact, device and disclosure query workspaces.",
+      "journey": "Open permitted workspace; edit scoped settings; validate/save; preserve profile and cross-module native state.",
+      "criticalStates": [
+        "partial lookup failure",
+        "read-only role",
+        "plan restriction",
+        "OS permission blocked",
+        "upload failure",
+        "DPA re-acceptance",
+        "device unsupported",
+        "save conflict"
+      ],
+      "permissions": "Personal fields for authenticated users; workspace, branding and documents admin-only; CRM focus variants require CRM visibility; native functions platform scoped.",
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/settings_page.dart",
+          "line": 1253
+        },
+        {
+          "path": "app/lib/pages/app/settings_page.dart",
+          "line": 1348
+        },
+        {
+          "path": "app/lib/services/tenant_brand_api.dart",
+          "line": 92
+        },
+        {
+          "path": "app/lib/main.dart",
+          "line": 658
+        }
+      ],
+      "unverified": [
+        "DNS custom-domain verification",
+        "Real private document upload/download",
+        "Android notification and device setup"
+      ],
+      "report": "01-coverage.json"
+    },
+    {
+      "capabilityId": "governance",
+      "summary": "Admin security, SSO, durable audit, data-subject requests and asynchronous tenant exports.",
+      "journey": "Configure access, investigate audit events, resolve a subject request or request/download export while preserving tenant scope.",
+      "criticalStates": [
+        "self lockout rejected",
+        "invalid SSO configuration",
+        "deleted/system audit actor",
+        "terminal status conflict",
+        "erasure approval",
+        "export pending/failed/expired"
+      ],
+      "permissions": "Admin/super_admin governance; timeout policy separately readable by authenticated users. Backend SCIM/platform APIs do not imply app routes.",
+      "evidence": [
+        {
+          "path": "backend/src/routes/security.js",
+          "line": 47
+        },
+        {
+          "path": "backend/src/routes/ssoConfig.js",
+          "line": 13
+        },
+        {
+          "path": "backend/src/routes/auditLog.js",
+          "line": 112
+        },
+        {
+          "path": "backend/src/routes/dpdpRequests.js",
+          "line": 271
+        },
+        {
+          "path": "backend/src/routes/dpdpExport.js",
+          "line": 62
+        },
+        {
+          "path": "backend/src/jobs/erasureSweeper.js",
+          "line": 34
+        }
+      ],
+      "unverified": [
+        "Live SSO configuration",
+        "Erasure/export background execution",
+        "Production audit retention and actual email/download behavior"
+      ],
+      "report": "01-coverage.json"
+    },
+    {
+      "capabilityId": "leads",
+      "summary": "Scoped inbound lead queue, create/edit/customer detail, distribution, lifecycle history, customer-linked tasks, consent and dedicated WhatsApp conversation.",
+      "journey": [
+        "Search/filter/page queue with authoritative stage totals and realtime refresh; open new/detail/edit as route or sheet; preserve return context and first-use tour.",
+        "Create with per-open idempotency and dedupe/merge result; preload before changed-only edit; distribute at most 500 leads across active tenant CRM users with existing-load balancing.",
+        "Read four detail tabs; create linked task; manage seven channel consents/global block and optional parental OTP; use open-window text or approved template composer; human takeover/resume AI."
+      ],
+      "criticalStates": [
+        "Loading/empty/query-empty/partial fetch/realtime refresh; invalid fields, unavailable custom definitions, failed edit preload, plan cap, merged/similar record, ambiguous submission.",
+        "Backward/to-from-lost stage reason; invalid assignee; assigned/skipped distribution result; lost scope after reassignment.",
+        "Consent withdrawal versus admin grant/unblock, guardian required/OTP invalid/unavailable; no_phone, suppressed, do_not_contact, expired consent/window, quiet hours/frequency; send failure retains draft and uncertainty cannot blindly retry."
+      ],
+      "permissions": "Frontend CRM membership + role guards; backend customer own/branch/all scope. Distribution and permissive consent grant/unblock admin tier; scoped viewers can withdraw. Operators use conversation and per-conversation AI control.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 223
+        },
+        {
+          "path": "app/lib/pages/app/lead_inbox_page.dart",
+          "line": 292
+        },
+        {
+          "path": "app/lib/pages/app/lead_form_page.dart",
+          "line": 248
+        },
+        {
+          "path": "app/lib/pages/app/customer_detail_page.dart",
+          "line": 350
+        },
+        {
+          "path": "app/lib/pages/app/consent_manager_page.dart",
+          "line": 20
+        },
+        {
+          "path": "app/lib/pages/app/conversation_page.dart",
+          "line": 34
+        },
+        {
+          "path": "backend/src/routes/customers.js",
+          "line": 871
+        },
+        {
+          "path": "backend/src/routes/customers.js",
+          "line": 1168
+        },
+        {
+          "path": "backend/src/routes/messages.js",
+          "line": 210
+        },
+        {
+          "path": "backend/src/services/whatsappPolicy.js",
+          "line": 60
+        },
+        {
+          "path": "backend/test/consentLifecycle.test.js",
+          "line": 127
+        }
+      ],
+      "unverified": [
+        "Live schema/account/provider state not exercised; no complete manual duplicate-review workbench evidenced.",
+        "Remote send/transaction uncertainty requires preserved reconciliation; runtime delivery was not tested."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "pipeline",
+      "summary": "Five fixed customer lifecycle stages with scoped filters, per-column loads and reason-aware optimistic moves.",
+      "journey": [
+        "Load lead/opportunity/customer/won/lost independently with authoritative totals; use stage selector on phone.",
+        "Open lead or move stage using lifecycle_stage PATCH; request required reason, pause conflicting realtime refresh, roll back on failure."
+      ],
+      "criticalStates": [
+        "One-column error without concealing other columns, empty stage versus filtered empty, more records than loaded batch.",
+        "Backward moves and moves to/from lost require reason; save pending, stale/realtime conflict and failed move rollback."
+      ],
+      "permissions": "Scoped CRM operators; identical customer row scope to lead list, not unrestricted board access.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 239
+        },
+        {
+          "path": "app/lib/pages/app/pipeline_page.dart",
+          "line": 45
+        },
+        {
+          "path": "app/lib/pages/app/pipeline_page.dart",
+          "line": 183
+        },
+        {
+          "path": "app/lib/services/customer_api.dart",
+          "line": 564
+        },
+        {
+          "path": "app/test/pipeline_render_test.dart",
+          "line": 92
+        }
+      ],
+      "unverified": [
+        "Configurable pipeline-stage UUID endpoint is not the lifecycle board's current contract; custom board editing is not evidenced."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "tasks",
+      "summary": "Customer follow-up list with due/status/type/assignee/customer filters and status transition; creation is in customer detail.",
+      "journey": [
+        "Filter/search/page server list and exact count; use IST due buckets; open associated customer.",
+        "Create linked task via customer detail POST /customers/:id/tasks; change existing status through TaskApi."
+      ],
+      "criticalStates": [
+        "Eight types and four statuses; empty/filtered-empty/load error/pagination; completion failure rollback.",
+        "Reopening clears completed_at; task.completed emitted on actual transition, not repeated completed writes."
+      ],
+      "permissions": "Scoped CRM operators via own/branch/all data scope.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 250
+        },
+        {
+          "path": "app/lib/pages/app/tasks_page.dart",
+          "line": 178
+        },
+        {
+          "path": "app/lib/services/task_api.dart",
+          "line": 94
+        },
+        {
+          "path": "app/lib/services/customer_api.dart",
+          "line": 678
+        },
+        {
+          "path": "backend/src/routes/tasks.js",
+          "line": 1
+        },
+        {
+          "path": "backend/src/routes/tasks.js",
+          "line": 148
+        },
+        {
+          "path": "app/test/tasks_filters_render_test.dart",
+          "line": 410
+        }
+      ],
+      "unverified": [
+        "Backend supports broader PATCH fields than current status-only client; standalone create/edit UI would need explicit scope decision."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "calls",
+      "summary": "Android own-device call log/capture/readiness plus reusable synced customer Calls tab, recording playback, flags and notes.",
+      "journey": [
+        "Grant call-log permission; select/attest office SIM and recording-disclosure requirements; resolve media/folder/background settings separately.",
+        "Capture native calls into scoped durable outbox, reconcile local timing/recordings, drain metadata and recording uploads, display actionable status.",
+        "Consume synced call history per customer; lazy signed recording URL for playback/download; add note or important flag."
+      ],
+      "criticalStates": [
+        "Unsupported platform, denied/revoked permission, missing/stale/ambiguous SIM, selected-folder access, audio access, battery/data-saver/OEM restrictions.",
+        "Capture, queue, upload, processing and acknowledgement are distinct; expired credentials, stale login/config generation, rate limit, backlog, file missing, uncertain reconciliation.",
+        "Unresolved missed/rejected/voicemail resolution is same-number/user/IST-day; private numbers and blocked call type differ; recording URL expiry and web decode failure."
+      ],
+      "permissions": "/app/calls Android CRM admin/manager/user; owner redirects sync health and web redirects home. Customer call data and recordings row-scoped; feedback manager-tier.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 261
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 795
+        },
+        {
+          "path": "app/lib/services/call_log_bridge.dart",
+          "line": 66
+        },
+        {
+          "path": "app/lib/widgets/device_sync_setup.dart",
+          "line": 19
+        },
+        {
+          "path": "app/lib/pages/app/call_logs_page.dart",
+          "line": 100
+        },
+        {
+          "path": "app/lib/services/call_sync_api.dart",
+          "line": 421
+        },
+        {
+          "path": "app/android/app/src/main/kotlin/com/anvatrix/anvatrix_crm/CallCaptureWorker.kt",
+          "line": 23
+        },
+        {
+          "path": "app/android/app/src/main/kotlin/com/anvatrix/anvatrix_crm/PhoneStateReceiver.kt",
+          "line": 16
+        },
+        {
+          "path": "app/android/app/src/main/kotlin/com/anvatrix/anvatrix_crm/CallSyncPolicy.kt",
+          "line": 21
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 3778
+        }
+      ],
+      "unverified": [
+        "Native boundary inspection only; OEM/device runtime, all worker races, multipart recording lifecycle and new timing reconciler need dedicated deep verification.",
+        "No iOS/desktop native capture or web dialler established."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "social-inbox",
+      "summary": "Facebook/Instagram social thread inbox with read/reply/reaction, CRM identity linking and AI/human mode; WhatsApp remains separate.",
+      "journey": [
+        "Filter channel/activity/unread/search; page stable tails during live reorder; select desktop detail or mobile thread sheet.",
+        "Read with fetched snapshot boundary; link all provider-identity threads to an existing visible CRM lead.",
+        "Reply/react only where server capabilities allow; retain drafts and reconcile uncertain sends; take over/resume AI."
+      ],
+      "criticalStates": [
+        "Unread version races, thread reorder/disappearance, expired window, no capable reply target, missing channel scope, token/connection not ready.",
+        "Existing identity conflict, linked customer outside scope, provider profile must not rename manually linked lead.",
+        "Idempotent success, definite failure, retry-safe versus uncertain send; reactions and text replies differ by provider/activity."
+      ],
+      "permissions": "Active CRM membership except owner; admins all threads, every non-admin including managers own-assigned plus unassigned pool. Linked customer lookup uses normal own/branch/all customer scope.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 274
+        },
+        {
+          "path": "app/lib/pages/app/social_inbox_page.dart",
+          "line": 89
+        },
+        {
+          "path": "app/lib/services/social_inbox_api.dart",
+          "line": 261
+        },
+        {
+          "path": "app/lib/services/social_inbox_api.dart",
+          "line": 356
+        },
+        {
+          "path": "backend/src/routes/social.js",
+          "line": 2123
+        },
+        {
+          "path": "backend/src/routes/social.js",
+          "line": 2136
+        },
+        {
+          "path": "backend/src/routes/social.js",
+          "line": 2443
+        },
+        {
+          "path": "backend/src/routes/social.js",
+          "line": 2723
+        },
+        {
+          "path": "backend/test/socialIdentity.test.js",
+          "line": 202
+        }
+      ],
+      "unverified": [
+        "IA goal says WhatsApp/FB/IG unified queue but shipped filter/endpoints expose FB/IG; resolve documentation before planning unified navigation.",
+        "No generic social publishing/edit/delete feature evidenced; live Meta scopes/approvals not tested."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "sales-overview",
+      "summary": "Scoped sales KPIs, pipeline split, today's tasks, recent leads and 30-day source ROI plus actionable call-sync notices.",
+      "journey": [
+        "Fetch /v1/dashboard aggregate; inspect KPIs and drill into underlying work.",
+        "Complete a task optimistically with rollback; show eligible device-sync or manager-health callout and its recovery destination."
+      ],
+      "criticalStates": [
+        "Loading/error/empty aggregate, partial/no data, task update pending/failure.",
+        "Conditional Android setup and manager oversight reminders; do not infer cross-tenant metrics or invent KPI calculations."
+      ],
+      "permissions": "CRM operators with own/branch/all backend scope; callout actions retain their role/platform guards.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 286
+        },
+        {
+          "path": "app/lib/pages/app/dashboard_page.dart",
+          "line": 62
+        },
+        {
+          "path": "app/lib/pages/app/dashboard_page.dart",
+          "line": 94
+        },
+        {
+          "path": "app/lib/pages/app/dashboard_page.dart",
+          "line": 1062
+        },
+        {
+          "path": "backend/src/routes/dashboard.js",
+          "line": 24
+        },
+        {
+          "path": "app/test/dashboard_views_test.dart",
+          "line": 1
+        }
+      ],
+      "unverified": [
+        "Actual tenant metric values not queried; dashboard source ROI is existing aggregate, not a new revenue forecasting feature."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "campaigns",
+      "summary": "Admin WhatsApp approved-template broadcasts with mixed recipient selection/upload, preflight, execution ledger, cancel/delete and CSV exports.",
+      "journey": [
+        "Choose approved template/purpose; select/upload combined maximum 500 recipients; acknowledge consent; resolve preflight errors before create.",
+        "Track job and individual recipient outcomes with filters and exact count; export history/recipients; cancel or confirm deletion."
+      ],
+      "criticalStates": [
+        "Unknown versus ready channel, unapproved/missing template, unmapped/empty variables, recipient invalid or policy blocked.",
+        "Job queued/running/completed/failed/cancelled differs from recipient queued/sending/sent/delivered/read/failed/blocked/cancelled/unknown.",
+        "Cancellation/deletion cannot retract sent messages; unknown outcome must not become automatic resend."
+      ],
+      "permissions": "CRM admin/super_admin; legacy settings URL redirects canonical broadcast route.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 297
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 614
+        },
+        {
+          "path": "app/lib/services/whatsapp_broadcast_api.dart",
+          "line": 137
+        },
+        {
+          "path": "app/lib/services/whatsapp_broadcast_api.dart",
+          "line": 235
+        },
+        {
+          "path": "app/lib/pages/app/whatsapp_broadcast_page.dart",
+          "line": 598
+        },
+        {
+          "path": "backend/src/routes/whatsappBroadcasts.js",
+          "line": 42
+        },
+        {
+          "path": "backend/test/whatsappBroadcasts.test.js",
+          "line": 179
+        }
+      ],
+      "unverified": [
+        "No campaign scheduling/pause/retry API in inspected client; do not infer design-sample actions.",
+        "Provider live delivery was not exercised."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "call-coaching",
+      "summary": "Manager flagged-call review queue with scoped filters, notes and feedback notification.",
+      "journey": [
+        "Filter important calls by agent/branch/type/date/flagger/feedback, page server results.",
+        "Open shared CallNotesSheet with feedback composer; save feedback, notify agent and refresh on every dismissal; preserve ?tab=calls feedback deep link."
+      ],
+      "criticalStates": [
+        "Not migrated/unavailable, no flagged calls, query-empty, optional filter-option fetch failure, list/detail failure.",
+        "Feedback saved despite scrim/back dismissal; repeated refresh must reflect feedback count; recordings may be unavailable."
+      ],
+      "permissions": "CRM manager/admin/owner; branch/tenant call scope preserved; ordinary agents consume feedback on customer Calls tab rather than management queue.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 439
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 786
+        },
+        {
+          "path": "app/lib/pages/app/coaching_queue_page.dart",
+          "line": 33
+        },
+        {
+          "path": "app/lib/pages/app/coaching_queue_page.dart",
+          "line": 326
+        },
+        {
+          "path": "app/lib/pages/app/coaching_queue_page.dart",
+          "line": 440
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 1520
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 3171
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 3875
+        }
+      ],
+      "unverified": [
+        "Notification delivery and real recording playback not exercised."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "call-sync-health",
+      "summary": "Manager device/call synchronization oversight, recording statistics and admin storage breakdown with independent readiness states.",
+      "journey": [
+        "Load team sync status, recordings and mobile pipeline independently; filter/page and inspect agent/device facts.",
+        "Distinguish actual permission/SIM/token/upload/backlog issue from inactivity; use existing reminders/recovery entry points.",
+        "Admin inspects storage summary without granting managers that privilege."
+      ],
+      "criticalStates": [
+        "Unknown/never-seen/stale versus healthy; permission_denied, stale_sim, token_expired, queue/network/upload faults.",
+        "Independent recording/storage/pipeline loading/errors; scope difference between own status and manager health; not all background-ready means server synced."
+      ],
+      "permissions": "CRM manager tier for health/statistics; admin tier for storage. Own sync endpoint pinned to bearer; managers branch-scoped.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 450
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 778
+        },
+        {
+          "path": "app/lib/pages/app/sync_health_page.dart",
+          "line": 122
+        },
+        {
+          "path": "app/lib/pages/app/sync_health_page.dart",
+          "line": 1058
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 2809
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 2890
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 2969
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 3061
+        }
+      ],
+      "unverified": [
+        "Live device fleet and diagnostics not queried; device/native reliability pass remains required."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "crm-config",
+      "summary": "Canonical CRM settings hub, typed custom-field definitions, AI agents/knowledge/usage/activity and tenant-scoped email suppression recovery.",
+      "journey": [
+        "Hub opens existing canonical routes with source/return context, including shared audit/disclosure/device-sync consumers.",
+        "Custom fields create/edit label/options/required and deactivate; seven types with immutable stored key/type and preserved historical values.",
+        "AI admin configures provider/model/write-only key, channels, disclosure/handoff, behavior/caps, constrained CRM capture/template actions; validate/model discovery/playground; manage shared/private knowledge, usage/activity/jobs/export.",
+        "Email suppression list/remove only addresses belonging to tenant customers/users."
+      ],
+      "criticalStates": [
+        "Custom field key collision, unavailable materialized ID, missing definitions; changes consumed by leads/imports/templates/AI.",
+        "AI not_migrated distinct from empty; channel already bound, invalid key/model, enabled/binding/human pause, budgets/cooldowns, private-document isolation, extraction failure and metered playground.",
+        "STOP/human takeover/conversation lease; partially completed or uncertain provider action must not blindly retry; keys never returned.",
+        "Suppression is global delivery fact but tenant-visible subset; removal has real delivery consequence."
+      ],
+      "permissions": "CRM admin tier for hub/definitions/AI management/suppression; scoped conversation operators can take over/resume AI without admin. Private knowledge agent/tenant constraints persist.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 597
+        },
+        {
+          "path": "app/lib/pages/app/crm_settings_page.dart",
+          "line": 105
+        },
+        {
+          "path": "app/lib/pages/app/custom_fields_page.dart",
+          "line": 462
+        },
+        {
+          "path": "backend/src/routes/customFields.js",
+          "line": 34
+        },
+        {
+          "path": "backend/src/routes/customFields.js",
+          "line": 135
+        },
+        {
+          "path": "backend/src/routes/aiAgents.js",
+          "line": 56
+        },
+        {
+          "path": "backend/src/routes/aiAgents.js",
+          "line": 328
+        },
+        {
+          "path": "app/lib/widgets/ai_knowledge_panel.dart",
+          "line": 25
+        },
+        {
+          "path": "app/lib/services/ai_agent_api.dart",
+          "line": 107
+        },
+        {
+          "path": "backend/src/routes/emailSuppression.js",
+          "line": 3
+        },
+        {
+          "path": "backend/test/aiAgents.test.js",
+          "line": 736
+        },
+        {
+          "path": "backend/test/aiAgents.test.js",
+          "line": 1421
+        }
+      ],
+      "unverified": [
+        "Provider/model availability/prices and live credentials not externally verified; no network calls made.",
+        "Global arbitrary-action copilot not evidenced; knowledge extraction coverage is source inspection, not runtime verification."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "automations",
+      "summary": "Admin structured rule builder with supported events/conditions/ordered actions and read-only execution/action ledger.",
+      "journey": [
+        "Create/edit ten frontend trigger choices, supported JSONLogic conditions and seven actions; validate idle threshold; reorder; changed-only save, enable/disable/delete.",
+        "Preserve unknown future actions/conditions read-only without dropping raw values; never emit dedupe_key not owned by UI.",
+        "Inspect filtered exact-count runs, summary and action detail with actual outcome precedence."
+      ],
+      "criticalStates": [
+        "Invalid/unsupported condition or action, missing idle_minutes, rate limits; raw future rule compatibility.",
+        "No-match may have no row; deferred isn't terminal; processed may include blocked actions; error may coexist with completed actions.",
+        "Uncertain external sending state not automatically resent; generation cap, partial action errors, exact list/count/cursor alignment."
+      ],
+      "permissions": "CRM admin tier; backend rule/run APIs admin checks; configured actions retain downstream policy/ownership constraints.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 611
+        },
+        {
+          "path": "app/lib/services/automation_api.dart",
+          "line": 12
+        },
+        {
+          "path": "app/lib/services/automation_api.dart",
+          "line": 83
+        },
+        {
+          "path": "app/lib/pages/app/workflow_builder_page.dart",
+          "line": 28
+        },
+        {
+          "path": "backend/src/routes/automations.js",
+          "line": 44
+        },
+        {
+          "path": "app/lib/services/automation_runs_api.dart",
+          "line": 168
+        },
+        {
+          "path": "backend/test/automationRuns.test.js",
+          "line": 109
+        },
+        {
+          "path": "backend/test/automationRuns.test.js",
+          "line": 201
+        },
+        {
+          "path": "backend/test/automationRuns.test.js",
+          "line": 233
+        }
+      ],
+      "unverified": [
+        "No payment producer/frontend trigger, freeform node graph, manual rule-run/replay API evidenced.",
+        "Background job scheduling/runtime execution not exercised."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "message-templates",
+      "summary": "Admin WhatsApp template management/submission/provider sync with separate approved-template catalogue for senders.",
+      "journey": [
+        "List/filter provider review states; explicitly sync with visible errors.",
+        "Submit implemented header modes, named/positional variables and CRM bindings, footer and supported buttons; await provider status.",
+        "Conversation/broadcast/automation/AI consumers select only approved catalogue and fill required inputs."
+      ],
+      "criticalStates": [
+        "Pending/rejected/approved, provider fetch/sync failure not false success; invalid/duplicate name, missing variables/bindings/media/button values.",
+        "Sender catalogue must not leak admin metadata; preview and send-ready state differ from provider approval."
+      ],
+      "permissions": "CRM admin manages; allowed message-sender roles access /approved restricted shape for scoped sending.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 625
+        },
+        {
+          "path": "app/lib/pages/app/template_management_page.dart",
+          "line": 42
+        },
+        {
+          "path": "app/lib/pages/app/submit_template_page.dart",
+          "line": 51
+        },
+        {
+          "path": "backend/src/routes/whatsappTemplates.js",
+          "line": 124
+        },
+        {
+          "path": "app/lib/widgets/whatsapp_template_fill_sheet.dart",
+          "line": 1
+        },
+        {
+          "path": "backend/test/whatsappTemplates.test.js",
+          "line": 1
+        }
+      ],
+      "unverified": [
+        "Only implemented Meta template variants are evidenced; no blanket support for all provider features.",
+        "Live provider approval not tested."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "connections",
+      "summary": "Integration hub and seven internal areas: WhatsApp, separate FB/IG OAuth, Google Sheets multi-binding polling/mirror, website forms, incoming lead webhooks, outgoing webhook subscriptions/deliveries.",
+      "journey": [
+        "Hub probes known/connected/production-ready/error state independently, preventing stale refresh after disconnect.",
+        "WhatsApp Embedded Signup/code exchange/subscription/phone registration/PIN recovery/live health/disconnect; FB/IG separate OAuth/account choice/completion/test/retry-ingest/disconnect.",
+        "Google authorize/browse-or-paste/select-tab/map/lawful-basis/save binding; sync all/one/pause/remove; optional status-owner outbound scope upgrade.",
+        "Create/configure/activate website form, copy snippet, external submit; create/rotate/test inbound endpoint with one-time secret/signature/mapping.",
+        "Create/edit/toggle/rotate/test/delete outbound subscriptions; filter delivery ledger, inspect request/response and explicitly replay."
+      ],
+      "criticalStates": [
+        "Unknown not disconnected; connected not ready; partial OAuth/setup/PIN, scope/account/token failures and callback cancellation; provider-owned pages remain external.",
+        "Sheets missing browse/write scopes, bad contact mapping, per-binding failure/pause, polling freshness; external form snippet needs re-copy deployment.",
+        "Inbound secret shown once; optional HMAC initially false; inbound lead does not grant WhatsApp marketing consent; dedupe/suppression/plan cap statuses.",
+        "Outbound SSRF/HTTPS validation, hidden secret, pending/delivering/delivered/retry/dead; replay can duplicate delivered event; deleting subscription cascades delivery history."
+      ],
+      "permissions": "Admin tier. CRM-specific connections CRM-gated in frontend; integration/webhook hubs and outbound events also support HR-only admins. Public incoming form/webhook and OAuth callbacks use their separate validation/rate/state contracts.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 637
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 165
+        },
+        {
+          "path": "app/lib/state/integration_status_controller.dart",
+          "line": 66
+        },
+        {
+          "path": "app/lib/pages/app/whatsapp_connect_page.dart",
+          "line": 66
+        },
+        {
+          "path": "backend/src/routes/settings.js",
+          "line": 824
+        },
+        {
+          "path": "backend/src/routes/settings.js",
+          "line": 985
+        },
+        {
+          "path": "app/lib/pages/app/facebook_connect_page.dart",
+          "line": 32
+        },
+        {
+          "path": "backend/src/routes/social.js",
+          "line": 683
+        },
+        {
+          "path": "backend/src/routes/googleSheets.js",
+          "line": 386
+        },
+        {
+          "path": "backend/src/routes/googleSheets.js",
+          "line": 537
+        },
+        {
+          "path": "backend/src/routes/leadForms.js",
+          "line": 80
+        },
+        {
+          "path": "backend/src/routes/leadForms.js",
+          "line": 134
+        },
+        {
+          "path": "backend/src/routes/leadWebhooks.js",
+          "line": 1
+        },
+        {
+          "path": "backend/src/routes/leadWebhooks.js",
+          "line": 126
+        },
+        {
+          "path": "backend/src/routes/tenantWebhooks.js",
+          "line": 350
+        }
+      ],
+      "unverified": [
+        "No live provider/network or external website deployment performed; account scopes/readiness require later runtime evidence.",
+        "Not all provider-owned return/error pages can be visually redesigned; public rendered backend surface handoff required.",
+        "No full sheet editor or current website-form delete client method evidenced."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "data-import",
+      "summary": "CSV/XLSX lead import wizard plus distinct proof-based consent import, history/rejects, 24-hour insertion undo and history-delete options.",
+      "journey": [
+        "Presigned upload -> encoding detection/override -> column mapping -> date disambiguation -> validation/preview -> run/results/reject CSV.",
+        "Inspect completed/failed/undone recent history; undo eligible inserted rows only; distinguish history-only deletion from deleting inserted leads.",
+        "Consent import matches existing contact records with proof/date and does not insert leads or produce ordinary undo token."
+      ],
+      "criticalStates": [
+        "25 MB cap, invalid/empty/unparseable/storage unavailable/upload error, unsupported encoding, ambiguous DMY/MDY, normalized/Excel phone values, mapping/custom fields, quota and per-row errors.",
+        "Undo expired/already-undone conflict; merges into existing leads survive undo; withLeads deletion can apply outside undo period.",
+        "Frontend admin access differs from ordinary backend import handler role enforcement; consent endpoint explicitly admin."
+      ],
+      "permissions": "Frontend CRM admin tier for all import routes; ordinary backend lead import uses authRequired+tenantContext without requireRole, whereas consent run is admin-checked. Preserve frontend restrictions and resolve backend contract separately.",
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 657
+        },
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 357
+        },
+        {
+          "path": "app/lib/services/import_api.dart",
+          "line": 37
+        },
+        {
+          "path": "app/lib/pages/app/import_wizard_page.dart",
+          "line": 77
+        },
+        {
+          "path": "backend/src/server.js",
+          "line": 325
+        },
+        {
+          "path": "backend/src/routes/imports.js",
+          "line": 46
+        },
+        {
+          "path": "backend/src/routes/imports.js",
+          "line": 83
+        },
+        {
+          "path": "backend/src/routes/imports.js",
+          "line": 517
+        },
+        {
+          "path": "backend/src/routes/imports.js",
+          "line": 617
+        },
+        {
+          "path": "backend/src/routes/imports.js",
+          "line": 648
+        },
+        {
+          "path": "backend/test/importEdgeCases.test.js",
+          "line": 13
+        },
+        {
+          "path": "backend/test/consentLifecycle.test.js",
+          "line": 175
+        }
+      ],
+      "unverified": [
+        "Runtime storage/DB/schema not exercised. Static authorization mismatch is evidence for engineering resolution, not a demonstrated exploit.",
+        "Historical comments claim later wizard stages are shells, but executable methods implement them; do not infer incompleteness from comments."
+      ],
+      "report": "02-coverage.json"
+    },
+    {
+      "capabilityId": "punch",
+      "summary": "Authoritative daily attendance actions with location, geofence and offline queue boundaries.",
+      "journey": [
+        "Fetch today's server state while acquiring location best-effort.",
+        "Punch in; punch out to break; resume; explicitly confirm End day.",
+        "Refresh on already-applied state or retry after rate limit."
+      ],
+      "criticalStates": [
+        "not_punched_in",
+        "working",
+        "on_break",
+        "day_ended",
+        "queued_not_confirmed",
+        "GPS/permission/setup errors",
+        "429 Retry-After"
+      ],
+      "permissions": [
+        "Employee personas only; owner redirects to organisation.",
+        "Server determines geofence, location integrity and acceptance."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/punch_in_out_page.dart",
+          "line": 250
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 254
+        },
+        {
+          "path": "backend/src/routes/attendance.js",
+          "line": 499
+        }
+      ],
+      "unverified": [
+        "Physical Android/browser location and offline reconciliation not tested.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "my-attendance",
+      "summary": "Personal month history includes attendance and approved leave even without an attendance row.",
+      "journey": [
+        "Choose month.",
+        "Inspect daily punches, work/break/late/overtime and leave.",
+        "Open correction flow where policy permits."
+      ],
+      "criticalStates": [
+        "loading",
+        "empty month",
+        "future/missing day",
+        "approved leave without attendance row",
+        "missing punch out"
+      ],
+      "permissions": [
+        "Own employee data; owner is not an employee."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 49
+        },
+        {
+          "path": "app/lib/models/attendance_month.dart",
+          "line": 165
+        },
+        {
+          "path": "app/lib/models/attendance_month.dart",
+          "line": 191
+        }
+      ],
+      "unverified": [
+        "Timezone and overnight rendering not exercised.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "my-corrections",
+      "summary": "Employee correction requests enforce policy window, all-submission cap and category/timestamp rules.",
+      "journey": [
+        "Choose date, category and requested timestamps.",
+        "Submit with required other-category explanation.",
+        "Track pending, branch review and final applied/rejected outcome."
+      ],
+      "criticalStates": [
+        "pending",
+        "branch_approved",
+        "branch_rejected",
+        "company_rejected",
+        "applied",
+        "cap reached",
+        "duplicate open",
+        "corrections disabled"
+      ],
+      "permissions": [
+        "Own requests; employee role.",
+        "Small requests may auto-apply only under server policy."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/models/correction.dart",
+          "line": 21
+        },
+        {
+          "path": "app/lib/models/correction.dart",
+          "line": 146
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 294
+        },
+        {
+          "path": "backend/test/correctionsPhase4.test.js",
+          "line": 368
+        }
+      ],
+      "unverified": [
+        "Month/window boundaries and auto-apply not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "my-leave",
+      "summary": "Own leave request and history, including different withdrawal and approved cancellation effects.",
+      "journey": [
+        "Select assigned eligible type and dates or single-day AM/PM.",
+        "Server computes chargeable days and validates balance.",
+        "Withdraw pending or confirm cancellation of approved leave."
+      ],
+      "criticalStates": [
+        "pending",
+        "approved",
+        "rejected",
+        "withdrawn",
+        "cancelled",
+        "insufficient balance",
+        "overlap",
+        "FY boundary",
+        "no working days"
+      ],
+      "permissions": [
+        "Employees including admin/manager self; owner cannot file.",
+        "Only requester cancels; approved cancellation recredits under lock."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 68
+        },
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 389
+        },
+        {
+          "path": "backend/src/routes/leave.js",
+          "line": 437
+        },
+        {
+          "path": "backend/src/routes/leave.js",
+          "line": 1108
+        }
+      ],
+      "unverified": [
+        "Request/cancel races and half-day/calendar interaction not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "leave-balance",
+      "summary": "Personal FY balance reflects assignment/accrual and unpaid eligibility rather than a generic allowance.",
+      "journey": [
+        "Read balances for eligible assigned policies.",
+        "Interpret posted/used/available and accrual policy.",
+        "Continue to leave request."
+      ],
+      "criticalStates": [
+        "assigned/unassigned",
+        "monthly zero pending accrual",
+        "earned zero",
+        "unpaid uncapped",
+        "gender eligibility missing"
+      ],
+      "permissions": [
+        "Own employee balances; protected/gender policies obey server eligibility."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/models/leave_balance.dart",
+          "line": 32
+        },
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 312
+        },
+        {
+          "path": "backend/test/leave-requests.test.js",
+          "line": 226
+        }
+      ],
+      "unverified": [
+        "Accrual jobs and actual FY rollover not run.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "my-trips",
+      "summary": "Employee movement requests, consent and Android trip collection readiness.",
+      "journey": [
+        "Submit purpose/time request and wait for decision.",
+        "Grant disclosure/consent and native permissions.",
+        "Start approved on-duty trip, inspect health, reconnect or complete.",
+        "Cancel pending request or revoke consent."
+      ],
+      "criticalStates": [
+        "pending",
+        "approved",
+        "rejected",
+        "cancelled",
+        "never_started",
+        "active",
+        "completed",
+        "force_stopped",
+        "auto_completed",
+        "consent/readiness/degraded states"
+      ],
+      "permissions": [
+        "Own non-owner requests.",
+        "Web reviews/requests; native collection is Android-only."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 207
+        },
+        {
+          "path": "app/lib/pages/app/my_movement_page.dart",
+          "line": 71
+        },
+        {
+          "path": "app/lib/services/movement_tracker.dart",
+          "line": 310
+        },
+        {
+          "path": "app/lib/services/movement_tracker.dart",
+          "line": 400
+        }
+      ],
+      "unverified": [
+        "Native permissions/process-death/logout/drain behavior not exercised.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "my-assets",
+      "summary": "Own custody, lifecycle requests and recovery responses with employee-visible frozen schemas.",
+      "journey": [
+        "Open assignment and acknowledge or dispute handover.",
+        "Request return, repair, incident or replacement.",
+        "Track decision versus actual fulfilment.",
+        "Acknowledge/dispute proposed recovery."
+      ],
+      "criticalStates": [
+        "pending_acknowledgement",
+        "active",
+        "return_pending",
+        "replacement_pending",
+        "closed",
+        "request pending/approved/rejected/fulfilled/cancelled",
+        "recovery proposed/acknowledged/disputed"
+      ],
+      "permissions": [
+        "Own admin/manager/user employee data; owner excluded from self surface.",
+        "Own request inputs retain employee field visibility regardless of wider role."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/my_assets_page.dart",
+          "line": 171
+        },
+        {
+          "path": "app/lib/pages/app/my_assets_page.dart",
+          "line": 745
+        },
+        {
+          "path": "backend/src/services/assets.js",
+          "line": 2257
+        },
+        {
+          "path": "backend/src/services/assets.js",
+          "line": 2558
+        }
+      ],
+      "unverified": [
+        "Attachment privacy and schema-conflict UI not runtime-tested.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "org-overview",
+      "summary": "Read-only people snapshot and login timers with explicit current-day Not yet classification.",
+      "journey": [
+        "Load headcount/today snapshot.",
+        "Inspect shifts, branches and today's login durations.",
+        "Download today's login data."
+      ],
+      "criticalStates": [
+        "loading",
+        "empty organisation",
+        "no branch assigned",
+        "present",
+        "on leave",
+        "not yet",
+        "pending biometrics null/unavailable"
+      ],
+      "permissions": [
+        "Owner/admin tenant scope; manager own branch; basic user denied.",
+        "Active non-owner employees; branch timezone determines today."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/org_overview_page.dart",
+          "line": 120
+        },
+        {
+          "path": "app/lib/pages/app/org_overview_page.dart",
+          "line": 260
+        },
+        {
+          "path": "backend/src/routes/dashboard.js",
+          "line": 151
+        },
+        {
+          "path": "backend/src/routes/dashboard.js",
+          "line": 356
+        }
+      ],
+      "unverified": [
+        "Snapshot/export/timer reconciliation not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "attendance-register",
+      "summary": "Scoped day register with manual time/status adjustments, effective shifts, logs and full-range CSV.",
+      "journey": [
+        "Filter dates/branch/employee.",
+        "Inspect day/log; set or clear punches or effective shift.",
+        "Apply status/bulk adjustments and inspect per-item results.",
+        "Export entire filtered range."
+      ],
+      "criticalStates": [
+        "empty/future day",
+        "FD/HD/A/WO/PL/LWP",
+        "mixed bulk 207",
+        "stale record",
+        "clear punch null",
+        "effective-date shift"
+      ],
+      "permissions": [
+        "Owner/admin/manager can edit within server scope.",
+        "Payroll recomputation remains server-owned."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/attendance_register_page.dart",
+          "line": 146
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 106
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 128
+        },
+        {
+          "path": "backend/src/routes/attendance.js",
+          "line": 3051
+        }
+      ],
+      "unverified": [
+        "Recalculation, CSV and bulk conflict behavior not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "correction-approvals",
+      "summary": "Two-tier attendance correction queue with exact paging, scoped filters, CSV and bulk decisions.",
+      "journey": [
+        "Review pending request/detail and pattern count.",
+        "Branch approve/forward or reject with note.",
+        "Company approve applies attendance atomically or company reject.",
+        "Refresh races and retain mixed bulk outcomes."
+      ],
+      "criticalStates": [
+        "pending",
+        "branch_approved",
+        "branch_rejected",
+        "company_rejected",
+        "applied",
+        "409 stale",
+        "207 mixed"
+      ],
+      "permissions": [
+        "Branch manager scope; company owner/admin approval.",
+        "No self company approval; full filters/count independent of visible page."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 341
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 430
+        },
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 445
+        },
+        {
+          "path": "backend/test/corrections.test.js",
+          "line": 344
+        }
+      ],
+      "unverified": [
+        "Decision races/arrears integration not run.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "leave-approvals",
+      "summary": "Single-tier leave queue excludes self and revalidates balances at decision time.",
+      "journey": [
+        "Filter pending/done queue.",
+        "Read detail and approve or reject with required note.",
+        "Bulk decide with per-request errors and refreshed state."
+      ],
+      "criticalStates": [
+        "pending",
+        "approved",
+        "rejected",
+        "insufficient current balance",
+        "self decision denied",
+        "207 mixed",
+        "stale race"
+      ],
+      "permissions": [
+        "Owner/admin and eligible branch/reporting approvers.",
+        "Self approval forbidden; manager scope server enforced."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 176
+        },
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 364
+        },
+        {
+          "path": "backend/src/routes/leave.js",
+          "line": 923
+        },
+        {
+          "path": "backend/test/leavePhase4.test.js",
+          "line": 328
+        }
+      ],
+      "unverified": [
+        "Concurrent balance deduction and reporting-approver fixtures not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "leave-balances",
+      "summary": "Company/branch summary of active employee-by-policy FY balances.",
+      "journey": [
+        "Select allowed scope and filters.",
+        "Read employee/type balances.",
+        "Open employee context or request detail where exposed."
+      ],
+      "criticalStates": [
+        "empty policy/employee set",
+        "paid/unpaid",
+        "accrual pending",
+        "no branch assigned"
+      ],
+      "permissions": [
+        "Owner/admin scope; manager forced own branch; user denied."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/leave_api.dart",
+          "line": 333
+        },
+        {
+          "path": "backend/test/leave-requests.test.js",
+          "line": 325
+        },
+        {
+          "path": "app/lib/models/leave_balance.dart",
+          "line": 32
+        }
+      ],
+      "unverified": [
+        "Actual balance summary fixture completeness not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "trip-approvals",
+      "summary": "Scoped movement approval queue distinct from execution completion review.",
+      "journey": [
+        "View pending/done exact pages.",
+        "Open request; approve or reject with reason.",
+        "Refresh request decision state."
+      ],
+      "criticalStates": [
+        "pending",
+        "approved",
+        "rejected",
+        "cancelled",
+        "self denied",
+        "branch denied"
+      ],
+      "permissions": [
+        "Owner/admin and manager own branch.",
+        "Self approval forbidden; owner cannot file own trip."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 266
+        },
+        {
+          "path": "app/lib/pages/app/movement_queue_page.dart",
+          "line": 143
+        },
+        {
+          "path": "backend/test/movement.test.js",
+          "line": 133
+        },
+        {
+          "path": "backend/test/movement.test.js",
+          "line": 151
+        }
+      ],
+      "unverified": [
+        "Notifications and queue race behavior not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "live-map",
+      "summary": "Branch-scoped active movement board with independent GPS and route freshness.",
+      "journey": [
+        "Load live sessions and points.",
+        "Select trip and stream/reconcile changes.",
+        "Display delayed/stale/no-GPS and proven route gaps honestly."
+      ],
+      "criticalStates": [
+        "active",
+        "GPS fresh/stale/noGPS",
+        "route live/updating/delayed",
+        "scope changed",
+        "invalid/quarantined points",
+        "cursor continuation"
+      ],
+      "permissions": [
+        "Management server scope; third-party trail access audited.",
+        "Scope changes must clear previous positions."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/state/movement_live_controller.dart",
+          "line": 12
+        },
+        {
+          "path": "app/lib/state/movement_live_controller.dart",
+          "line": 250
+        },
+        {
+          "path": "app/lib/state/movement_live_controller.dart",
+          "line": 752
+        },
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 552
+        }
+      ],
+      "unverified": [
+        "Map provider/rendering, foreground SSE and large paths not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "trip-history",
+      "summary": "Request/latest-session history and full filtered movement CSV.",
+      "journey": [
+        "Filter employee/branch/date/session state.",
+        "Page exact results.",
+        "Open trip/trail or export all matching records."
+      ],
+      "criticalStates": [
+        "never started",
+        "active",
+        "completed",
+        "force_stopped",
+        "auto_completed",
+        "completion review needed",
+        "empty"
+      ],
+      "permissions": [
+        "Management scope; manager branch forced; trail access logged."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 582
+        },
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 616
+        },
+        {
+          "path": "backend/src/routes/movement.js",
+          "line": 2367
+        },
+        {
+          "path": "backend/test/movement_reports.test.js",
+          "line": 177
+        }
+      ],
+      "unverified": [
+        "CSV and retained/expired trail behavior not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "employees",
+      "summary": "Employee directory, invitations/import and role-gated Employee 360 tabs.",
+      "journey": [
+        "Filter active/pending/inactive exact directory.",
+        "Invite identity/org placement, then edit shift/manager/joining date.",
+        "Open stable-tab profile, documents, attendance, leave, assets and permitted compensation/details.",
+        "Resend invite or deactivate/reactivate; import CSV returns partial rows and manual share links."
+      ],
+      "criticalStates": [
+        "active",
+        "pending verification",
+        "inactive",
+        "dirty form",
+        "invite delivery/link",
+        "duplicate",
+        "seat limit",
+        "partial import",
+        "asset clearance warning"
+      ],
+      "permissions": [
+        "Manager scoped read; owner/admin writes.",
+        "Only owner grants admin; admin cannot edit owner; no own-role change/self-deactivation.",
+        "Bank/compensation/statutory writes separately gated."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/user_form_page.dart",
+          "line": 278
+        },
+        {
+          "path": "app/lib/pages/app/user_form_page.dart",
+          "line": 965
+        },
+        {
+          "path": "app/lib/pages/app/user_detail_page.dart",
+          "line": 112
+        },
+        {
+          "path": "app/lib/pages/app/employee_import_page.dart",
+          "line": 95
+        },
+        {
+          "path": "backend/src/routes/users.js",
+          "line": 553
+        }
+      ],
+      "unverified": [
+        "UI/server self-profile implication needs resolution; actual API is manager-tier.",
+        "First-200 org picker truncation and swallowed failures observed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "branches",
+      "summary": "Branch structure, manager/location/geofence/timezone and guarded active lifecycle.",
+      "journey": [
+        "List/filter and inspect employees.",
+        "Create/edit branch and paired coordinates.",
+        "Reassign active employees before deactivation; reactivate."
+      ],
+      "criticalStates": [
+        "active",
+        "inactive",
+        "default branch protected",
+        "branch_has_users",
+        "invalid manager",
+        "unlocated"
+      ],
+      "permissions": [
+        "Manager-tier read; owner/admin write.",
+        "Tenant/branch scope enforced server-side."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/branch_api.dart",
+          "line": 126
+        },
+        {
+          "path": "app/lib/services/branch_api.dart",
+          "line": 175
+        },
+        {
+          "path": "backend/src/routes/branches.js",
+          "line": 291
+        },
+        {
+          "path": "app/lib/models/branch.dart",
+          "line": 18
+        }
+      ],
+      "unverified": [
+        "Map/location form validation and assignment-dependent deactivation not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "asset-custody",
+      "summary": "Inventory, custody, requests, immutable schemas, recoveries, imports and evidence.",
+      "journey": [
+        "Draft/preview/publish type schema.",
+        "Create/import asset; inspect custom register and export labels/CSV.",
+        "Issue atomic batch; return/transfer/replace or repair/retire with revisions.",
+        "Decide requests, fulfil after lifecycle action, propose/decide recoveries."
+      ],
+      "criticalStates": [
+        "schema draft/published/conflict",
+        "stock available/partial/assigned/in_repair/lost/written_off/retired",
+        "custody pending_acknowledgement/active/return_pending/replacement_pending/closed",
+        "request pending/approved/fulfilled",
+        "recovery proposed/acknowledged/disputed/approved/waived",
+        "import previewed/done/undone"
+      ],
+      "permissions": [
+        "Owner/admin writes and schema administration; manager scoped read.",
+        "Manager recovery money/reasons redacted; field/attachment visibility enforced.",
+        "Owner-only recovery acknowledgment override requires reason."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/asset_management_page.dart",
+          "line": 109
+        },
+        {
+          "path": "backend/src/services/assets.js",
+          "line": 1605
+        },
+        {
+          "path": "backend/src/services/assets.js",
+          "line": 1956
+        },
+        {
+          "path": "backend/src/services/assets.js",
+          "line": 2407
+        },
+        {
+          "path": "backend/src/routes/assetImports.js",
+          "line": 599
+        },
+        {
+          "path": "backend/test/assetSchemaDrift.test.js",
+          "line": 321
+        }
+      ],
+      "unverified": [
+        "UI active/non-owner employee eligibility is not enforced by backend loadEmployee; resolve policy.",
+        "Uploads/imports/replacement/FNF integration not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "workforce-policy",
+      "summary": "Shifts, leave policies/effective assignments, holidays and attendance permission overrides.",
+      "journey": [
+        "Configure shift clock/offs/late-fine ladder.",
+        "Create/archive policy and assign employee effective dates.",
+        "Manage company/branch holidays.",
+        "Patch employee attendance permissions singly or in bulk."
+      ],
+      "criticalStates": [
+        "overnight shift",
+        "invalid fine ladder",
+        "assigned resource cannot deactivate",
+        "leave assigned/scheduled/ended/cancelled",
+        "protected COMP_OFF",
+        "history blocks delete",
+        "holiday duplicate",
+        "207 permissions mixed",
+        "migration not ready"
+      ],
+      "permissions": [
+        "Owner/admin policy writes; manager scoped reads.",
+        "Attendance permission endpoints apply branch scope; leave assignment/type writes admin-tier."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/models/shift.dart",
+          "line": 6
+        },
+        {
+          "path": "backend/test/shifts.test.js",
+          "line": 287
+        },
+        {
+          "path": "backend/src/routes/leaveTypes.js",
+          "line": 673
+        },
+        {
+          "path": "backend/src/routes/leaveTypes.js",
+          "line": 1013
+        },
+        {
+          "path": "app/lib/services/holiday_api.dart",
+          "line": 92
+        },
+        {
+          "path": "backend/src/routes/attendancePermissions.js",
+          "line": 172
+        }
+      ],
+      "unverified": [
+        "Accrual workers, effective assignment races and biometric capability not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "org-structure",
+      "summary": "Branch-linked departments and department-linked designation hierarchy.",
+      "journey": [
+        "Create/list/filter department and head.",
+        "Create/list/filter designation and level.",
+        "Edit, reassign employees, deactivate/reactivate."
+      ],
+      "criticalStates": [
+        "active",
+        "inactive",
+        "duplicate scoped name",
+        "invalid parent/head",
+        "department_has_users",
+        "designation_has_users"
+      ],
+      "permissions": [
+        "Manager scoped read; owner/admin writes.",
+        "Parent coherence and active-assignment deactivation guards are server rules."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/department_api.dart",
+          "line": 119
+        },
+        {
+          "path": "app/lib/services/designation_api.dart",
+          "line": 124
+        },
+        {
+          "path": "backend/test/departments.test.js",
+          "line": 217
+        },
+        {
+          "path": "backend/test/designations.test.js",
+          "line": 244
+        }
+      ],
+      "unverified": [
+        "Cascading selector and cross-branch fixtures not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "correction-detail",
+      "summary": "Deep-linked scoped correction record with role/stage-specific decisions.",
+      "journey": [
+        "Resolve ID and ownership/approver access.",
+        "Inspect requested vs recorded timestamps and stage.",
+        "Decide if eligible; handle stale outcome; return to own history or queue."
+      ],
+      "criticalStates": [
+        "loading",
+        "not found/inaccessible",
+        "pending",
+        "branch_approved",
+        "branch_rejected",
+        "company_rejected",
+        "applied",
+        "409 race"
+      ],
+      "permissions": [
+        "Authenticated route still requires backend ownership/scope.",
+        "Company self approval denied."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/attendance_api.dart",
+          "line": 512
+        },
+        {
+          "path": "app/lib/widgets/correction_actions.dart",
+          "line": 39
+        },
+        {
+          "path": "app/lib/widgets/correction_actions.dart",
+          "line": 69
+        },
+        {
+          "path": "backend/test/corrections.test.js",
+          "line": 502
+        }
+      ],
+      "unverified": [
+        "Cold-link/back behavior and decision race not exercised.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "leave-detail",
+      "summary": "Scoped leave request detail with distinct own and approver actions.",
+      "journey": [
+        "Resolve accessible record.",
+        "Own requester withdraws pending or confirms approved cancellation.",
+        "Eligible approver decides pending request with required rejection note."
+      ],
+      "criticalStates": [
+        "pending",
+        "approved",
+        "rejected",
+        "withdrawn",
+        "cancelled",
+        "404 inaccessible",
+        "balance changed"
+      ],
+      "permissions": [
+        "Requester or scoped approver only; no self approval.",
+        "Only requester can cancel own request."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/leave_detail_page.dart",
+          "line": 56
+        },
+        {
+          "path": "app/lib/pages/app/leave_detail_page.dart",
+          "line": 249
+        },
+        {
+          "path": "app/lib/pages/app/leave_detail_page.dart",
+          "line": 251
+        },
+        {
+          "path": "backend/test/leave-requests.test.js",
+          "line": 281
+        }
+      ],
+      "unverified": [
+        "Cold link and concurrent cancellation not tested.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "trip-detail",
+      "summary": "Trip request, execution health, trail and completion review on one scoped record.",
+      "journey": [
+        "Read approval and independent session state.",
+        "Own Android user starts/reconnects/completes if eligible.",
+        "Manager may force stop another active trip or review terminal completion.",
+        "Inspect audited trail."
+      ],
+      "criticalStates": [
+        "request pending/approved/rejected/cancelled",
+        "session never_started/active/terminal",
+        "collector starting/confirmed/degraded",
+        "review needed/reviewed",
+        "conflict/inaccessible"
+      ],
+      "permissions": [
+        "Own start/complete; manager force stop/review requires scope and not self.",
+        "Web cannot start native collection."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/pages/app/movement_detail_page.dart",
+          "line": 261
+        },
+        {
+          "path": "app/lib/pages/app/movement_detail_page.dart",
+          "line": 839
+        },
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 428
+        },
+        {
+          "path": "backend/src/routes/movement.js",
+          "line": 1653
+        }
+      ],
+      "unverified": [
+        "Exact-session native ACK/drain and completion review not exercised.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "tenant-policy",
+      "summary": "Tenant HR defaults plus movement collection/retention/review configuration.",
+      "journey": [
+        "Read resolved policy.",
+        "Edit changed keys; explicitly clear nullable defaults.",
+        "Navigate to shift/payroll-group-specific editors.",
+        "Save movement policy for subsequent session snapshots."
+      ],
+      "criticalStates": [
+        "unset/default",
+        "null off/default/unlimited",
+        "dirty/no-op",
+        "invalid zero/negative",
+        "corrections disabled but backlog open",
+        "current session snapshot unchanged"
+      ],
+      "permissions": [
+        "Owner/admin editor routes/writes; HR policy readable by authenticated employees.",
+        "Movement consent is individual and separate."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/config_api.dart",
+          "line": 31
+        },
+        {
+          "path": "app/lib/services/config_api.dart",
+          "line": 111
+        },
+        {
+          "path": "backend/src/routes/settings.js",
+          "line": 351
+        },
+        {
+          "path": "app/lib/services/movement_api.dart",
+          "line": 642
+        },
+        {
+          "path": "backend/test/movement_session.test.js",
+          "line": 272
+        }
+      ],
+      "unverified": [
+        "Effective engine consumption of every policy combination not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "workforce-reports",
+      "summary": "Five HR reports with exact paging, bounded dates, complete filtered CSV and honest data grains.",
+      "journey": [
+        "Open report and choose <=62-day valid ordered range.",
+        "Apply supported branch/employee/search/type/status filters.",
+        "Read server totals, navigate exact pages, export all matching rows."
+      ],
+      "criticalStates": [
+        "range too large",
+        "invalid calendar/range",
+        "no branch assigned",
+        "empty/out-of-range page",
+        "OT cost unavailable",
+        "leave full request overlap totals"
+      ],
+      "permissions": [
+        "Owner/admin/manager; manager forced own branch; user denied.",
+        "CSV uses same server filter/scope, not visible rows."
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/services/reports_api.dart",
+          "line": 10
+        },
+        {
+          "path": "app/lib/pages/app/reports/hr_report_scaffold.dart",
+          "line": 415
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 837
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 1024
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 1235
+        },
+        {
+          "path": "backend/test/reports.test.js",
+          "line": 251
+        }
+      ],
+      "unverified": [
+        "OT cost stays null/false despite payroll OT implementation; faithful labels required.",
+        "CSV downloads/actual totals not executed.",
+        "Static inspection only; runtime role/scope, failure and responsive behavior not exercised."
+      ],
+      "report": "03-coverage.json"
+    },
+    {
+      "capabilityId": "marketing",
+      "summary": "Static product site with section navigation and signup/login entry.",
+      "journey": [
+        "Navigate sections, inspect static pricing, enter signup/login."
+      ],
+      "criticalStates": [
+        "responsive navigation",
+        "anchor navigation",
+        "content/link integrity"
+      ],
+      "permissions": [
+        "public"
+      ],
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 64
+        },
+        {
+          "path": "app/lib/pages/landing/landing_page.dart",
+          "line": 64
+        },
+        {
+          "path": "app/lib/pages/landing/sections/pricing_section.dart",
+          "line": 17
+        }
+      ],
+      "unverified": [
+        "Live marketing claims and plan-catalog price parity not checked."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "public-legal",
+      "summary": "Five public policy pages with English/Hindi copy.",
+      "journey": [
+        "Open privacy/terms/security/DPA/grievance; toggle language; follow contact links."
+      ],
+      "criticalStates": [
+        "English/Hindi toggle",
+        "long text and links",
+        "public chrome"
+      ],
+      "permissions": [
+        "public"
+      ],
+      "evidence": [
+        {
+          "path": "tools/ia-model.json",
+          "line": 75
+        },
+        {
+          "path": "app/lib/pages/legal/legal_scaffold.dart",
+          "line": 78
+        },
+        {
+          "path": "app/lib/pages/legal/legal_scaffold.dart",
+          "line": 140
+        }
+      ],
+      "unverified": [
+        "Legal copy currency/approval not revalidated."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "in-app-legal",
+      "summary": "Same policies inside authenticated app hosting.",
+      "journey": [
+        "Open policy from account/settings; toggle language; return to app."
+      ],
+      "criticalStates": [
+        "in-shell hosting",
+        "English/Hindi",
+        "long text and contacts"
+      ],
+      "permissions": [
+        "authenticated"
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 858
+        },
+        {
+          "path": "app/lib/pages/legal/legal_scaffold.dart",
+          "line": 140
+        }
+      ],
+      "unverified": [
+        "New explicit hosting contract must replace legacy styling inference."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "my-pay",
+      "summary": "Employee self-scoped published/pending payslip list and fresh signed download.",
+      "journey": [
+        "Read periods; refresh list; request fresh URL; launch external document."
+      ],
+      "criticalStates": [
+        "loading",
+        "empty",
+        "fetch error/retry",
+        "pending",
+        "downloading",
+        "missing file/storage",
+        "launch failure"
+      ],
+      "permissions": [
+        "non-owner authenticated employee route",
+        "backend self-list",
+        "employee-list manager/admin scoped"
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 746
+        },
+        {
+          "path": "app/lib/pages/app/my_payslips_page.dart",
+          "line": 68
+        },
+        {
+          "path": "backend/src/routes/payslips.js",
+          "line": 187
+        }
+      ],
+      "unverified": [
+        "No runtime signed download verified; API month filter exists but current page does not expose it."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "payroll-runs",
+      "summary": "Draft computation, typed adjustments, reviewed finalization, paid ledger transition and frozen history.",
+      "journey": [
+        "Create/adopt draft; recompute; adjust; finalize; publish; payout CSV; pay; inspect history."
+      ],
+      "criticalStates": [
+        "duplicate run",
+        "dirty/stale recompute",
+        "unclosed period",
+        "zero employees",
+        "draft/finalized/paid",
+        "irreversible pay",
+        "payout/publish error"
+      ],
+      "permissions": [
+        "Flutter owner/admin",
+        "backend manager read where allowed",
+        "admin mutation and payout"
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 1416
+        },
+        {
+          "path": "backend/src/routes/payrollRuns.js",
+          "line": 1943
+        },
+        {
+          "path": "backend/src/routes/payrollRuns.js",
+          "line": 2137
+        },
+        {
+          "path": "app/lib/pages/app/finalized_payroll_page.dart",
+          "line": 1024
+        },
+        {
+          "path": "backend/src/services/payrollRun.js",
+          "line": 254
+        }
+      ],
+      "unverified": [
+        "No payroll journey executed; generic saveLineOverride is not implemented; preview endpoint is not evidence of frontend flow."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "payroll-rules",
+      "summary": "Payroll group configuration and branch/employee assignment.",
+      "journey": [
+        "Filter groups; edit full config; assign/unassign; deactivate/reactivate."
+      ],
+      "criticalStates": [
+        "validation",
+        "whole-config replace",
+        "assignment paging/selection",
+        "inactive",
+        "group_in_use"
+      ],
+      "permissions": [
+        "Flutter owner/admin",
+        "backend manager read",
+        "admin write"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/payrollGroups.js",
+          "line": 46
+        },
+        {
+          "path": "backend/src/routes/payrollGroups.js",
+          "line": 222
+        },
+        {
+          "path": "app/lib/pages/app/payroll_groups_page.dart",
+          "line": 1866
+        }
+      ],
+      "unverified": [
+        "Loaded-set group summary scope should be retained or deliberately changed."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "settlements",
+      "summary": "Loan/arrears ledgers and frozen full-final settlement with asset clearance.",
+      "journey": [
+        "Create/edit permitted amounts; inspect logs; recompute FnF; review; finalize/definalize/pay."
+      ],
+      "criticalStates": [
+        "active/closed/cancelled loan",
+        "pending/paid/cancelled arrears",
+        "draft/finalized/paid FnF",
+        "no salary source",
+        "asset clearance",
+        "stale asset snapshot",
+        "irreversible pay"
+      ],
+      "permissions": [
+        "Flutter owner/admin",
+        "backend manager read",
+        "admin mutations"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/loans.js",
+          "line": 114
+        },
+        {
+          "path": "backend/src/routes/arrears.js",
+          "line": 105
+        },
+        {
+          "path": "backend/src/services/fnfSettlement.js",
+          "line": 16
+        },
+        {
+          "path": "backend/src/routes/fnf.js",
+          "line": 311
+        },
+        {
+          "path": "backend/src/routes/fnf.js",
+          "line": 550
+        }
+      ],
+      "unverified": [
+        "No live ledger transitions tested; local versus server filter semantics must remain explicit.",
+        "Arrears UI exposes pending-only edits, but backend PATCH has no existing-status lock; preserves below-paid amount guard."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "billing",
+      "summary": "Subscription catalog/checkout plus current seat/lead caps and estimated WhatsApp usage.",
+      "journey": [
+        "Read plan/status; choose cycle; subscribe/renew; launch checkout; refresh; inspect usage/month."
+      ],
+      "criticalStates": [
+        "catalog error",
+        "subscription read degraded",
+        "trial/active/past_due/suspended/cancelled/expired",
+        "launch failure",
+        "unlimited",
+        "disabled WhatsApp",
+        "estimated cost",
+        "message-label versus conversation-cost inconsistency",
+        "pending overage invoice without auto-charge"
+      ],
+      "permissions": [
+        "Flutter owner/admin",
+        "catalog any signed-in tenant member",
+        "subscription/usage admin only"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/billing.js",
+          "line": 44
+        },
+        {
+          "path": "backend/src/routes/billing.js",
+          "line": 86
+        },
+        {
+          "path": "app/lib/pages/app/billing_page.dart",
+          "line": 81
+        },
+        {
+          "path": "app/lib/models/usage_summary.dart",
+          "line": 1
+        },
+        {
+          "path": "app/lib/models/wa_usage.dart",
+          "line": 1
+        },
+        {
+          "path": "backend/src/services/messagingCosts.js",
+          "line": 70
+        },
+        {
+          "path": "backend/test/whatsapp-overage.test.js",
+          "line": 130
+        }
+      ],
+      "unverified": [
+        "No live payment/provider/configuration checked; no invoice-history screen found.",
+        "Billing unit semantics require explicit reconciliation before new labels; no monetary logic changed."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "sales-reports",
+      "summary": "CRM hub and source/funnel/productivity/SLA reports with distinct scopes and meanings.",
+      "journey": [
+        "Choose report; date filter when supported; inspect aggregates/drill-through; export returned data."
+      ],
+      "criticalStates": [
+        "loading/error/empty",
+        "zero denominator",
+        "unavailable revenue",
+        "SLA500 cap",
+        "branch scope",
+        "export failure"
+      ],
+      "permissions": [
+        "CRM persona except owner",
+        "source/funnel owner/admin",
+        "productivity/SLA manager tier with branch scope"
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 564
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 150
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 253
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 350
+        },
+        {
+          "path": "backend/src/routes/reports.js",
+          "line": 471
+        }
+      ],
+      "unverified": [
+        "No runtime scopes or export rendering tested; SLA has no historical date filter."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "call-report",
+      "summary": "All-calls exact-paged/filterable report and separately scoped summary.",
+      "journey": [
+        "Choose IST dates/agent/branch; inspect KPIs/list; apply list-only filters; playback/download; full CSV."
+      ],
+      "criticalStates": [
+        "self/branch/tenant",
+        "summary/list differing totals",
+        "table-only filters",
+        "missing recording",
+        "unsupported browser audio",
+        "refresh/export failure"
+      ],
+      "permissions": [
+        "CRM persona except owner",
+        "manager tier Android/web",
+        "plain user web route and backend self scope"
+      ],
+      "evidence": [
+        {
+          "path": "app/lib/core/router.dart",
+          "line": 792
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 1091
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 1123
+        },
+        {
+          "path": "backend/src/routes/calls.js",
+          "line": 3489
+        },
+        {
+          "path": "app/lib/services/call_log_api.dart",
+          "line": 395
+        }
+      ],
+      "unverified": [
+        "No real call/audio/device evidence gathered; summary does not accept table-only filters."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "report-builder",
+      "summary": "Admin catalog-based bounded leads report builder and saved definitions.",
+      "journey": [
+        "Select columns/typed filters/group; run; inspect; save/rerun/delete; export result."
+      ],
+      "criticalStates": [
+        "catalog/list/run failure",
+        "validation",
+        "grouped/column mode",
+        "empty",
+        "1000-row limit",
+        "save/export error"
+      ],
+      "permissions": [
+        "owner/admin CRM persona"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/savedReports.js",
+          "line": 16
+        },
+        {
+          "path": "backend/src/services/customReportQuery.js",
+          "line": 12
+        },
+        {
+          "path": "app/lib/pages/app/custom_reports_page.dart",
+          "line": 732
+        }
+      ],
+      "unverified": [
+        "Backend PATCH exists but client has no update method; no unbounded export supported."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "report-delivery",
+      "summary": "Admin scheduled CSV reports and funnel embed token management.",
+      "journey": [
+        "Create/edit schedule and recipients; activate/delete; mint/copy/toggle/delete public token."
+      ],
+      "criticalStates": [
+        "invalid recipients",
+        "never-run/sent/no_recipients/error",
+        "auto-disabled",
+        "immutable report key",
+        "token cap",
+        "expiry/revocation"
+      ],
+      "permissions": [
+        "admin CRUD",
+        "productivity/SLA schedule recipients admin only",
+        "funnel/source recipients any active tenant user",
+        "public embed funnel only"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/reportSchedules.js",
+          "line": 32
+        },
+        {
+          "path": "backend/src/services/reportScheduleTiming.js",
+          "line": 13
+        },
+        {
+          "path": "backend/src/jobs/reportScheduleSweeper.js",
+          "line": 91
+        },
+        {
+          "path": "backend/src/routes/embed.js",
+          "line": 61
+        }
+      ],
+      "unverified": [
+        "No scheduled mail executed; allowedDomains client property is unsupported by strict backend."
+      ],
+      "report": "04-coverage.json"
+    },
+    {
+      "capabilityId": "shared-dashboard",
+      "summary": "Unauthenticated opaque-token funnel dashboard.",
+      "journey": [
+        "Open share/iframe; fetch read-only server payload; display arbitrary rows/columns."
+      ],
+      "criticalStates": [
+        "loading",
+        "unavailable without guessed cause",
+        "network/server error",
+        "responsive long payload",
+        "active/expiry checked before cache"
+      ],
+      "permissions": [
+        "public token possession only"
+      ],
+      "evidence": [
+        {
+          "path": "backend/src/routes/embed.js",
+          "line": 138
+        },
+        {
+          "path": "backend/src/routes/embed.js",
+          "line": 173
+        },
+        {
+          "path": "app/test/embed_public_view_test.dart",
+          "line": 57
+        }
+      ],
+      "unverified": [
+        "No runtime iframe/cache/revocation test executed; view count is computations not page views."
+      ],
+      "report": "04-coverage.json"
+    }
+  ]
+}

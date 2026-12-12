@@ -1,0 +1,29 @@
+# The package declares its own analysis contract rather than inheriting one by
+# directory ancestry, because at the repository root there is no ancestor to
+# inherit from. Keeping this file means the package stays inside lint coverage
+# even though `cd app && flutter analyze` does not descend into it.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # A generated file that stops matching the contract is a build failure, not
+    # a style opinion. These are the ones that would let drift through quietly.
+    unused_import: error
+    unused_element: error
+    dead_code: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    # The whole package is const-by-construction; a missing const is a real miss.
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    # No token may be introduced at a call site inside this package.
+    avoid_field_initializers_in_const_classes: true

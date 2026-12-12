@@ -1,0 +1,163 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sprint-11 attendance (Day 53): network + GPS for geofenced punch. INTERNET was
+         previously ONLY in the debug manifest → release APKs had NO network (every API call
+         silently failed). FOREGROUND_SERVICE(_LOCATION) is required by geolocator on Android
+         14+. Background location is requested only by the approved movement start flow after its
+         prominent disclosure; ordinary attendance punch remains foreground-only. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <!-- Movement collector holds a PARTIAL_WAKE_LOCK while a trip is tracking so GPS fixes + uploads
+         keep flowing when the screen is off (else the CPU suspends and the trail stops on lock). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <!-- Day 59: FCM push display on Android 13+ (API 33+). Without POST_NOTIFICATIONS the
+         runtime messaging.requestPermission() is a silent no-op and NO push ever shows. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- 23-Jul-2026 permission audit: enables the ONE-TAP "Allow app to always run in
+         background?" system dialog (ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) instead of
+         dropping the agent into the full battery-optimization LIST to hunt for the app.
+         Background call-sync is the app's core function, which is the accepted Play-policy
+         basis for this permission; the settings-list + App Info flows remain as fallbacks. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- Day 81/108: Android CallLog reader + recording discovery. READ_CALL_LOG is the core
+         permission for 6-month metadata reads. Recordings are found via MediaStore using the
+         media-read permission — READ_MEDIA_AUDIO on 13+, READ_EXTERNAL_STORAGE (maxSdk 32) on ≤12 —
+         which works on supported phones without Play-restricted all-files access. -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <!-- Audit 26-Aug-2026 (P0-1). On Android 11+ the SIM's own number is withheld from BOTH
+         SubscriptionInfo.getNumber() and SubscriptionManager.getPhoneNumber() unless this is
+         held. Without it CallSyncPolicy.resolvePhoneAccount's line-number strategy is dead
+         code, so every call row on an OEM that stamps the MSISDN into PHONE_ACCOUNT_ID is
+         unattributable -> dropped by the office-SIM gate -> sim_attribution_failed. Same
+         PHONE group as READ_PHONE_STATE, so it costs the agent no extra system dialog.
+         NOTE: granting this CHANGES the composite SIM fingerprint (the number becomes
+         readable) — CallLogScanner.simFingerprintCandidates keeps the pre-grant spelling
+         matchable so existing office-SIM picks survive the upgrade. -->
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <!-- AnvatrixApplication wires the FCM silent sync-nudge bridge on EVERY process entry
+         (including the background-message process) before any message can arrive. -->
+    <application
+        android:label="Anvatrix AI CRM"
+        android:name=".AnvatrixApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="crm.anvatrix.org" android:pathPrefix="/app/social/facebook-connect"/>
+                <data android:scheme="https" android:host="crm.anvatrix.org" android:pathPrefix="/app/social/instagram-connect"/>
+            </intent-filter>
+        </activity>
+        <!-- Day 101 — event-driven call sync. Fires on every call-state change (incoming/outgoing/
+             missed); on call-end it enqueues a WorkManager job that syncs the new call within a few
+             seconds, even when the app is closed. Needs OEM Autostart + battery "No restrictions"
+             on Xiaomi/Oppo/Vivo (the app already onboards these). READ_PHONE_STATE (declared above)
+             is the only permission required. -->
+        <receiver
+            android:name=".PhoneStateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- GPStacking Phase 6 — out-of-branch movement GPS collector. A FOREGROUND service (visible
+             notification) with foregroundServiceType="location" (Android 10+). Started/stopped from Dart
+             via the anvatrix/movement_tracking MethodChannel on trip start/complete. Background location
+             is requested only after prominent disclosure for reboot/update recovery; active collection
+             always uses the visible location service. The same OEM autostart/battery caveat as call sync
+             applies (the app already onboards MIUI/ColorOS/Funtouch/Honor). -->
+        <service
+            android:name=".MovementTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="location"/>
+
+        <!-- Android 12+ does not guarantee that a location foreground service may be launched from
+             a reboot/update broadcast. Re-seed encrypted uploads and show a truthful tap-to-resume
+             notification for any persisted active trip; never claim collection silently resumed. -->
+        <receiver
+            android:name=".MovementRecoveryReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- Day 59: the FCM default channel id — MUST match firebase.js channelId
+             ("anvatrix_default") + the channel created in MainActivity.configureFlutterEngine.
+             A push to a missing channel is silently dropped on Android 8+. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="anvatrix_default" />
+        <!-- Google Maps Android SDK key — injected from android/local.properties
+             (MAPS_API_KEY) via build.gradle.kts manifestPlaceholders, so the real key
+             is NEVER committed. Empty by default → the map errors gracefully until set. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Day 92: package visibility for the per-OEM "auto-start" manager deep links.
+             On Android 11+ a ComponentName intent to one of these security/permission apps
+             silently throws ActivityNotFoundException WITHOUT a matching <package> entry —
+             so the autostart deep link would no-op on exactly the OEMs it targets. -->
+        <package android:name="com.miui.securitycenter"/>     <!-- Xiaomi/Redmi/Poco (MIUI/HyperOS) -->
+        <package android:name="com.coloros.safecenter"/>      <!-- Oppo/Realme (ColorOS) -->
+        <package android:name="com.oppo.safe"/>               <!-- Oppo (older ColorOS) -->
+        <package android:name="com.vivo.permissionmanager"/>  <!-- Vivo (Funtouch/OriginOS) -->
+        <package android:name="com.iqoo.secure"/>             <!-- iQOO / Vivo -->
+        <package android:name="com.hihonor.systemmanager"/>   <!-- Honor (MagicOS) -->
+        <!-- Day 92 T5: external https for the "Watch setup video" launch (url_launcher). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+    </queries>
+</manifest>
