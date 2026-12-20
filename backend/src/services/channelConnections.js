@@ -496,7 +496,12 @@ async function markStatusByAccount(platform, accountId, status, lastError = null
   }
   if (!(await tableReady(queryable))) return { ok: false, stale: true };
 
-  const client = typeof queryable.connect === 'function'
+  // A checked-out pool client ALSO has a connect() method, so `connect` alone cannot tell a
+  // pool from a client: calling it on a client the caller already holds throws pg's "Client has
+  // already been connected" and the status never moves. A checked-out client is recognised by
+  // release(); it is used as-is and stays the caller's to release.
+  const isCheckedOutClient = typeof queryable.release === 'function';
+  const client = !isCheckedOutClient && typeof queryable.connect === 'function'
     ? await queryable.connect()
     : queryable;
   const release = client !== queryable && typeof client.release === 'function'

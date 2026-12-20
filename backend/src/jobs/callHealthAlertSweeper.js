@@ -46,11 +46,11 @@ function brokenPredicate(asOf, healthy, alias = 'h.') {
   return `(
         (${alias}pipeline='call_metadata'
           AND (${alias}status_code <> ALL(${healthy}::text[])
-               OR ${alias}heartbeat_at <= ${asOf} - interval '60 minutes'))
+               OR ${alias}heartbeat_at <= ${asOf}::timestamptz - interval '60 minutes'))
         OR (${alias}pipeline='recording_upload'
           AND ${alias}backlog_count > 0
           AND ${alias}oldest_pending_at IS NOT NULL
-          AND ${alias}oldest_pending_at <= ${asOf} - interval '${RECORDING_BACKLOG_ALERT_HOURS} hours')
+          AND ${alias}oldest_pending_at <= ${asOf}::timestamptz - interval '${RECORDING_BACKLOG_ALERT_HOURS} hours')
       )`;
 }
 
@@ -58,10 +58,10 @@ function recoveredPredicate(asOf, healthy, alias = 'h.') {
   return `(
         (${alias}pipeline='call_metadata'
           AND ${alias}status_code=ANY(${healthy}::text[])
-          AND ${alias}heartbeat_at > ${asOf} - interval '60 minutes')
+          AND ${alias}heartbeat_at > ${asOf}::timestamptz - interval '60 minutes')
         OR (${alias}pipeline='recording_upload'
           AND (${alias}backlog_count = 0 OR ${alias}oldest_pending_at IS NULL
-               OR ${alias}oldest_pending_at > ${asOf} - interval '${RECORDING_BACKLOG_ALERT_HOURS} hours'))
+               OR ${alias}oldest_pending_at > ${asOf}::timestamptz - interval '${RECORDING_BACKLOG_ALERT_HOURS} hours'))
       )`;
 }
 
@@ -253,7 +253,7 @@ async function candidates(kind, asOf, { tenantId, pool = adminPool } = {}) {
     const column = kind === 'employee' ? 'employee_alerted_at' : 'manager_alerted_at';
     params.push(threshold, SUPPRESSED_STATUSES, HEALTHY_STATUSES);
     predicate = `h.alert_state='degraded' AND h.${column} IS NULL
-      AND h.degraded_since <= $1 - ($3::int * interval '1 minute')
+      AND h.degraded_since <= $1::timestamptz - ($3::int * interval '1 minute')
       AND h.status_code <> ALL($4::text[])
       AND ${brokenPredicate('$1', '$5')}`;
   }
@@ -372,7 +372,7 @@ async function nudgeCandidates(asOf, { tenantId, pool = adminPool } = {}) {
       WHERE h.pipeline='call_metadata'
         AND u.is_active
         AND h.status_code <> ALL($4::text[])
-        AND h.heartbeat_at <= $1 - ($2::int * interval '1 minute')
+        AND h.heartbeat_at <= $1::timestamptz - ($2::int * interval '1 minute')
         AND (h.nudged_at IS NULL OR h.nudged_at <= h.heartbeat_at)
         AND EXISTS (SELECT 1 FROM anvatrix.device_tokens t
                      WHERE t.tenant_id=h.tenant_id AND t.user_id=h.user_id
@@ -404,8 +404,8 @@ async function recordingBacklogNudgeCandidates(asOf, { tenantId, pool = adminPoo
         AND h.status_code <> ALL($4::text[])
         AND h.backlog_count > 0
         AND h.oldest_pending_at IS NOT NULL
-        AND h.oldest_pending_at <= $1 - ($2::int * interval '1 minute')
-        AND (h.nudged_at IS NULL OR h.nudged_at <= $1 - ($2::int * interval '1 minute'))
+        AND h.oldest_pending_at <= $1::timestamptz - ($2::int * interval '1 minute')
+        AND (h.nudged_at IS NULL OR h.nudged_at <= $1::timestamptz - ($2::int * interval '1 minute'))
         AND EXISTS (SELECT 1 FROM anvatrix.device_tokens t
                      WHERE t.tenant_id=h.tenant_id AND t.user_id=h.user_id
                        AND t.is_active=TRUE AND t.platform='android')${tenantClause}
@@ -434,7 +434,7 @@ async function claimAndNudge(row, asOf, pool = adminPool, { rearm = 'heartbeat' 
   // The 'backlog' re-arm spaces repeats by nudgeAfterMinutes instead: a backlog row's
   // heartbeat_at refreshes every minute, so the heartbeat CAS would nudge every tick.
   const rearmPredicate = rearm === 'backlog'
-    ? `(nudged_at IS NULL OR nudged_at <= $2 - ($3::int * interval '1 minute'))`
+    ? `(nudged_at IS NULL OR nudged_at <= $2::timestamptz - ($3::int * interval '1 minute'))`
     : `(nudged_at IS NULL OR nudged_at <= heartbeat_at)`;
   const claimParams = rearm === 'backlog'
     ? [row.id, asOf, config.callHealthAlerts.nudgeAfterMinutes]
@@ -487,7 +487,7 @@ async function claimDegraded(row, audience, asOf, pool = adminPool) {
           AND h.pipeline=ANY('{${ALERT_PIPELINES.join(',')}}'::text[])
           AND h.alert_state='degraded'
           AND h.${timestampColumn} IS NULL
-          AND h.degraded_since <= $2 - ($3::int * interval '1 minute')
+          AND h.degraded_since <= $2::timestamptz - ($3::int * interval '1 minute')
           AND h.status_code <> ALL($4::text[])
           AND ${brokenPredicate('$2', '$5')}
       RETURNING h.id`,

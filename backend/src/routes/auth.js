@@ -13,6 +13,7 @@ const {
   signAccessToken,
   authRequired,
   requireRole,
+  invalidatePurposeTokenRevalidation,
 } = require('../middleware/auth');
 const { tenantContext } = require('../middleware/tenantContext');
 const {
