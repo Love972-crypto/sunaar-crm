@@ -153,6 +153,29 @@ describe('classifyEntries — duplicates, split bills, big bills', () => {
     assert.equal(out.reduce((n, e) => n + e.counted_bills, 0), 3, 'the split parts add no bills of their own');
   });
 
+  it('the SAME invoice number entered again is a repeat, not a split: its amount is not added twice', () => {
+    const inv = (number, amount) => ({ number, amount });
+    const out = classifyEntries([
+      entry({ purchase_amount: 800000, invoices: [inv('INV-1', 800000)] }),
+      entry({ purchase_amount: 800000, invoices: [inv(' inv-1 ', 800000)] }), // typed again
+      entry({ purchase_amount: 300000, invoices: [inv('INV-2', 300000)], bill_date: '2026-01-13' }),
+    ], RULES);
+    assert.deepEqual(out.map((e) => e.status), ['counted', 'duplicate', 'split']);
+    assert.equal(out[0].counted_value, 1100000, '8 + 3 lakh — not 8 + 8 + 3');
+    assert.equal(out[0].counted_bills, 1, 'a repeat entry must not lift the bill to ₹15,00,000');
+  });
+
+  it('a split entry that repeats one invoice and adds a new one: only the new one is added', () => {
+    const inv = (number, amount) => ({ number, amount });
+    const out = classifyEntries([
+      entry({ purchase_amount: 900000, invoices: [inv('A1', 900000)] }),
+      entry({ purchase_amount: 1600000, invoices: [inv('A1', 900000), inv('A2', 700000)] }),
+    ], RULES);
+    assert.deepEqual(out.map((e) => e.status), ['counted', 'split']);
+    assert.equal(out[0].counted_value, 1600000);
+    assert.equal(out[0].counted_bills, 2);
+  });
+
   it('₹15,00,000 across two split bills → 2 bills; one bill of ₹25,00,000 → 3', () => {
     const two = classifyEntries([
       entry({ purchase_amount: 800000 }), entry({ purchase_amount: 700000, bill_date: '2026-01-13' }),

@@ -141,6 +141,14 @@ const dayNumber = (ymd) => (ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd)
 
 const time = (v) => (v instanceof Date ? v.getTime() : new Date(v).getTime());
 
+// An entry's invoices as [{ key: 'INV101', paise }] — the number without spaces, upper-cased.
+function invoiceLines(row) {
+  const list = Array.isArray(row.invoices) ? row.invoices : [];
+  return list
+    .map((i) => ({ key: String((i && i.number) || '').replace(/\s+/g, '').toUpperCase(), paise: toPaise(i && i.amount) }))
+    .filter((l) => l.key);
+}
+
 /**
  * Classify EVERY purchase entry of the workspace (all time).
  * rows: [{ id, agent_id, showroom_code, store_customer_id, customer_mobile, purchase_amount,
@@ -148,6 +156,9 @@ const time = (v) => (v instanceof Date ? v.getTime() : new Date(v).getTime());
  * Each returned entry carries: unique_id, unique_id_2, month (of its own bill date), status
  * ('counted' | 'split' | 'duplicate'), counted_bills (0 unless counted), counted_value (the
  * combined value the bill count was decided on; counted only), counted_entry_id.
+ *
+ * The SAME invoice number entered again for the customer is a repeat entry, not a split part:
+ * its amount is not added a second time (rows may carry `invoices: [{number, amount}]`).
  */
 function classifyEntries(rows, rules) {
   const sorted = [...rows].sort((a, b) => (time(a.created_at) - time(b.created_at))
@@ -167,8 +178,25 @@ function classifyEntries(rows, rules) {
       const d = dayNumber(r.bill_date);
       return keptDay != null && d != null && Math.abs(d - keptDay) <= rules.split_window_days;
     };
+    // Invoice numbers already counted for this customer — a second entry of the same invoice
+    // must not make the bill look bigger than it was.
+    const seen = new Set(invoiceLines(kept).map((l) => l.key));
     let paise = toPaise(kept.purchase_amount);
-    for (let i = 1; i < list.length; i += 1) if (isSplit(list[i])) paise += toPaise(list[i].purchase_amount);
+    const statusOf = new Map();
+    for (let i = 1; i < list.length; i += 1) {
+      const r = list[i];
+      if (!isSplit(r)) { statusOf.set(r, 'duplicate'); continue; }
+      const lines = invoiceLines(r);
+      if (lines.length === 0) { paise += toPaise(r.purchase_amount); statusOf.set(r, 'split'); continue; }
+      let fresh = 0;
+      for (const l of lines) {
+        if (seen.has(l.key)) continue;
+        seen.add(l.key);
+        paise += l.paise;
+        fresh += 1;
+      }
+      statusOf.set(r, fresh > 0 ? 'split' : 'duplicate');
+    }
     const value = paise / 100;
     const bills = billsForValue(rules, value);
 
@@ -180,8 +208,7 @@ function classifyEntries(rows, rules) {
         unique_id: key,
         unique_id_2: uniqueId2(r),
         month: r.bill_date ? r.bill_date.slice(0, 7) : null,
-        // eslint-disable-next-line no-nested-ternary
-        status: counted ? 'counted' : (isSplit(r) ? 'split' : 'duplicate'),
+        status: counted ? 'counted' : statusOf.get(r),
         counted_bills: counted ? bills : 0,
         counted_value: counted ? value : null,
         counted_entry_id: kept.id,
