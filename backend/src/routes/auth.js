@@ -12,7 +12,6 @@ const logger = require('../logger');
 const {
   signAccessToken,
   authRequired,
-  invalidatePurposeTokenRevalidation,
   requireRole,
 } = require('../middleware/auth');
 const { tenantContext } = require('../middleware/tenantContext');
@@ -904,43 +903,18 @@ router.post('/logout', async (req, res, next) => {
   });
   if (!client) return res.json({ ok: true });
   let settled = false;
-  let revokedUserId = null;
   try {
     await client.query('BEGIN');
-    // Serialize retries so an idempotent logout cannot bump token_version twice.
-    const owner = (await client.query(
-      `SELECT tenant_id, user_id, user_type, revoked_at
-         FROM anvatrix.refresh_tokens
-        WHERE token_hash=$1
-        FOR UPDATE`,
-      [sha256(parsed.data.refresh_token)]
-    )).rows[0];
+    // Logout ends ONLY this session (its refresh token). It deliberately does NOT bump
+    // users.token_version or revoke the user's mobile device credentials: doing so stopped call
+    // capture on EVERY phone of the account whenever anyone logged out anywhere (website or another
+    // device), silently losing calls, durations and recordings until the agent logged in again.
+    // The phone app revokes its OWN installation before calling this (DELETE /v1/mobile/devices/:id)
+    // and clears its Keystore locally. Account-wide stops remain on the deliberate admin paths:
+    // deactivation, role/branch change, CRM-access removal and password reset.
     await revokeRefreshToken(client, parsed.data.refresh_token, 'logout');
-
-    // Background purpose tokens do not use the rotating foreground refresh token. Explicit logout
-    // must therefore bump their version and revoke all installation credentials for the old user.
-    if (owner && !owner.revoked_at && owner.user_type === 'tenant'
-        && owner.tenant_id && owner.user_id) {
-      const updated = await client.query(
-        `UPDATE anvatrix.users
-            SET token_version=token_version+1
-          WHERE id=$1 AND tenant_id=$2
-          RETURNING id`,
-        [owner.user_id, owner.tenant_id]
-      );
-      if (updated.rowCount > 0) {
-        revokedUserId = owner.user_id;
-        await revokeMobileDeviceCredentials(client, {
-          tenantId: owner.tenant_id,
-          userId: owner.user_id,
-          reason: 'explicit_logout',
-          healthStatus: 'stopped_by_user',
-        });
-      }
-    }
     await client.query('COMMIT');
     settled = true;
-    invalidatePurposeTokenRevalidation(revokedUserId);
   } catch (e) {
     if (!settled) await client.query('ROLLBACK').catch(() => {});
     logger.warn({ err: e.message }, '[auth] logout revoke failed');

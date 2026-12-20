@@ -1,0 +1,10 @@
+# Local-only runtime: never commit
+pg18/
+pgdata/
+local-settings.json
+Local CRM login.txt
+*.log
+*.pid
+init.pw
+__pycache__/
+no-production-env

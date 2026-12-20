@@ -472,7 +472,7 @@ describe('Day82 call-log sync', () => {
     assert.equal(stored.rows[0].n, 0, 'blocked users leave no call metadata behind');
   });
 
-  it('keeps legacy device tokens V2-compatible and revokes them idempotently on logout', async (t) => {
+  it('keeps legacy device tokens V2-compatible and a session logout never stops the phone', async (t) => {
     if (!ready) return t.skip('call_logs not migrated - run db/migrate-call-logs.sql');
     const logoutUser = (await adminPool.query(
       `INSERT INTO anvatrix.users
@@ -521,22 +521,27 @@ describe('Day82 call-log sync', () => {
     });
     assert.equal(loggedOut.status, 200);
     assert.equal(loggedOut.json.ok, true);
+    // Logging out one session (e.g. the website) must NOT stop call capture on the agent's phone:
+    // token_version is unchanged, the device token still authenticates, the credential stays active.
     const afterUser = (await adminPool.query(
       'SELECT token_version FROM anvatrix.users WHERE id=$1', [logoutUser.id]
     )).rows[0];
-    assert.equal(afterUser.token_version, logoutUser.token_version + 1);
+    assert.equal(afterUser.token_version, logoutUser.token_version);
     const after = await api('POST', '/v2/calls/sync', { token: deviceToken, body: envelope });
-    assert.equal(after.status, 401);
-    assert.equal(after.json.error, 'token_revoked');
+    assert.notEqual(after.status, 401, 'phone keeps syncing after a session logout');
     if (mobileReady) {
       const credential = (await adminPool.query(
         `SELECT status, revoke_reason FROM anvatrix.mobile_device_credentials
           WHERE tenant_id=$1 AND user_id=$2 AND device_install_id=$3`,
         [ids.tenant, logoutUser.id, envelope.device_install_id]
       )).rows[0];
-      assert.equal(credential.status, 'revoked');
-      assert.equal(credential.revoke_reason, 'explicit_logout');
+      assert.equal(credential.status, 'active');
+      assert.equal(credential.revoke_reason, null);
     }
+    const refreshRow = (await adminPool.query(
+      'SELECT revoked_at FROM anvatrix.refresh_tokens WHERE user_id=$1', [logoutUser.id]
+    )).rows[0];
+    assert.ok(refreshRow.revoked_at, 'the logged-out session itself is revoked');
 
     // A retried logout against the already-revoked refresh token is a no-op.
     const replay = await api('POST', '/auth/logout', {
@@ -546,7 +551,7 @@ describe('Day82 call-log sync', () => {
     const replayUser = (await adminPool.query(
       'SELECT token_version FROM anvatrix.users WHERE id=$1', [logoutUser.id]
     )).rows[0];
-    assert.equal(replayUser.token_version, logoutUser.token_version + 1);
+    assert.equal(replayUser.token_version, logoutUser.token_version);
   });
 
   it('flags short recordings for regulated tenants during sync', async (t) => {
