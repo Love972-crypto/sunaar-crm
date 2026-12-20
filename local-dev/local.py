@@ -86,7 +86,11 @@ def environment(db=DEV_DB, runtime=False):
         e.update(
             BOOTSTRAP_TENANT_NAME='Sunaar Local Dev', BOOTSTRAP_TENANT_SLUG='sunaar-local-dev',
             BOOTSTRAP_NAME='Local Dev Operator', BOOTSTRAP_EMAIL=login,
-            BOOTSTRAP_PASSWORD=c['login'], BOOTSTRAP_MOBILE='9000000123')
+            BOOTSTRAP_PASSWORD=c['login'], BOOTSTRAP_MOBILE='9000000123',
+            # Dummy platform GST seller: the migration sanity check needs the row
+            # to exist. Format-valid but NOT a real registration.
+            GST_SELLER_LEGAL_NAME='Local Dev Seller (dummy)', GST_SELLER_STATE_CODE='03',
+            GST_SELLER_GSTIN='03AAAAA0000A1Z5', GST_SELLER_EMAIL='billing@sunaar.test')
     e['DATABASE_URL'] = 'postgresql://' + e['PGUSER'] + ':' + e['PGPASSWORD'] + '@' + pghost + ':' + pgport + '/' + db
     return {**env, **e}
 
@@ -152,7 +156,14 @@ def bootstrap_schema():
 
 def migrate():
     pg()
-    run([shutil.which('node'), 'db/migrate-all.js'], environment())
+    node = shutil.which('node')
+    e = environment()
+    first = subprocess.run([node, 'db/migrate-all.js'], cwd=backend, env=e)
+    if first.returncode:
+        # A fresh database stops at the sanity check until the (dummy) platform
+        # GST seller row exists. Seed it, then run the standard runner again.
+        run([node, 'db/seed-gst-settings.js'], e)
+        run([node, 'db/migrate-all.js'], e)
 
 
 def setup():
@@ -165,7 +176,7 @@ def setup():
     run([node, 'db/create-rls-roles.js'], e)
     if fresh:
         bootstrap_schema()
-    run([node, 'db/migrate-all.js'], e)
+    migrate()
     run([node, 'db/seed.js'], e)
 
 
