@@ -94,6 +94,7 @@ const whatsappTemplateRoutes = require('./routes/whatsappTemplates');
 const aiAgentRoutes = require('./routes/aiAgents'); // 22-Aug-2026 — AI agents (BYO-LLM chatbots)
 const whatsappBroadcastRoutes = require('./routes/whatsappBroadcasts');
 const messageRoutes = require('./routes/messages');
+const leadConversionRoutes = require('./routes/leadConversions'); // Conversion Details of a Won lead
 const eventsRoutes = require('./routes/events');
 const automationRoutes = require('./routes/automations'); // Day 123 — workflow automation rule CRUD
 // Day 131/136 — outbound tenant webhooks: subscription CRUD + delivery ledger (admin-tier).
@@ -315,6 +316,7 @@ app.use('/fcm', fcmRoutes);
 // CRM resource API is versioned (/v1) per blueprint §7.12.1; auth/infra above stay unversioned.
 app.use('/v1/customers', customerRoutes);
 app.use('/v1/customers', messageRoutes); // POST /:id/messages — gated WhatsApp send (§7.6 Day 74)
+app.use('/v1/customers', leadConversionRoutes); // GET/POST /:id/conversions — the bill of a Won lead
 app.use('/v1/events', eventsRoutes); // SSE real-time change stream (services/realtime.js)
 app.use('/v1/automations', automationRoutes); // Day 123 — workflow automation rules (admin-tier)
 app.use('/v1/custom-fields', customFieldRoutes);

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import 'api_client.dart';
 import '../models/customer.dart';
+import '../models/lead_conversion.dart';
 import '../models/stage_event.dart';
 import '../models/task.dart';
 import '../models/custom_field_def.dart';
@@ -682,6 +683,32 @@ class CustomerApi {
       page++;
     }
     return (items: items.take(cap).toList(), total: total);
+  }
+
+  /// `GET /v1/customers/:id/conversions` — the Won lead's Conversion Details (oldest first), the
+  /// showroom list for the form, and whether the form may open (only for a Won lead).
+  Future<LeadConversions> getConversions(String customerId) async {
+    final res = await _client.dio.get('/v1/customers/$customerId/conversions');
+    return LeadConversions.fromJson(Map<String, dynamic>.from(res.data as Map));
+  }
+
+  /// `POST /v1/customers/:id/conversions` — record one conversion ("Record another purchase"
+  /// simply calls this again). The server sums the amounts and rolls up the lead's deal value.
+  Future<LeadConversion> addConversion(
+    String customerId,
+    NewLeadConversion conversion, {
+    String? idempotencyKey,
+  }) async {
+    final res = await _client.dio.post(
+      '/v1/customers/$customerId/conversions',
+      data: conversion.toJson(),
+      options: idempotencyKey == null
+          ? null
+          : Options(headers: {'Idempotency-Key': idempotencyKey}),
+    );
+    return LeadConversion.fromJson(
+      Map<String, dynamic>.from((res.data as Map)['conversion'] as Map),
+    );
   }
 
   /// `POST /v1/customers/:id/tasks` — add a follow-up task to a customer.

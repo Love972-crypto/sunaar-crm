@@ -671,6 +671,44 @@ describe('migrate:all manifest', () => {
     assert.doesNotMatch(executable, /interval\s*'\s*\d+\s*(day|month|year)/i, 'no retention window may ride along');
   });
 
+  it('registers lead conversions before RLS as one repeat-safe transaction, with its probes', () => {
+    const file = 'migrate-lead-conversions.sql';
+    const sql = fs.readFileSync(path.join(dbDir, file), 'utf8').trim();
+    assert.equal(beforeRls.filter(name => name === file).length, 1);
+    assert.equal(afterRls.includes(file), false);
+    assert.match(sql, /^BEGIN;\r?\nSET LOCAL search_path = anvatrix, public;/);
+    assert.match(sql, /COMMIT;$/);
+    // Additive and repeat-safe: one guarded table, guarded indexes, nothing dropped or rewritten.
+    assert.match(sql, /CREATE TABLE IF NOT EXISTS anvatrix\.lead_conversions/);
+    assert.equal((sql.match(/CREATE TABLE /g) || []).length, 1);
+    assert.equal((sql.match(/CREATE INDEX /g) || []).length,
+      (sql.match(/CREATE INDEX IF NOT EXISTS /g) || []).length);
+    const statements = sql.replace(/--[^\n]*/g, '');
+    assert.doesNotMatch(statements, /^\s*(DROP|TRUNCATE|DELETE|UPDATE|ALTER|INSERT)\b/m);
+    // The lead and the company take their conversions with them; a removed showroom does not.
+    assert.match(sql, /customer_id\s+UUID NOT NULL REFERENCES anvatrix\.customers\(id\) ON DELETE CASCADE/);
+    assert.match(sql, /tenant_id\s+UUID NOT NULL REFERENCES anvatrix\.tenants\(id\) ON DELETE CASCADE/);
+    assert.match(sql, /branch_id\s+UUID REFERENCES anvatrix\.branches\(id\) ON DELETE SET NULL/);
+    assert.match(sql, /CHECK \(conversion_type IN \('kitty', 'purchase', 'both'\)\)/);
+
+    // Tenant sales data → must be in the RLS table list, and probed for RLS ON + FORCED + policy.
+    const rls = fs.readFileSync(path.join(dbDir, 'rls.sql'), 'utf8');
+    assert.match(rls, /'lead_conversions'/);
+    const probes = fs.readFileSync(path.join(dbDir, 'check-migrations.js'), 'utf8');
+    for (const probe of [
+      "'table  lead_conversions'",
+      "lead_conversions_type_chk",
+      "'lead_conversions_customer_id_fkey', 'c'",
+      "'lead_conversions_branch_id_fkey', 'n'",
+      "'ix_lead_conversions_customer'",
+      "'ix_lead_conversions_tenant_created'",
+      'relforcerowsecurity',
+      'tenant_iso_lead_conversions',
+    ]) {
+      assert.ok(probes.includes(probe), `check-migrations.js is missing the probe: ${probe}`);
+    }
+  });
+
   it('registers the mobile reliability foundation before RLS with an exact transaction contract', () => {
     const file = 'migrate-mobile-reliability.sql';
     const sql = fs.readFileSync(path.join(dbDir, file), 'utf8').trim();

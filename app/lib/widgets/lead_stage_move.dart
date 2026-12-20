@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../models/customer.dart';
 import '../services/customer_api.dart';
 import 'app_button.dart';
+import 'lead_conversion_sheet.dart';
 import 'app_side_sheet.dart';
 import 'app_text_field.dart';
 
@@ -109,6 +110,14 @@ Future<Customer?> moveLeadStage(
       '${lead.name.isEmpty ? 'Lead' : lead.name} moved to ${leadStageLabel(toStage)}.',
       title: 'Moved',
     );
+    // Won → ask for the Conversion Details (the bill) now. Optional: closing it keeps the move.
+    if (toStage == 'won') {
+      await offerLeadConversion(
+        context,
+        customerId: lead.id,
+        customerName: lead.name.isEmpty ? 'Lead' : lead.name,
+      );
+    }
     return updated;
   } catch (e) {
     if (!context.mounted) return null;

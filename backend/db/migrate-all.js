@@ -216,6 +216,11 @@ const beforeRls = [
   // every afterRls migration with it. FK-safe here: it references tenants (base schema) and
   // ai_agents (the line above).
   'migrate-ai-budget-reservations.sql',
+  // 20-Dec-2026 — Conversion Details for a Won lead (lead_conversions). NEW tenant-scoped table
+  // appended to the rls.sql FOREACH → it MUST precede the RLS step (a name there for a
+  // non-existent table aborts the RLS step). Additive (a new table only); FK only
+  // tenants/customers/branches (base schema).
+  'migrate-lead-conversions.sql',
 ];
 
 const afterRls = [

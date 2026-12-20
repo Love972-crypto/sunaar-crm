@@ -296,7 +296,12 @@ BEGIN
     'ai_agents','ai_agent_channels','ai_conversations','ai_reply_jobs','ai_usage_events',
     'ai_knowledge_docs','ai_knowledge_chunks',
     -- 26-Aug-2026 (audit P0-2) - in-flight spend claims, tenant data like the ledger they guard.
-    'ai_budget_reservations'
+    'ai_budget_reservations',
+    -- 20-Dec-2026 — Conversion Details of a Won lead (what was sold: invoice / kitty numbers and
+    -- amounts, the showroom's customer id + mobile). Tenant sales data, read/written by
+    -- routes/leadConversions.js on req.db (tenant_iso_). Omitting it = a SILENT cross-tenant leak
+    -- of one company's sales. Created by migrate-lead-conversions.sql (beforeRls).
+    'lead_conversions'
   ] LOOP
     EXECUTE format('ALTER TABLE anvatrix.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE anvatrix.%I FORCE  ROW LEVEL SECURITY', t);

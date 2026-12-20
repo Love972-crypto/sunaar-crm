@@ -1625,6 +1625,50 @@ async function main() {
         Number(defaultOf('movement_sessions', 'effective_batch_max_points')) === 100]);
     }
 
+    rows.push(['── Conversion Details of a Won lead (20-Dec-2026) ──', null]);
+    {
+      const lcExists = await tableExists('lead_conversions');
+      rows.push(['table  lead_conversions', lcExists]);
+      if (lcExists) {
+        rows.push(['cols   lead_conversions (all 18)', await colsExist('lead_conversions', [
+          'id', 'tenant_id', 'customer_id', 'branch_id', 'showroom_name', 'conversion_type',
+          'store_customer_id', 'customer_mobile', 'kitty_entries', 'kitty_amount',
+          'kitty_enrolment_date', 'invoices', 'purchase_amount', 'bill_date', 'bill_url',
+          'agent_id', 'recorded_by', 'created_at',
+        ])]);
+        rows.push(['type   lead_conversions.kitty_entries jsonb', await colTypeIs('lead_conversions', 'kitty_entries', 'jsonb')]);
+        rows.push(['type   lead_conversions.invoices jsonb', await colTypeIs('lead_conversions', 'invoices', 'jsonb')]);
+        rows.push(['type   lead_conversions.kitty_amount numeric', await colTypeIs('lead_conversions', 'kitty_amount', 'numeric')]);
+        rows.push(['type   lead_conversions.purchase_amount numeric', await colTypeIs('lead_conversions', 'purchase_amount', 'numeric')]);
+        rows.push(['type   lead_conversions.bill_date date', await colTypeIs('lead_conversions', 'bill_date', 'date')]);
+        rows.push(['type   lead_conversions.kitty_enrolment_date date', await colTypeIs('lead_conversions', 'kitty_enrolment_date', 'date')]);
+        rows.push(['check  lead_conversions_type_chk (kitty/purchase/both)',
+          await constraintDefIncludesAll('lead_conversions', 'lead_conversions_type_chk', ['kitty', 'purchase', 'both'])]);
+        rows.push(['check  lead_conversions_mobile_chk', await constraintExists('lead_conversions', 'lead_conversions_mobile_chk')]);
+        rows.push(['check  lead_conversions_amounts_chk', await constraintExists('lead_conversions', 'lead_conversions_amounts_chk')]);
+        // Deleting a company or a lead removes its conversions; deleting a branch must NOT.
+        rows.push(['fk     lead_conversions.tenant_id ON DELETE CASCADE',
+          await constraintDeleteActionIs('lead_conversions', 'lead_conversions_tenant_id_fkey', 'c')]);
+        rows.push(['fk     lead_conversions.customer_id ON DELETE CASCADE',
+          await constraintDeleteActionIs('lead_conversions', 'lead_conversions_customer_id_fkey', 'c')]);
+        rows.push(['fk     lead_conversions.branch_id ON DELETE SET NULL',
+          await constraintDeleteActionIs('lead_conversions', 'lead_conversions_branch_id_fkey', 'n')]);
+        rows.push(['index  ix_lead_conversions_customer', await indexExists('ix_lead_conversions_customer')]);
+        rows.push(['index  ix_lead_conversions_tenant_created', await indexExists('ix_lead_conversions_tenant_created')]);
+        // Tenant sales data on req.db → RLS must be ON *and* FORCED, with the tenant policy present.
+        const lcr = (await c.query(
+          `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE oid = 'anvatrix.lead_conversions'::regclass`
+        )).rows[0];
+        rows.push(['rls    lead_conversions row-level-security ON + FORCED',
+          !!(lcr && lcr.relrowsecurity && lcr.relforcerowsecurity)]);
+        rows.push(['policy tenant_iso_lead_conversions', (await c.query(
+          `SELECT EXISTS (SELECT 1 FROM pg_policies
+                           WHERE schemaname = 'anvatrix' AND tablename = 'lead_conversions'
+                             AND policyname = 'tenant_iso_lead_conversions') AS x`
+        )).rows[0].x]);
+      }
+    }
+
     const { missing, warnings } = summarizeMigrationRows(rows);
     console.log('\n  Anvatrix migration status (Day 33–35)\n  ' + '─'.repeat(58));
     for (const [name, ok, severity = 'required'] of rows) {

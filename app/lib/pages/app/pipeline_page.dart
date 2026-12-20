@@ -15,6 +15,7 @@ import '../../widgets/app_button.dart';
 import '../../widgets/app_error_state.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/filter_bar.dart';
+import '../../widgets/lead_conversion_sheet.dart';
 import '../../widgets/pipeline_filters_sheet.dart';
 import '../../widgets/stage_age_chip.dart';
 import '../../widgets/stage_chip.dart';
@@ -212,6 +213,14 @@ class _PipelinePageState extends State<PipelinePage>
         '${c.name.isEmpty ? 'Lead' : c.name} moved to ${_label(toStage)}.',
         title: 'Moved',
       );
+      // Won → ask for the Conversion Details (the bill) now. Optional: closing it keeps the move.
+      if (toStage == 'won') {
+        await offerLeadConversion(
+          context,
+          customerId: c.id,
+          customerName: c.name.isEmpty ? 'Lead' : c.name,
+        );
+      }
     } catch (e) {
       if (!mounted) return;
       // Idempotent rollback: drop from BOTH columns first (a _load may have

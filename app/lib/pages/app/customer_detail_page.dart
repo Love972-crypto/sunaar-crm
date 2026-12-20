@@ -7,11 +7,13 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/date_format.dart';
+import '../../core/inr_format.dart';
 import '../../core/responsive.dart';
 import '../../core/snackbars.dart';
 import '../../core/theme.dart';
 import '../../models/custom_field_def.dart';
 import '../../models/customer.dart';
+import '../../models/lead_conversion.dart';
 import '../../models/stage_event.dart';
 import '../../models/task.dart';
 import '../../services/customer_api.dart';
@@ -28,6 +30,7 @@ import '../../widgets/brand_date_range_picker.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/color_cards.dart';
 import '../../widgets/lead_assign_sheet.dart';
+import '../../widgets/lead_conversion_sheet.dart';
 import '../../widgets/lead_custom_field_schema_adapter.dart';
 import '../../widgets/stage_chip.dart';
 import '../../widgets/whatsapp_window_chip.dart';
@@ -74,6 +77,10 @@ class CustomerDetailPage extends StatefulWidget {
 
 class _CustomerDetailPageState extends State<CustomerDetailPage> {
   CustomerDetail? _detail;
+
+  /// Conversion Details (the bill) of a Won lead. Null until loaded, and for a lead that is not
+  /// Won — then the Profile tab shows no Conversion history section at all.
+  LeadConversions? _conversions;
   bool _loading = true;
   String? _error;
   bool _didInitialLoad = false;
@@ -104,7 +111,9 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
       setState(() {
         _detail = d;
         _loading = false;
+        if (d.customer.lifecycleStage != 'won') _conversions = null;
       });
+      if (d.customer.lifecycleStage == 'won') _loadConversions();
     } on DioException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -117,6 +126,47 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
         _loading = false;
         _error = 'Could not load this lead. Please try again.';
       });
+    }
+  }
+
+  /// A Won lead's conversions + the showroom list (non-fatal — the section is hidden on failure).
+  Future<void> _loadConversions() async {
+    try {
+      final c = await context.read<CustomerApi>().getConversions(widget.id);
+      if (mounted) setState(() => _conversions = c);
+    } catch (_) {
+      if (mounted) setState(() => _conversions = null);
+    }
+  }
+
+  /// Open the Conversion Details form ("Record another purchase" once one exists).
+  Future<void> _recordConversion() async {
+    final info = _conversions;
+    final customer = _detail?.customer;
+    if (info == null || customer == null) return;
+    final saved = await showLeadConversionSheet(
+      context,
+      customerId: widget.id,
+      customerName: customer.name.isEmpty ? 'Lead' : customer.name,
+      showrooms: info.showrooms,
+      alreadyRecorded: info.items.length,
+      previous: info.items.isEmpty ? null : info.items.last,
+    );
+    if (saved && mounted) {
+      _changed = true;
+      widget.onChanged?.call(); // refresh the opener now, not on close
+      _loadConversions();
+    }
+  }
+
+  Future<void> _openBillUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    final ok =
+        uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      AppSnack.error(context, 'Could not open the bill link.');
     }
   }
 
@@ -611,6 +661,7 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
             ),
           ),
         ]),
+        ..._conversionHistory(),
         if (c.tags.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           _sectionLabel('Tags'),
@@ -647,6 +698,109 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
           ),
         ],
       ],
+    );
+  }
+
+  // ── conversion history (Won leads) ────────────────────────────────────────
+  /// "Purchase #1, #2 …" — what was sold on this Won lead, and the button to record another.
+  /// Empty (no section at all) for a lead that is not Won or when the list could not load.
+  List<Widget> _conversionHistory() {
+    final info = _conversions;
+    if (info == null || !info.available) return const [];
+    if (info.items.isEmpty && !info.canRecord) return const [];
+    return [
+      const SizedBox(height: AppSpacing.lg),
+      _sectionLabel('Conversion history'),
+      const SizedBox(height: AppSpacing.sm),
+      if (info.items.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: Text(
+            'No conversion details yet. Record what this customer bought.',
+            key: const ValueKey('lead-conversions-empty'),
+            style: TextStyle(color: context.colors.textSecondary),
+          ),
+        ),
+      for (var i = 0; i < info.items.length; i++) ...[
+        _conversionCard(info.items[i], i + 1),
+        const SizedBox(height: AppSpacing.md),
+      ],
+      if (info.canRecord)
+        AppButton(
+          key: const ValueKey('lead-record-conversion'),
+          label: info.items.isEmpty
+              ? 'Add conversion details'
+              : 'Record another purchase',
+          icon: Icons.receipt_long_outlined,
+          variant: AppButtonVariant.secondary,
+          keepLabelOnMobile: true,
+          fullWidth: true,
+          onPressed: _recordConversion,
+        ),
+    ];
+  }
+
+  Widget _conversionCard(LeadConversion v, int number) {
+    final by = [
+      if (v.recordedByName != null && v.recordedByName!.isNotEmpty)
+        v.recordedByName!,
+      if (v.createdAt != null) formatDateTime(v.createdAt),
+    ].join(' · ');
+    return KeyedSubtree(
+      key: ValueKey('lead-conversion-${v.id}'),
+      child: _card([
+        _infoRow(
+          Icons.verified_outlined,
+          'Purchase #$number',
+          '${conversionTypeLabel(v.type)} · ₹${inr(v.totalAmount)}',
+        ),
+        _infoRow(Icons.badge_outlined, 'Customer ID', v.storeCustomerId),
+        _infoRow(Icons.phone_android_outlined, 'Mobile', v.customerMobile),
+        _infoRow(Icons.storefront_outlined, 'Showroom', v.showroomLabel),
+        if (v.hasKitty) ...[
+          for (final k in v.kittyEntries)
+            _infoRow(
+              Icons.savings_outlined,
+              'Kitty',
+              'Group ${k.groupNo} · A/c ${k.accountNo} · ₹${inr(k.amount)}',
+            ),
+          if (v.kittyEntries.length > 1)
+            _infoRow(Icons.functions, 'Kitty total', '₹${inr(v.kittyAmount)}'),
+          _infoRow(
+            Icons.event_outlined,
+            'Enrolment date',
+            _fmtDate(v.kittyEnrolmentDate),
+          ),
+        ],
+        if (v.hasPurchase) ...[
+          for (final inv in v.invoices)
+            _infoRow(
+              Icons.receipt_long_outlined,
+              'Invoice',
+              '${inv.number} · ₹${inr(inv.amount)}',
+            ),
+          if (v.invoices.length > 1)
+            _infoRow(
+              Icons.functions,
+              'Purchase total',
+              '₹${inr(v.purchaseAmount)}',
+            ),
+          _infoRow(Icons.event_outlined, 'Bill date', _fmtDate(v.billDate)),
+        ],
+        if (by.isNotEmpty) _infoRow(Icons.edit_note_outlined, 'Recorded', by),
+        if (v.billUrl != null && v.billUrl!.isNotEmpty)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AppButton(
+              key: ValueKey('lead-conversion-bill-${v.id}'),
+              label: 'Open bill link',
+              icon: Icons.open_in_new,
+              variant: AppButtonVariant.tertiary,
+              keepLabelOnMobile: true,
+              onPressed: () => _openBillUrl(v.billUrl!),
+            ),
+          ),
+      ]),
     );
   }
 
