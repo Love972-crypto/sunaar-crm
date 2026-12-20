@@ -38,7 +38,7 @@ const MGR = new Set(['super_admin', 'admin', 'manager']);
 
 const CRM_SURFACE_ROOTS = [
   '/app/dashboard', '/app/pipeline', '/app/tasks', '/app/leads', '/app/calls',
-  '/app/reports/source-performance', '/app/reports/funnel', '/app/reports/crm',
+  '/app/reports/source-performance', '/app/incentives', '/app/reports/funnel', '/app/reports/crm',
   '/app/reports/embed', '/app/reports/agent-productivity', '/app/reports/sla-breach',
   '/app/reports/schedules', '/app/reports/custom', '/app/crm-settings',
   '/app/import', '/app/imports', '/app/settings/custom-fields',
@@ -113,7 +113,7 @@ function guard(loc, { role, crm, web }) {
   for (const p of ['/app/payroll', '/app/payroll-groups', '/app/loan-advance', '/app/arrears',
     '/app/fnf', '/app/integrations', '/app/social/facebook-connect', '/app/social/instagram-connect',
     '/app/social/google-sheets-connect', '/app/website-forms', '/app/lead-webhooks', '/app/webhooks',
-    '/app/reports/source-performance', '/app/reports/funnel', '/app/reports/schedules',
+    '/app/reports/source-performance', '/app/incentives', '/app/reports/funnel', '/app/reports/schedules',
     '/app/reports/custom', '/app/hr-policy'])
     if (sw(p)) return ADMIN.has(role) ? null : '/app';
 

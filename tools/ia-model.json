@@ -479,6 +479,17 @@
    ]
   },
   {
+   "id": "sales-incentives",
+   "zone": "insight",
+   "label": "Incentives",
+   "goal": "See what each CRM user earns on converted bills, set the rules, export the conversion report.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/incentives",
+   "routes": [
+    "/app/incentives"
+   ]
+  },
+  {
    "id": "report-builder",
    "zone": "insight",
    "label": "Custom reports",

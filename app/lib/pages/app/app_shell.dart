@@ -1377,6 +1377,16 @@ class _NavList extends StatefulWidget {
         allowedRoles: {'super_admin', 'admin', 'manager'},
         isCrmOnly: true,
       ),
+      // Incentives (20-Dec-2026, owner request) — what each CRM user earns on the bills they
+      // converted, the owner's rules, and the Conversion report CSV. Owner/admin only.
+      _NavDest(
+        'incentives',
+        'Incentives',
+        Icons.payments_outlined,
+        enabled: true,
+        allowedRoles: {'super_admin', 'admin'},
+        isCrmOnly: true,
+      ),
       _NavDest(
         'social-inbox',
         'Social Inbox',
@@ -2063,6 +2073,7 @@ class _NavList extends StatefulWidget {
     'call-report': '/app/calls/report',
     'source-performance': '/app/reports/source-performance',
     'crm-reports': '/app/reports/crm',
+    'incentives': '/app/incentives',
     'crm-settings': '/app/crm-settings',
     'integrations': '/app/integrations',
     'whatsapp-broadcasts': '/app/whatsapp-broadcasts',
@@ -2117,6 +2128,7 @@ class _NavList extends StatefulWidget {
     'call-report': AppColors.tertiary,
     'source-performance': AppColors.accentLime,
     'crm-reports': AppColors.primary,
+    'incentives': AppColors.success,
     'crm-settings': AppColors.tertiary,
     // Organization — hub + sub-group headers.
     'org-overview': AppColors.accentViolet,
@@ -3149,6 +3161,7 @@ class _MobileBottomNav extends StatelessWidget {
         'pipeline',
         'tasks',
         'crm-reports',
+        'incentives',
         'movement-live',
         'users',
         'branches',
@@ -3230,6 +3243,7 @@ class _MobileBottomNav extends StatelessWidget {
       'call-report',
       'source-performance',
       'crm-reports',
+      'incentives',
       'sync-health',
       'coaching-queue',
       'users',

@@ -41,20 +41,20 @@ are behaviourally distinct — every design gate must cover all 7, not 4.
 
 ## 3. Coverage summary
 
-**127 declared routes** (`GoRoute` count in `router.dart`).
+**128 declared routes** (`GoRoute` count in `router.dart`).
 
 | Persona | Routes reachable | Guarded away | Coverage |
 |---|---:|---:|---:|
 | signed out | 12 | 115 | 9% |
-| super_admin (owner) | 113 | 14 | 89% |
-| admin - CRM | 123 | 4 | 97% |
+| super_admin (owner) | 114 | 13 | 90% |
+| admin - CRM | 124 | 3 | 98% |
 | admin - HR-only | 79 | 48 | 62% |
 | manager - CRM | 70 | 57 | 55% |
 | manager - HR-only | 52 | 75 | 41% |
 | user - CRM | 40 | 87 | 31% |
 | user - HR-only | 27 | 100 | 21% |
 
-Sum of **authenticated** persona-route pairs to design and verify: **504**
+Sum of **authenticated** persona-route pairs to design and verify: **506**
 (before breakpoint and state multipliers).
 
 ## 4. Deduplication (approved-baseline §02 ESTIMATION RULE)
@@ -63,14 +63,14 @@ Route declarations are **not** unique screens. Before any forecast is committed:
 
 | Class | Count | Detail |
 |---|---:|---|
-| Declared routes | 127 | — |
+| Declared routes | 128 | — |
 | Alias / redirect-only (no page widget) | 4 | `/signup`, `/app/leave`, `/app/social/instagram-inbox`, `/app/settings/whatsapp-broadcasts` |
 | Parameterised (`:id`) routes | 12 | `/app/attendance/corrections/:id`, `/app/leave/:id`, `/app/movement/:id`, `/embed/:token`, `/app/settings/automations/:id/edit`, `/app/branches/:id/edit`, `/app/branches/:id`, `/app/users/:id`, `/app/leads/:id/edit`, `/app/leads/:id/conversation`, `/app/leads/:id/consent`, `/app/leads/:id` |
-| Distinct page widgets | 113 | the real screen-design unit |
+| Distinct page widgets | 114 | the real screen-design unit |
 | Page widgets serving >1 route | 11 | `PrivacyPage` (2), `TermsPage` (2), `SecurityPage` (2), `DpaPage` (2), `GrievancePage` (2), `AutomationFormPage` (2), `FacebookConnectPage` (2), `BranchFormPage` (2), `DepartmentsPage` (2), `DesignationsPage` (2), `LeadFormPage` (2) |
 | `/app/*` routes with no nav destination | 50 | reached by deep link, in-page action or redirect only — each still needs a designed entry path |
 
-**Design unit for the forecast: 113 distinct page widgets**, not 127 routes.
+**Design unit for the forecast: 114 distinct page widgets**, not 128 routes.
 The 50 nav-less `/app/*` routes are the highest inventory risk: they have no
 navigation affordance, so they are the easiest to miss in an IA-driven design pass.
 
@@ -87,7 +87,7 @@ has a named Figma variant at every applicable breakpoint.
 | Detail surface | 8 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · not-found · stale · related-empty |
 | Entry & identity | 6 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · invalid-credentials · locked · expired-session · keyboard-open |
 | Configuration | 23 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · invalid · saving · destructive-confirm |
-| Content surface | 20 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · no-data-in-range · partial-data |
+| Content surface | 21 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · no-data-in-range · partial-data |
 | Public embed | 1 | loading · skeleton · empty · error · offline · timeout · permission-denied · success · token-invalid · token-expired |
 | Public & legal | 11 | loading · skeleton · empty · error · offline · timeout · permission-denied · success |
 
@@ -148,84 +148,85 @@ Applied to every route, additionally: **responsive** (desktop / tablet / mobile)
 | 47 | `/app/calls/coaching-queue` | CoachingQueuePage | Data operation | `coaching-queue` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `call_log_api` |
 | 48 | `/app/calls/report` | CallReportPage | Content surface | `call-report` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | W² | ⇢ /app/attendance | `call_log_api` |
 | 49 | `/app/reports/source-performance` | SourcePerformancePage | Input flow | `source-performance` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `source_performance_api` |
-| 50 | `/app/reports/funnel` | FunnelReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `funnel_api` |
-| 51 | `/app/reports/crm` | CrmReportsPage | Content surface | `crm-reports` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | — |
-| 52 | `/app/crm-settings` | CrmSettingsPage | Configuration | `crm-settings` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | — |
-| 53 | `/app/reports/embed` | EmbedManagerPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/reports/crm | ⇢ /app/attendance | ⇢ /app/reports/crm | ⇢ /app/attendance | `embed_api` |
-| 54 | `/embed/:token` | EmbedViewPage | Public embed | — | Y | Y | Y | Y | Y | Y | Y | Y | `embed_api` |
-| 55 | `/sso/callback` | SsoCallbackPage | Entry & identity | — | Y | Y | Y | Y | Y | Y | Y | Y | `sso_api` |
-| 56 | `/app/reports/agent-productivity` | AgentProductivityReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `agent_productivity_api` |
-| 57 | `/app/reports/sla-breach` | SlaBreachReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `sla_breach_api` |
-| 58 | `/app/reports/schedules` | ReportSchedulesPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `report_schedule_api`, `user_api` |
-| 59 | `/app/reports/custom` | CustomReportsPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `saved_report_api` |
-| 60 | `/app/reports/daily-punch` | DailyPunchReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
-| 61 | `/app/reports/working-hours` | WorkingHoursReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
-| 62 | `/app/reports/leave-taken` | LeaveTakenReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
-| 63 | `/app/reports/corrections` | CorrectionReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
-| 64 | `/app/reports/overtime` | OvertimeReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
-| 65 | `/app/reports` | ReportsPage | Content surface | `reports` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | — |
-| 66 | `/app/whatsapp-broadcasts` | WhatsAppBroadcastPage | Configuration | `whatsapp-broadcasts` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
-| 67 | `/app/integrations` | IntegrationsPage | Configuration | `integrations` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | — |
-| 68 | `/app/settings` | SettingsPage | Configuration | `settings` | ⇢ /login | Y | Y | Y | Y | Y | Y | Y | `notification_api`, `settings_api`, `user_api` |
-| 69 | `/app/settings/custom-fields` | CustomFieldsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `custom_field_api` |
-| 70 | `/app/settings/ai-agents` | AiAgentsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `ai_agent_api`, `whatsapp_template_api` |
-| 71 | `/app/settings/security` | SecuritySettingsPage | Configuration | `security` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `security_api` |
-| 72 | `/app/settings/sso` | SsoConfigPage | Configuration | `sso` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `sso_api` |
-| 73 | `/app/settings/email-suppression` | EmailSuppressionPage | Data operation | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `email_suppression_api` |
-| 74 | `/app/settings/whatsapp-templates` | TemplateManagementPage | Configuration | `whatsapp-templates` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `whatsapp_template_api` |
-| 75 | `/app/settings/whatsapp-templates/new` | SubmitTemplatePage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `customer_api`, `upload_api`, `whatsapp_connect_api`, `whatsapp_template_api` |
-| 76 | `/app/settings/automations` | WorkflowBuilderPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `automation_api` |
-| 77 | `/app/settings/automations/new` | AutomationFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
-| 78 | `/app/settings/automations/runs` | AutomationRunsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `automation_runs_api` |
-| 79 | `/app/settings/automations/:id/edit` | AutomationFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
-| 80 | `/app/settings/whatsapp-connect` | WhatsAppConnectPage | Configuration | `whatsapp-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
-| 81 | `/app/settings/webhooks` | WebhookSubscriptionsPage | Configuration | — | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `webhook_api` |
-| 82 | `/app/settings/webhook-deliveries` | WebhookDeliveriesPage | Data operation | — | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `webhook_api` |
-| 83 | `/app/settings/audit-log` | AuditLogPage | Data operation | `audit-log` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `audit_log_api` |
-| 84 | `/app/settings/dpdp` | DpdpDsrPage | Configuration | `dpdp` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `dpdp_api` |
-| 85 | `/app/settings/data-export` | DataExportPage | Configuration | `data-export` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `dpdp_api` |
-| 86 | `/app/social/facebook-connect` | FacebookConnectPage | Configuration | `facebook-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `facebook_connect_api` |
-| 87 | `/app/social/instagram-connect` | FacebookConnectPage | Configuration | `instagram-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `facebook_connect_api` |
-| 88 | `/app/social/inbox` | SocialInboxPage | Data operation | `social-inbox` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `ai_agent_api`, `social_inbox_api` |
-| 89 | `/app/social/instagram-inbox` | _(alias/redirect)_ | Data operation | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | — |
-| 90 | `/app/social/google-sheets-connect` | GoogleSheetsConnectPage | Configuration | `google-sheets-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `google_sheets_connect_api` |
-| 91 | `/app/website-forms` | WebsiteFormsPage | Input flow | `website-forms` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `lead_forms_api` |
-| 92 | `/app/lead-webhooks` | LeadWebhooksPage | Configuration | `lead-webhooks` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `lead_webhooks_api` |
-| 93 | `/app/webhooks` | WebhooksPage | Configuration | `connected-webhooks` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | — |
-| 94 | `/app/settings/whatsapp-broadcasts` | _(alias/redirect)_ | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
-| 95 | `/app/billing` | BillingPage | Configuration | `billing` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api` |
-| 96 | `/app/billing/wa-usage` | WaUsagePage | Content surface | `wa-usage` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api` |
-| 97 | `/app/billing/usage` | UsagePage | Content surface | `usage` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api`, `sync_health_api` |
-| 98 | `/app/branches` | BranchesPage | Data operation | `branches` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api` |
-| 99 | `/app/branches/new` | BranchFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | `branch_api`, `geocoding_api`, `user_api` |
-| 100 | `/app/assets` | AssetManagementPage | Data operation | `assets` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app/my-assets | ⇢ /app/my-assets | `asset_api` |
-| 101 | `/app/my-assets` | MyAssetsPage | Data operation | `my-assets` | ⇢ /login | ⇢ /app/org | Y | Y | Y | Y | Y | Y | `asset_api` |
-| 102 | `/app/branches/:id/edit` | BranchFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | `branch_api`, `geocoding_api`, `user_api` |
-| 103 | `/app/branches/:id` | BranchDetailPage | Detail surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api` |
-| 104 | `/app/users` | UsersPage | Data operation | `users` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `user_api` |
-| 105 | `/app/users/new` | UserFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | `branch_api`, `department_api`, `designation_api`, `payroll_group_api`, `shift_api`, `user_api` |
-| 106 | `/app/users/import` | EmployeeImportPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | `user_api` |
-| 107 | `/app/users/:id` | UserDetailPage | Detail surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `attendance_api`, `compensation_api`, `document_api`, `leave_api`, `user_api` |
-| 108 | `/app/departments` | DepartmentsPage | Data operation | `departments` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api`, `department_api` |
-| 109 | `/app/departments/new` | DepartmentsPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/departments | ⇢ /app/departments | ⇢ /app/departments | ⇢ /app/departments | `branch_api`, `department_api` |
-| 110 | `/app/designations` | DesignationsPage | Data operation | `designations` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `department_api`, `designation_api` |
-| 111 | `/app/designations/new` | DesignationsPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/designations | ⇢ /app/designations | ⇢ /app/designations | ⇢ /app/designations | `department_api`, `designation_api` |
-| 112 | `/app/shifts` | ShiftsPage | Data operation | `shifts` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `shift_api` |
-| 113 | `/app/shifts/new` | ShiftFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/shifts | ⇢ /app/shifts | ⇢ /app/shifts | ⇢ /app/shifts | `shift_api` |
-| 114 | `/app/payroll/finalized` | FinalizedPayrollPage | Data operation | `finalized-payroll` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `payroll_run_api` |
-| 115 | `/app/payroll` | PayrollOverviewPage + ProcessPayrollPage | Data operation | `payroll-overview` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `branch_api`, `payroll_group_api`, `payroll_run_api`, `payslip_api`, `user_api` |
-| 116 | `/app/payroll-groups` | PayrollGroupsPage | Data operation | `payroll-groups` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `branch_api`, `payroll_group_api`, `user_api` |
-| 117 | `/app/loan-advance` | LoanAdvancePage | Data operation | `loan-advance` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `loans_api`, `user_api` |
-| 118 | `/app/arrears` | ArrearsPage | Data operation | `arrears` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `loans_api`, `user_api` |
-| 119 | `/app/fnf` | FnfSettlementPage | Data operation | `fnf` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `fnf_api`, `user_api` |
-| 120 | `/app/import` | ImportWizardPage | Input flow | `import-leads` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
-| 121 | `/app/import/consent` | ConsentImportPage | Input flow | `consent-import` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
-| 122 | `/app/imports` | ImportHistoryPage | Data operation | `import-history` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
-| 123 | `/app/leads/new` | LeadFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
-| 124 | `/app/leads/:id/edit` | LeadFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
-| 125 | `/app/leads/:id/conversation` | ConversationPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `ai_agent_api`, `customer_api`, `whatsapp_template_api` |
-| 126 | `/app/leads/:id/consent` | ConsentManagerPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api`, `parental_consent_api` |
-| 127 | `/app/leads/:id` | CustomerDetailPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
+| 50 | `/app/incentives` | IncentivesPage | Content surface | `incentives` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `incentive_api` |
+| 51 | `/app/reports/funnel` | FunnelReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `funnel_api` |
+| 52 | `/app/reports/crm` | CrmReportsPage | Content surface | `crm-reports` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | — |
+| 53 | `/app/crm-settings` | CrmSettingsPage | Configuration | `crm-settings` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | — |
+| 54 | `/app/reports/embed` | EmbedManagerPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/reports/crm | ⇢ /app/attendance | ⇢ /app/reports/crm | ⇢ /app/attendance | `embed_api` |
+| 55 | `/embed/:token` | EmbedViewPage | Public embed | — | Y | Y | Y | Y | Y | Y | Y | Y | `embed_api` |
+| 56 | `/sso/callback` | SsoCallbackPage | Entry & identity | — | Y | Y | Y | Y | Y | Y | Y | Y | `sso_api` |
+| 57 | `/app/reports/agent-productivity` | AgentProductivityReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `agent_productivity_api` |
+| 58 | `/app/reports/sla-breach` | SlaBreachReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `sla_breach_api` |
+| 59 | `/app/reports/schedules` | ReportSchedulesPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `report_schedule_api`, `user_api` |
+| 60 | `/app/reports/custom` | CustomReportsPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `saved_report_api` |
+| 61 | `/app/reports/daily-punch` | DailyPunchReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
+| 62 | `/app/reports/working-hours` | WorkingHoursReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
+| 63 | `/app/reports/leave-taken` | LeaveTakenReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
+| 64 | `/app/reports/corrections` | CorrectionReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
+| 65 | `/app/reports/overtime` | OvertimeReportPage | Content surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `reports_api` |
+| 66 | `/app/reports` | ReportsPage | Content surface | `reports` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | — |
+| 67 | `/app/whatsapp-broadcasts` | WhatsAppBroadcastPage | Configuration | `whatsapp-broadcasts` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
+| 68 | `/app/integrations` | IntegrationsPage | Configuration | `integrations` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | — |
+| 69 | `/app/settings` | SettingsPage | Configuration | `settings` | ⇢ /login | Y | Y | Y | Y | Y | Y | Y | `notification_api`, `settings_api`, `user_api` |
+| 70 | `/app/settings/custom-fields` | CustomFieldsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `custom_field_api` |
+| 71 | `/app/settings/ai-agents` | AiAgentsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `ai_agent_api`, `whatsapp_template_api` |
+| 72 | `/app/settings/security` | SecuritySettingsPage | Configuration | `security` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `security_api` |
+| 73 | `/app/settings/sso` | SsoConfigPage | Configuration | `sso` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `sso_api` |
+| 74 | `/app/settings/email-suppression` | EmailSuppressionPage | Data operation | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `email_suppression_api` |
+| 75 | `/app/settings/whatsapp-templates` | TemplateManagementPage | Configuration | `whatsapp-templates` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `whatsapp_template_api` |
+| 76 | `/app/settings/whatsapp-templates/new` | SubmitTemplatePage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `customer_api`, `upload_api`, `whatsapp_connect_api`, `whatsapp_template_api` |
+| 77 | `/app/settings/automations` | WorkflowBuilderPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `automation_api` |
+| 78 | `/app/settings/automations/new` | AutomationFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
+| 79 | `/app/settings/automations/runs` | AutomationRunsPage | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | `automation_runs_api` |
+| 80 | `/app/settings/automations/:id/edit` | AutomationFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
+| 81 | `/app/settings/whatsapp-connect` | WhatsAppConnectPage | Configuration | `whatsapp-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
+| 82 | `/app/settings/webhooks` | WebhookSubscriptionsPage | Configuration | — | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `webhook_api` |
+| 83 | `/app/settings/webhook-deliveries` | WebhookDeliveriesPage | Data operation | — | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `webhook_api` |
+| 84 | `/app/settings/audit-log` | AuditLogPage | Data operation | `audit-log` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `audit_log_api` |
+| 85 | `/app/settings/dpdp` | DpdpDsrPage | Configuration | `dpdp` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `dpdp_api` |
+| 86 | `/app/settings/data-export` | DataExportPage | Configuration | `data-export` | ⇢ /login | Y | Y | Y | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | ⇢ /app/settings | `dpdp_api` |
+| 87 | `/app/social/facebook-connect` | FacebookConnectPage | Configuration | `facebook-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `facebook_connect_api` |
+| 88 | `/app/social/instagram-connect` | FacebookConnectPage | Configuration | `instagram-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `facebook_connect_api` |
+| 89 | `/app/social/inbox` | SocialInboxPage | Data operation | `social-inbox` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `ai_agent_api`, `social_inbox_api` |
+| 90 | `/app/social/instagram-inbox` | _(alias/redirect)_ | Data operation | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | — |
+| 91 | `/app/social/google-sheets-connect` | GoogleSheetsConnectPage | Configuration | `google-sheets-connect` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `google_sheets_connect_api` |
+| 92 | `/app/website-forms` | WebsiteFormsPage | Input flow | `website-forms` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `lead_forms_api` |
+| 93 | `/app/lead-webhooks` | LeadWebhooksPage | Configuration | `lead-webhooks` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `lead_webhooks_api` |
+| 94 | `/app/webhooks` | WebhooksPage | Configuration | `connected-webhooks` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | — |
+| 95 | `/app/settings/whatsapp-broadcasts` | _(alias/redirect)_ | Configuration | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | ⇢ /app/settings | ⇢ /app/attendance | — |
+| 96 | `/app/billing` | BillingPage | Configuration | `billing` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api` |
+| 97 | `/app/billing/wa-usage` | WaUsagePage | Content surface | `wa-usage` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api` |
+| 98 | `/app/billing/usage` | UsagePage | Content surface | `usage` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `billing_api`, `sync_health_api` |
+| 99 | `/app/branches` | BranchesPage | Data operation | `branches` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api` |
+| 100 | `/app/branches/new` | BranchFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | `branch_api`, `geocoding_api`, `user_api` |
+| 101 | `/app/assets` | AssetManagementPage | Data operation | `assets` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app/my-assets | ⇢ /app/my-assets | `asset_api` |
+| 102 | `/app/my-assets` | MyAssetsPage | Data operation | `my-assets` | ⇢ /login | ⇢ /app/org | Y | Y | Y | Y | Y | Y | `asset_api` |
+| 103 | `/app/branches/:id/edit` | BranchFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | ⇢ /app/branches | `branch_api`, `geocoding_api`, `user_api` |
+| 104 | `/app/branches/:id` | BranchDetailPage | Detail surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api` |
+| 105 | `/app/users` | UsersPage | Data operation | `users` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `user_api` |
+| 106 | `/app/users/new` | UserFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | `branch_api`, `department_api`, `designation_api`, `payroll_group_api`, `shift_api`, `user_api` |
+| 107 | `/app/users/import` | EmployeeImportPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | ⇢ /app/users | `user_api` |
+| 108 | `/app/users/:id` | UserDetailPage | Detail surface | — | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `attendance_api`, `compensation_api`, `document_api`, `leave_api`, `user_api` |
+| 109 | `/app/departments` | DepartmentsPage | Data operation | `departments` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `branch_api`, `department_api` |
+| 110 | `/app/departments/new` | DepartmentsPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/departments | ⇢ /app/departments | ⇢ /app/departments | ⇢ /app/departments | `branch_api`, `department_api` |
+| 111 | `/app/designations` | DesignationsPage | Data operation | `designations` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `department_api`, `designation_api` |
+| 112 | `/app/designations/new` | DesignationsPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/designations | ⇢ /app/designations | ⇢ /app/designations | ⇢ /app/designations | `department_api`, `designation_api` |
+| 113 | `/app/shifts` | ShiftsPage | Data operation | `shifts` | ⇢ /login | Y | Y | Y | Y | Y | ⇢ /app | ⇢ /app | `shift_api` |
+| 114 | `/app/shifts/new` | ShiftFormPage | Input flow | — | ⇢ /login | Y | Y | Y | ⇢ /app/shifts | ⇢ /app/shifts | ⇢ /app/shifts | ⇢ /app/shifts | `shift_api` |
+| 115 | `/app/payroll/finalized` | FinalizedPayrollPage | Data operation | `finalized-payroll` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `payroll_run_api` |
+| 116 | `/app/payroll` | PayrollOverviewPage + ProcessPayrollPage | Data operation | `payroll-overview` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `branch_api`, `payroll_group_api`, `payroll_run_api`, `payslip_api`, `user_api` |
+| 117 | `/app/payroll-groups` | PayrollGroupsPage | Data operation | `payroll-groups` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `branch_api`, `payroll_group_api`, `user_api` |
+| 118 | `/app/loan-advance` | LoanAdvancePage | Data operation | `loan-advance` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `loans_api`, `user_api` |
+| 119 | `/app/arrears` | ArrearsPage | Data operation | `arrears` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `loans_api`, `user_api` |
+| 120 | `/app/fnf` | FnfSettlementPage | Data operation | `fnf` | ⇢ /login | Y | Y | Y | ⇢ /app | ⇢ /app | ⇢ /app | ⇢ /app | `fnf_api`, `user_api` |
+| 121 | `/app/import` | ImportWizardPage | Input flow | `import-leads` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
+| 122 | `/app/import/consent` | ConsentImportPage | Input flow | `consent-import` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
+| 123 | `/app/imports` | ImportHistoryPage | Data operation | `import-history` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | `import_api` |
+| 124 | `/app/leads/new` | LeadFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
+| 125 | `/app/leads/:id/edit` | LeadFormPage | Input flow | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
+| 126 | `/app/leads/:id/conversation` | ConversationPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `ai_agent_api`, `customer_api`, `whatsapp_template_api` |
+| 127 | `/app/leads/:id/consent` | ConsentManagerPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api`, `parental_consent_api` |
+| 128 | `/app/leads/:id` | CustomerDetailPage | Detail surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `customer_api` |
 
 ## 7. Fields still to be filled per route
 

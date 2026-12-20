@@ -53,6 +53,7 @@ import '../pages/app/fnf_settlement_page.dart';
 import '../pages/app/my_payslips_page.dart';
 import '../pages/app/call_logs_page.dart';
 import '../pages/app/call_report_page.dart';
+import '../pages/app/incentives_page.dart';
 import '../pages/app/source_performance_page.dart';
 import '../pages/app/funnel_report_page.dart';
 import '../pages/app/crm_reports_page.dart';
@@ -132,6 +133,7 @@ const _crmSurfaceRoots = <String>{
   '/app/leads',
   '/app/calls',
   '/app/reports/source-performance',
+  '/app/incentives',
   '/app/reports/funnel',
   '/app/reports/crm',
   '/app/reports/embed',
@@ -625,6 +627,14 @@ GoRouter createAppRouter(AppState appState) {
       }
       // Unified Webhooks hub (incoming + outgoing) — admin-only, same guard.
       if (loggedIn && loc.startsWith('/app/webhooks')) {
+        final role = appState.currentUser?.role ?? '';
+        if (!const {'super_admin', 'admin'}.contains(role)) {
+          return '/app';
+        }
+      }
+      // Incentives (20-Dec-2026) — owner/admin only: a whole-workspace money view (the
+      // /v1/incentives routes are super_admin/admin).
+      if (loggedIn && loc.startsWith('/app/incentives')) {
         final role = appState.currentUser?.role ?? '';
         if (!const {'super_admin', 'admin'}.contains(role)) {
           return '/app';
@@ -1139,6 +1149,11 @@ GoRouter createAppRouter(AppState appState) {
       GoRoute(
         path: '/app/reports/source-performance',
         builder: (context, state) => const SourcePerformancePage(),
+      ),
+      // Incentives (20-Dec-2026) — owner/admin (guarded above).
+      GoRoute(
+        path: '/app/incentives',
+        builder: (context, state) => const IncentivesPage(),
       ),
       // Funnel report (Day 171) — owner/admin (guarded above). Declared before the bare '/app/reports'.
       GoRoute(
