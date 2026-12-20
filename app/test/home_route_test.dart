@@ -15,6 +15,22 @@ void main() {
       }
     });
 
+    test(
+      'the owner lands on the CRM dashboard when the HR section is hidden',
+      () {
+        for (final isCrmUser in [true, false]) {
+          expect(
+            homeRouteFor(
+              isCrmUser: isCrmUser,
+              role: 'super_admin',
+              hrHidden: true,
+            ),
+            '/app/dashboard',
+          );
+        }
+      },
+    );
+
     test('every non-owner role lands on Punch In', () {
       for (final role in ['admin', 'manager', 'user', '']) {
         for (final isCrmUser in [true, false]) {

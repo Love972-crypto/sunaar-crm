@@ -80,6 +80,7 @@ class _FakeSettingsApi extends SettingsApi {
     String? recordingDisclosurePreamble,
     bool? recordingDisclosureAutoAttest,
     bool? officeSimFilteringEnabled,
+    bool? hrHiddenForOwner,
     String? grievanceOfficerName,
     String? grievanceOfficerEmail,
   }) async {

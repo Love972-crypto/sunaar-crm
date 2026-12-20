@@ -85,6 +85,10 @@ function shapeTenant(row) {
     // business calls won't be captured).
     office_sim_filtering_enabled: officeSimFilteringEnabled(row),
     office_sim_regulated: isRegulatedIndustry(row),
+    // Owner menu preference: when true the super_admin's navigation hides the HR module
+    // (attendance / leave / payroll / HR config / HR reports). Presentation-only — no HR
+    // API, data or other role's navigation changes. JSON-only, no migration; default OFF.
+    hr_hidden_for_owner: s.hr_hidden_for_owner === true,
     // HRMS Phase 3 (Day 8) — the tenant payslip-template (company name/address/contact shown on
     // the payslip PDF masthead). JSON-only, no migration; null until an admin configures it.
     payslip_template: shapePayslipTemplate(s),
@@ -136,6 +140,9 @@ const patchSchema = z
     // Office-SIM-only call tracking master switch (admin). null = reset to the
     // industry default (ON for normal tenants, OFF for regulated industries).
     office_sim_filtering_enabled: z.boolean().nullable(),
+    // Owner menu preference (super_admin only — enforced below): hide the HR module from
+    // the owner's own navigation.
+    hr_hidden_for_owner: z.boolean(),
     // Day 142 (DPDP §13.3) — edit the published Grievance Officer. NOT nullable: a tenant
     // must always have one (mandatory at signup), so an admin can change it but never clear it.
     grievance_officer_name: z.string().trim().min(1).max(160),
@@ -163,6 +170,12 @@ router.patch('/', authRequired, tenantContext, requireRole('super_admin', 'admin
     }
     const data = parsed.data;
     if (Object.keys(data).length === 0) return res.status(400).json({ error: 'empty_update' });
+
+    // The HR-menu preference only affects the OWNER's navigation, so only the owner may
+    // change it (an admin must not be able to hide or re-show the owner's HR menu).
+    if (data.hr_hidden_for_owner !== undefined && req.auth.role !== 'super_admin') {
+      return res.status(403).json({ error: 'forbidden' });
+    }
 
     // A logo_url, when set (non-null), MUST point at THIS tenant's own logo path in our
     // public bucket — never an external / javascript: URL, nor another tenant's object.
@@ -192,6 +205,9 @@ router.patch('/', authRequired, tenantContext, requireRole('super_admin', 'admin
     }
     if (data.office_sim_filtering_enabled !== undefined) {
       settingsPatch.office_sim_filtering_enabled = data.office_sim_filtering_enabled;
+    }
+    if (data.hr_hidden_for_owner !== undefined) {
+      settingsPatch.hr_hidden_for_owner = data.hr_hidden_for_owner;
     }
     if (data.grievance_officer_name !== undefined) {
       settingsPatch.grievance_officer_name = data.grievance_officer_name;

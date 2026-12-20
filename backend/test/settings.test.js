@@ -109,6 +109,7 @@ before(async () => {
 
   tokens.adminA = mintToken({ id: ids.adminA, tenantId: ids.tenantA, role: 'admin', name: 'adminA', email: 'a@x' });
   tokens.agentA = mintToken({ id: ids.agentA, tenantId: ids.tenantA, role: 'user', name: 'agentA', email: 'ag@x' });
+  tokens.superA = mintToken({ id: ids.superA, tenantId: ids.tenantA, role: 'super_admin', name: 'superA', email: 's@x' });
 
   await new Promise((resolve) => { server = app.listen(0, resolve); });
   BASE = `http://127.0.0.1:${server.address().port}`;
@@ -256,6 +257,33 @@ describe('T2 PATCH /v1/settings', () => {
       token: tokens.agentA, body: { office_sim_filtering_enabled: false },
     });
     assert.equal(r.status, 403);
+  });
+  // Owner menu preference — hide the HR module from the super_admin's own navigation.
+  it('hr_hidden_for_owner: default OFF; only the owner toggles it; admin/member 403', async () => {
+    const g0 = await api('GET', '/v1/settings', { token: tokens.adminA });
+    assert.equal(g0.json.tenant.hr_hidden_for_owner, false, 'default keeps HR visible');
+
+    for (const token of [tokens.adminA, tokens.agentA]) {
+      const denied = await api('PATCH', '/v1/settings', { token, body: { hr_hidden_for_owner: true } });
+      assert.equal(denied.status, 403);
+    }
+    const still = await api('GET', '/v1/settings', { token: tokens.superA });
+    assert.equal(still.json.tenant.hr_hidden_for_owner, false, 'a refused write changes nothing');
+
+    const on = await api('PATCH', '/v1/settings', { token: tokens.superA, body: { hr_hidden_for_owner: true } });
+    assert.equal(on.status, 200, JSON.stringify(on.json));
+    assert.equal(on.json.tenant.hr_hidden_for_owner, true);
+    // Every member reads the flag (the app needs it), and other settings are untouched.
+    const seen = await api('GET', '/v1/settings', { token: tokens.agentA });
+    assert.equal(seen.json.tenant.hr_hidden_for_owner, true);
+    assert.equal(seen.json.tenant.office_sim_filtering_enabled, g0.json.tenant.office_sim_filtering_enabled);
+
+    const bad = await api('PATCH', '/v1/settings', { token: tokens.superA, body: { hr_hidden_for_owner: null } });
+    assert.equal(bad.status, 400, 'null is not a valid value');
+
+    const off = await api('PATCH', '/v1/settings', { token: tokens.superA, body: { hr_hidden_for_owner: false } });
+    assert.equal(off.status, 200, JSON.stringify(off.json));
+    assert.equal(off.json.tenant.hr_hidden_for_owner, false);
   });
   // Day 142 (DPDP §13.3) — the published Grievance Officer surfaces in GET and is admin-editable
   // (email lowercased); a plain member cannot edit it.

@@ -42,13 +42,20 @@ class _SsoCallbackPageState extends State<SsoCallbackPage> {
         (data['user'] as Map).cast<String, dynamic>(),
       );
       if (!mounted) return;
-      context.read<AppState>().setSession(
+      final appState = context.read<AppState>();
+      appState.setSession(
         user: user,
         accessToken: data['access_token'].toString(),
         refreshToken: data['refresh_token'].toString(),
       );
       if (!mounted) return;
-      context.go(homeRouteFor(isCrmUser: user.isCrmUser, role: user.role));
+      context.go(
+        homeRouteFor(
+          isCrmUser: user.isCrmUser,
+          role: user.role,
+          hrHidden: appState.ownerHrHidden,
+        ),
+      );
     } catch (_) {
       if (mounted) setState(() => _error = true);
     }

@@ -10,7 +10,16 @@
 ///
 /// [isCrmUser] remains in the signature because all callers already supply it
 /// and CRM route visibility still relies on the flag; landing no longer does.
-String homeRouteFor({required bool isCrmUser, required String role}) {
-  if (role == 'super_admin') return '/app/org';
+///
+/// [hrHidden] is the owner's "hide the HR section" menu preference
+/// (`AppState.ownerHrHidden`). With it on, the Organisation overview is no
+/// longer part of the owner's app, so the owner lands on the CRM dashboard.
+/// It never changes any other role's landing.
+String homeRouteFor({
+  required bool isCrmUser,
+  required String role,
+  bool hrHidden = false,
+}) {
+  if (role == 'super_admin') return hrHidden ? '/app/dashboard' : '/app/org';
   return '/app/attendance';
 }

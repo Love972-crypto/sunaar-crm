@@ -199,6 +199,60 @@ String? crmSurfaceRedirect({
   return homeRouteFor(isCrmUser: false, role: role);
 }
 
+// HR-module destinations the OWNER can choose to hide from their own app (the
+// workspace setting `hr_hidden_for_owner`, see `AppState.ownerHrHidden`). This
+// mirrors the `isHrModule` navigation flag in app_shell.dart so a stale
+// bookmark / typed URL cannot reopen a screen whose menu entry is hidden.
+//
+// Deliberately NOT here: Live Tracking (`/app/movement`), Assets
+// (`/app/assets`), and the people directory the CRM depends on
+// (`/app/users`, `/app/branches`, `/app/departments`, `/app/designations`).
+const _hrModuleRoots = <String>{
+  '/app/org',
+  '/app/attendance',
+  '/app/leave',
+  '/app/leave-types',
+  '/app/holidays',
+  '/app/shifts',
+  '/app/hr-policy',
+  '/app/my-payslips',
+  '/app/payroll',
+  '/app/payroll-groups',
+  '/app/loan-advance',
+  '/app/arrears',
+  '/app/fnf',
+  // HR reports only — the sales reports under `/app/reports/…` are CRM
+  // surfaces (see `_crmSurfaceRoots`) and stay reachable.
+  '/app/reports/daily-punch',
+  '/app/reports/working-hours',
+  '/app/reports/leave-taken',
+  '/app/reports/corrections',
+  '/app/reports/overtime',
+};
+
+/// Whether [path] belongs to the HR module (attendance, leave, payroll, HR
+/// configuration and HR reports). Segment-boundary matched, like
+/// [isCrmSurfacePath]. `/app/reports` itself is the HR reports hub.
+bool isHrModulePath(String path) {
+  if (path == '/app/reports') return true;
+  return _hrModuleRoots.any(
+    (root) => path == root || path.startsWith('$root/'),
+  );
+}
+
+/// Sends the owner to the CRM dashboard when they open an HR-module route
+/// while their "hide the HR section" preference is on. Returns null for every
+/// other role, and for the owner when the preference is off — so existing
+/// behaviour is unchanged unless the owner opted in.
+String? ownerHrRedirect({
+  required String path,
+  required String role,
+  required bool hrHidden,
+}) {
+  if (!hrHidden || role != 'super_admin' || !isHrModulePath(path)) return null;
+  return '/app/dashboard';
+}
+
 /// Builds the app router with an auth-aware redirect guard (Frontend-blueprint
 /// §9). Public marketing site at `/`, auth screens at `/login` / `/signup`, and
 /// the authenticated app at `/app` (more feature routes layer on from here).
@@ -232,6 +286,7 @@ GoRouter createAppRouter(AppState appState) {
         return homeRouteFor(
           isCrmUser: appState.currentUser?.isCrmUser ?? false,
           role: appState.currentUser?.role ?? '',
+          hrHidden: appState.ownerHrHidden,
         );
       }
 
@@ -243,6 +298,7 @@ GoRouter createAppRouter(AppState appState) {
             ? homeRouteFor(
                 isCrmUser: appState.currentUser?.isCrmUser ?? false,
                 role: appState.currentUser?.role ?? '',
+                hrHidden: appState.ownerHrHidden,
               )
             : '/login';
       }
@@ -263,6 +319,16 @@ GoRouter createAppRouter(AppState appState) {
           role: appState.currentUser?.role ?? '',
         );
         if (redirect != null) return redirect;
+
+        // Owner opted to hide the HR section: keep typed URLs / stale bookmarks
+        // out of the hidden screens too. Runs before the narrower owner rules
+        // below (which point at HR pages such as `/app/org`).
+        final hrRedirect = ownerHrRedirect(
+          path: loc,
+          role: appState.currentUser?.role ?? '',
+          hrHidden: appState.ownerHrHidden,
+        );
+        if (hrRedirect != null) return hrRedirect;
 
         // CRM-focused controls reuse the canonical Settings editor, but remain
         // CRM-only even though their matched path is the general /app/settings.
@@ -295,7 +361,9 @@ GoRouter createAppRouter(AppState appState) {
       }
       if (loggedIn && loc == '/app/my-assets') {
         final role = appState.currentUser?.role ?? '';
-        if (role == 'super_admin') return '/app/org';
+        if (role == 'super_admin') {
+          return appState.ownerHrHidden ? '/app/assets' : '/app/org';
+        }
         if (!const {'admin', 'manager', 'user'}.contains(role)) return '/app';
       }
 
@@ -364,6 +432,7 @@ GoRouter createAppRouter(AppState appState) {
           return homeRouteFor(
             isCrmUser: appState.currentUser?.isCrmUser ?? false,
             role: role,
+            hrHidden: appState.ownerHrHidden,
           );
         }
       }
@@ -388,6 +457,7 @@ GoRouter createAppRouter(AppState appState) {
           return homeRouteFor(
             isCrmUser: appState.currentUser?.isCrmUser ?? false,
             role: role,
+            hrHidden: appState.ownerHrHidden,
           );
         }
       }
@@ -823,6 +893,7 @@ GoRouter createAppRouter(AppState appState) {
         return homeRouteFor(
           isCrmUser: appState.currentUser?.isCrmUser ?? false,
           role: appState.currentUser?.role ?? '',
+          hrHidden: appState.ownerHrHidden,
         );
       }
       return null;

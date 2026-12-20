@@ -120,6 +120,9 @@ class _UserDetailPageState extends State<UserDetailPage> {
     _TabSpec('details', 'Details', (_) => true),
   ];
 
+  // The HR-module tabs — hidden for the owner while `AppState.ownerHrHidden`.
+  static const Set<String> _hrTabKeys = {'compensation', 'attendance', 'leave'};
+
   @override
   void initState() {
     super.initState();
@@ -620,7 +623,13 @@ class _UserDetailPageState extends State<UserDetailPage> {
       );
     }
 
-    final tabs = _allTabs.where((t) => t.canSee(canWrite)).toList();
+    // Owner chose to hide the HR section → the HR tabs leave the employee
+    // profile too (for the owner only; admins/managers keep them).
+    final hrHidden = context.watch<AppState>().ownerHrHidden;
+    final tabs = _allTabs
+        .where((t) => t.canSee(canWrite))
+        .where((t) => !hrHidden || !_hrTabKeys.contains(t.key))
+        .toList();
     final initialIndex = _initialIndexFor(tabs);
     // `23:347` (Desktop `23:256`) and `28:753` (Mobile `28:727`) — the record
     // body's own gutter, banded by `anvBandFor` (`D-399`).

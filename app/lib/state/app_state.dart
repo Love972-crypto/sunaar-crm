@@ -19,6 +19,7 @@ class AppState extends ChangeNotifier {
   static const _kAccess = 'anvatrix.access_token';
   static const _kRefresh = 'anvatrix.refresh_token';
   static const _kUser = 'anvatrix.user';
+  static const _kHrHiddenTenant = 'anvatrix.hr_hidden_for_owner_tenant';
 
   SharedPreferences? _prefs;
 
@@ -28,6 +29,7 @@ class AppState extends ChangeNotifier {
   String? _refreshToken;
   String? _selectedCustomerId;
   String? _pendingDeepLink;
+  String? _hrHiddenTenantId;
 
   AppUser? get currentUser => _currentUser;
   String? get currentTenantId => _currentTenantId;
@@ -37,6 +39,38 @@ class AppState extends ChangeNotifier {
   String? get pendingDeepLink => _pendingDeepLink;
 
   bool get isAuthenticated => _accessToken != null && _currentUser != null;
+
+  /// The owner's "hide the HR section" menu preference (workspace setting
+  /// `hr_hidden_for_owner`). True ONLY for a signed-in `super_admin` whose
+  /// workspace has it switched on — every other role always reads false, so
+  /// their navigation, landing and routes are untouched. Presentation-only:
+  /// no HR API or data depends on it.
+  ///
+  /// The value is remembered per workspace (not per session) so the owner's
+  /// next login lands on the right home without waiting for a settings fetch;
+  /// it is only a boolean menu preference, and it never applies to a
+  /// different workspace or role.
+  bool get ownerHrHidden =>
+      _currentUser?.role == 'super_admin' &&
+      _hrHiddenTenantId != null &&
+      _hrHiddenTenantId == _currentTenantId;
+
+  /// Record the workspace's current `hr_hidden_for_owner` value (after a
+  /// settings read or the owner's own toggle). No-op for non-owners. Notifies
+  /// only on a real change so the router/nav re-evaluate once.
+  void setOwnerHrHidden(bool hidden) {
+    final tenantId = _currentTenantId;
+    if (_currentUser?.role != 'super_admin' || tenantId == null) return;
+    final before = ownerHrHidden;
+    if (hidden) {
+      _hrHiddenTenantId = tenantId;
+      _prefs?.setString(_kHrHiddenTenant, tenantId);
+    } else {
+      _hrHiddenTenantId = null;
+      _prefs?.remove(_kHrHiddenTenant);
+    }
+    if (before != ownerHrHidden) notifyListeners();
+  }
 
   /// Invoked at the END of [clear] (logout OR a failed-refresh dead session) so
   /// session-scoped services can re-arm. FcmService wires this in `main.dart` to
@@ -58,6 +92,7 @@ class AppState extends ChangeNotifier {
       final access = prefs.getString(_kAccess);
       final refresh = prefs.getString(_kRefresh);
       final userJson = prefs.getString(_kUser);
+      _hrHiddenTenantId = prefs.getString(_kHrHiddenTenant);
       if (access != null && refresh != null && userJson != null) {
         _accessToken = access;
         _refreshToken = refresh;

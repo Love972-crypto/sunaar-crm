@@ -148,6 +148,9 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _officeSimSupported = false;
   bool _officeFilteringEnabled = true;
   bool _savingOfficeToggle = false;
+  // Owner-only menu preference: hide the HR section from the owner's own navigation.
+  bool _hrHiddenForOwner = false;
+  bool _savingHrHidden = false;
 
   @override
   void didChangeDependencies() {
@@ -197,6 +200,7 @@ class _SettingsPageState extends State<SettingsPage> {
     });
     try {
       final api = context.read<SettingsApi>();
+      final appState = context.read<AppState>();
       // Read UserApi up-front (before any await → no ctx gap). Tolerate a missing provider
       // (e.g. a render test) so the page doesn't error — the org card just stays hidden.
       UserApi? userApi;
@@ -229,9 +233,12 @@ class _SettingsPageState extends State<SettingsPage> {
         // not a silently-missing one (Day-50 UX-G). No provider (render tests) → stay hidden.
         if (userApi != null) meFailed = true;
       }
+      // Keep the app-wide owner menu preference in step with the workspace value.
+      appState.setOwnerHrHidden(t.hrHiddenForOwner);
       if (!mounted) return;
       setState(() {
         _tenant = t;
+        _hrHiddenForOwner = t.hrHiddenForOwner;
         _me = meRow;
         _meError = meFailed;
         _orgName.text = t.name;
@@ -1483,6 +1490,8 @@ class _SettingsPageState extends State<SettingsPage> {
         if (_tenant?.dpaNeedsResign == true)
           (widget: _dpaResignCard(canEdit), weight: 3),
         (widget: _workspaceCard(canEdit), weight: canEdit ? 9 : 5),
+        // Owner-only: hide the HR section from the owner's own menu.
+        if (me?.role == 'super_admin') (widget: _ownerMenuCard(), weight: 3),
         // Day 186 — white-label branding (brand color / logo / custom domain). Admin-only.
         if (canEdit) (widget: const BrandingCard(), weight: 8),
         (widget: _profileCard(me), weight: 8),
@@ -2145,6 +2154,65 @@ class _SettingsPageState extends State<SettingsPage> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _savingOfficeToggle = false);
+      AppSnack.error(context, 'Could not save. Please try again.');
+    }
+  }
+
+  /// Owner-only card: hide the HR module (attendance / leave / payroll / HR config /
+  /// HR reports) from the OWNER's own navigation. Nothing is deleted or switched off —
+  /// staff, admins and managers keep every HR screen; the switch saves immediately.
+  Widget _ownerMenuCard() {
+    return _card(
+      title: 'My menu',
+      subtitle: 'Choose what you see in your own menu.',
+      icon: Icons.menu_open_rounded,
+      children: [
+        _switchTile(
+          value: _hrHiddenForOwner,
+          title: 'Hide the HR section',
+          subtitle:
+              'Hides attendance, leave, payroll and HR reports from your menu only. '
+              'Your team keeps punching in and applying for leave as usual. '
+              'Live Tracking, Assets and Employees stay visible.',
+          onChanged: _saveHrHidden,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _saveHrHidden(bool hidden) async {
+    if (_savingHrHidden) return;
+    final appState = context.read<AppState>();
+    final api = context.read<SettingsApi>();
+    setState(() {
+      _savingHrHidden = true;
+      _hrHiddenForOwner = hidden;
+    });
+    try {
+      final t = await context.runLoading(
+        () => api.updateTenant(hrHiddenForOwner: hidden),
+      );
+      // App-wide: the rail, bottom nav, landing and route guard follow at once.
+      appState.setOwnerHrHidden(t.hrHiddenForOwner);
+      if (!mounted) return;
+      setState(() {
+        _tenant = t;
+        _hrHiddenForOwner = t.hrHiddenForOwner;
+        _savingHrHidden = false;
+      });
+      AppSnack.success(
+        context,
+        t.hrHiddenForOwner
+            ? 'The HR section is hidden from your menu.'
+            : 'The HR section is back in your menu.',
+        title: 'My menu',
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _hrHiddenForOwner = !hidden;
+        _savingHrHidden = false;
+      });
       AppSnack.error(context, 'Could not save. Please try again.');
     }
   }

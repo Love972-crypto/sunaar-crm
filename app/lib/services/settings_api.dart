@@ -27,6 +27,7 @@ class SettingsApi {
     String? recordingDisclosurePreamble,
     bool? recordingDisclosureAutoAttest,
     bool? officeSimFilteringEnabled,
+    bool? hrHiddenForOwner,
     String? grievanceOfficerName,
     String? grievanceOfficerEmail,
   }) async {
@@ -46,6 +47,9 @@ class SettingsApi {
     }
     if (officeSimFilteringEnabled != null) {
       body['office_sim_filtering_enabled'] = officeSimFilteringEnabled;
+    }
+    if (hrHiddenForOwner != null) {
+      body['hr_hidden_for_owner'] = hrHiddenForOwner;
     }
     if (grievanceOfficerName != null) {
       body['grievance_officer_name'] = grievanceOfficerName.trim();

@@ -14,6 +14,7 @@ import '../../services/auth_api.dart';
 import '../../services/call_log_bridge.dart';
 import '../../services/call_sync_api.dart';
 import '../../services/movement_lifecycle_coordinator.dart';
+import '../../services/settings_api.dart';
 import '../../state/app_state.dart';
 import '../../state/integration_status_controller.dart';
 import '../../state/notifications_controller.dart';
@@ -107,7 +108,6 @@ ThemeData _authenticatedUiTheme(ThemeData source) {
 /// ancestor inset — invisible to a right-edge check. Comparing a page block
 /// against this key catches both sides.
 const Key appShellBodyKey = ValueKey<String>('app-shell-body');
-
 
 /// Branded chrome for the authenticated app: a dual-theme left nav (light
 /// surface in light mode, dark in dark mode — same [AppPalette] family as the
@@ -406,6 +406,8 @@ class _AppShellState extends State<AppShell> {
     // clearSafely() fences movement, then onSessionCleared re-arms FCM so the
     // next login re-registers this device under the new bearer (no shared-device leak).
     await appState.clearSafely();
+    _ownerMenuSyncedFor =
+        null; // the next sign-in re-reads the owner preference
     if (!mounted) return;
     context.go('/login');
   }
@@ -423,8 +425,40 @@ class _AppShellState extends State<AppShell> {
     });
   }
 
+  /// The owner whose "hide the HR section" preference was already read from
+  /// the workspace settings during this app run (one read per sign-in).
+  static String? _ownerMenuSyncedFor;
+
+  /// Keeps `AppState.ownerHrHidden` in step with the workspace setting for the
+  /// OWNER (no request for any other role). The value is also remembered on the
+  /// device, so this only matters on a fresh device or after the switch was
+  /// changed elsewhere. A failed read keeps the remembered value.
+  void _ensureOwnerMenuPrefs() {
+    final appState = context.read<AppState>();
+    final user = appState.currentUser;
+    if (user == null || user.role != 'super_admin') return;
+    if (_ownerMenuSyncedFor == user.id) return;
+    _ownerMenuSyncedFor = user.id;
+    final SettingsApi api;
+    try {
+      api = context.read<SettingsApi>();
+    } catch (_) {
+      return; // no provider (render tests) → keep the remembered value
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final tenant = await api.getTenant();
+        if (appState.currentUser?.id != user.id) return;
+        appState.setOwnerHrHidden(tenant.hrHiddenForOwner);
+      } catch (_) {
+        /* offline / error → remembered value stays; next app run retries */
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    _ensureOwnerMenuPrefs();
     // At/below the tablet breakpoint (≤900) the app uses a bottom navigation
     // bar — the headline mobile ask: a nav BAR, not a slide-in side drawer.
     // Above it, the desktop floating rail stays. There is no Drawer anymore, so
@@ -570,6 +604,7 @@ class _AppShellState extends State<AppShell> {
       isCrm: user.isCrmUser,
       isAndroidApp: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
       integrationStatus: context.read<IntegrationStatusController?>(),
+      hrHiddenForOwner: context.read<AppState>().ownerHrHidden,
     );
     for (final vg in groups) {
       for (final d in vg.items) {
@@ -615,6 +650,7 @@ class _AppShellState extends State<AppShell> {
                         homeRouteFor(
                           isCrmUser: user?.isCrmUser ?? false,
                           role: user?.role ?? '',
+                          hrHidden: context.read<AppState>().ownerHrHidden,
                         ),
                   );
                 },
@@ -1467,6 +1503,7 @@ class _NavList extends StatefulWidget {
         Icons.space_dashboard_outlined,
         enabled: true,
         allowedRoles: {'super_admin', 'admin', 'manager'},
+        isHrModule: true,
       ),
       // Me — self-service for every employee. The super_admin is the OWNER/MD —
       // they run the portal, they don't punch in/out (2026-06-11), so the punch
@@ -1515,6 +1552,7 @@ class _NavList extends StatefulWidget {
         'Team',
         Icons.groups_2_outlined,
         allowedRoles: {'super_admin', 'admin', 'manager'},
+        isHrModule: true,
         children: [
           // Phase-2 #1 ask — the all-team muster matrix (Day 3).
           _NavDest(
@@ -1600,6 +1638,7 @@ class _NavList extends StatefulWidget {
         'Payroll',
         Icons.account_balance_wallet_outlined,
         allowedRoles: {'super_admin', 'admin'},
+        isHrModule: true,
         children: [
           // Payroll Hub Overview (home) — this-month status + quick actions +
           // recent runs, so admins don't hunt the scattered payroll tiles.
@@ -1674,6 +1713,7 @@ class _NavList extends StatefulWidget {
         'HR Config',
         Icons.tune_outlined,
         allowedRoles: {'super_admin', 'admin', 'manager'},
+        isHrModule: true,
         children: [
           _NavDest(
             'shifts',
@@ -1728,6 +1768,7 @@ class _NavList extends StatefulWidget {
         'HR Reports',
         Icons.summarize_outlined,
         allowedRoles: {'super_admin', 'admin', 'manager'},
+        isHrModule: true,
         children: [
           _NavDest(
             'reports',
@@ -2168,11 +2209,13 @@ class _NavList extends StatefulWidget {
     required String role,
     required bool isCrm,
     required bool isAndroidApp,
+    bool hideHr = false,
   }) {
     final allowed =
         (d.allowedRoles == null || d.allowedRoles!.contains(role)) &&
         (!d.isCrmOnly || isCrm) &&
-        (!d.androidOnly || isAndroidApp);
+        (!d.androidOnly || isAndroidApp) &&
+        (!d.isHrModule || !hideHr);
     if (!allowed) return null;
     if (d.children == null) return d; // leaf, or a "soon" branch (no children)
     final kids = <_NavDest>[];
@@ -2182,6 +2225,7 @@ class _NavList extends StatefulWidget {
         role: role,
         isCrm: isCrm,
         isAndroidApp: isAndroidApp,
+        hideHr: hideHr,
       );
       if (v != null) kids.add(v);
     }
@@ -2208,7 +2252,10 @@ class _NavList extends StatefulWidget {
     required bool isCrm,
     required bool isAndroidApp,
     IntegrationStatusController? integrationStatus,
+    bool hrHiddenForOwner = false,
   }) {
+    // The HR module is hidden for the OWNER only, and only when they opted in.
+    final hideHr = hrHiddenForOwner && role == 'super_admin';
     // Order the source groups by [_groupOrder] (Organisation first), appending
     // any unlisted group in declared order — one ordering source for all three
     // nav surfaces (rail, More sheet, bottom nav).
@@ -2227,6 +2274,7 @@ class _NavList extends StatefulWidget {
           role: role,
           isCrm: isCrm || role == 'super_admin',
           isAndroidApp: isAndroidApp,
+          hideHr: hideHr,
         );
         if (v != null) items.add(v);
       }
@@ -2289,9 +2337,11 @@ class _NavListState extends State<_NavList> {
     // Role-gate certain destinations (e.g. Branches = manager-tier only). A null
     // allowedRoles means "everyone". The current role drives which tiles render so
     // an agent never sees (or lands on) an admin-only screen.
-    final user = context.watch<AppState>().currentUser;
+    final appState = context.watch<AppState>();
+    final user = appState.currentUser;
     final role = user?.role ?? '';
     final isCrm = user?.isCrmUser ?? false;
+    final hrHidden = appState.ownerHrHidden;
     // The native Android app (NOT web / iOS) — own-device tiles like Call logs only work here.
     final isAndroidApp =
         !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -2309,6 +2359,7 @@ class _NavListState extends State<_NavList> {
       isCrm: isCrm,
       isAndroidApp: isAndroidApp,
       integrationStatus: widget.integrationStatus,
+      hrHiddenForOwner: hrHidden,
     );
     final palette = context.colors;
     final clayNavigation = widget.expanded || widget.isDrawer;
@@ -2989,6 +3040,7 @@ class _NavDest {
     this.allowedRoles,
     this.isCrmOnly = false,
     this.androidOnly = false,
+    this.isHrModule = false,
     this.children,
     this.comingSoon = false,
     this.brand,
@@ -3009,6 +3061,13 @@ class _NavDest {
   /// Android-app-only tiles (e.g. own-device Call logs, which reads the phone's call log via a
   /// MethodChannel) — hidden on web / iOS where the page can't function.
   final bool androidOnly;
+
+  /// HR-module tiles (Organisation overview, Team attendance/leave, Payroll,
+  /// HR Config, HR Reports). Hidden from the OWNER only, and only while their
+  /// "hide the HR section" preference is on (`AppState.ownerHrHidden`). Set on
+  /// the top-level entry: a hidden branch drops its children with it. Keep in
+  /// step with `isHrModulePath` in core/router.dart.
+  final bool isHrModule;
 
   /// When non-null, this destination is an EXPANDABLE sub-group (e.g. Social Media →
   /// WhatsApp) rather than a navigable leaf; [children] are its leaf destinations.
@@ -3037,6 +3096,7 @@ class _NavDest {
     allowedRoles: allowedRoles,
     isCrmOnly: isCrmOnly,
     androidOnly: androidOnly,
+    isHrModule: isHrModule,
     children: kids,
     comingSoon: comingSoon,
     brand: brand,
@@ -3078,7 +3138,24 @@ class _MobileBottomNav extends StatelessWidget {
   static List<String> _priorityFor({
     required bool isCrm,
     required String role,
+    bool hrHidden = false,
   }) {
+    // Owner with the HR section hidden: lead with the CRM day-to-day leaves
+    // (the HR leaves below would all be filtered out anyway).
+    if (role == 'super_admin' && hrHidden) {
+      return const [
+        'dashboard',
+        'leads',
+        'pipeline',
+        'tasks',
+        'crm-reports',
+        'movement-live',
+        'users',
+        'branches',
+        'crm-settings',
+        'settings',
+      ];
+    }
     if (role == 'super_admin') {
       return const [
         'org-overview',
@@ -3217,9 +3294,11 @@ class _MobileBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.watch<AppState>().currentUser;
+    final appState = context.watch<AppState>();
+    final user = appState.currentUser;
     final role = user?.role ?? '';
     final isCrm = user?.isCrmUser ?? false;
+    final hrHidden = appState.ownerHrHidden;
     final isAndroidApp =
         !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
@@ -3228,6 +3307,7 @@ class _MobileBottomNav extends StatelessWidget {
       isCrm: isCrm,
       isAndroidApp: isAndroidApp,
       integrationStatus: integrationStatus,
+      hrHiddenForOwner: hrHidden,
     );
 
     // Flatten to the visible NAVIGABLE leaves, de-duped, preserving group order.
@@ -3257,6 +3337,7 @@ class _MobileBottomNav extends StatelessWidget {
     final priority = _priorityFor(
       isCrm: isCrm || role == 'super_admin',
       role: role,
+      hrHidden: hrHidden,
     );
     final ordered = <_NavDest>[
       for (final id in priority)

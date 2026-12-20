@@ -16,6 +16,7 @@ class TenantSettings {
     this.recordingDisclosureDefaultText,
     this.officeSimFilteringEnabled = true,
     this.officeSimRegulated = false,
+    this.hrHiddenForOwner = false,
     this.grievanceOfficerName,
     this.grievanceOfficerEmail,
     this.dpaCurrentVersion,
@@ -43,6 +44,10 @@ class TenantSettings {
   // Defaults: ON / not-regulated (a normal tenant; also safe vs an old backend).
   final bool officeSimFilteringEnabled;
   final bool officeSimRegulated;
+  // Owner menu preference: when true the super_admin's navigation hides the HR module
+  // (attendance / leave / payroll / HR config / HR reports). Presentation-only; every
+  // other role and every HR API is unaffected. Default OFF (also safe vs an old backend).
+  final bool hrHiddenForOwner;
   // Day 142 (DPDP §13.3) — the tenant's published Grievance Officer (mandatory at signup,
   // editable in Settings). null for tenants provisioned before Day 142 until an admin fills it.
   final String? grievanceOfficerName;
@@ -86,6 +91,7 @@ class TenantSettings {
       // Absent (old backend) → default ON; only an explicit `false` disables it.
       officeSimFilteringEnabled: j['office_sim_filtering_enabled'] != false,
       officeSimRegulated: j['office_sim_regulated'] == true,
+      hrHiddenForOwner: j['hr_hidden_for_owner'] == true,
       grievanceOfficerName: _clean(j['grievance_officer_name']),
       grievanceOfficerEmail: _clean(j['grievance_officer_email']),
       dpaCurrentVersion: _clean(j['dpa_current_version']),

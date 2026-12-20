@@ -46,6 +46,7 @@ class _SplashPageState extends State<SplashPage> {
         ? homeRouteFor(
             isCrmUser: appState.currentUser?.isCrmUser ?? false,
             role: appState.currentUser?.role ?? '',
+            hrHidden: appState.ownerHrHidden,
           )
         : (kIsWeb ? '/' : '/login');
     context.go(dest);

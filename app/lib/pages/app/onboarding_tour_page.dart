@@ -144,7 +144,9 @@ class _OnboardingTourPageState extends State<OnboardingTourPage> {
       child: AppShell(
         activeNav:
             (context.watch<AppState>().currentUser?.role ?? '') == 'super_admin'
-            ? 'org-overview'
+            ? (context.watch<AppState>().ownerHrHidden
+                  ? 'dashboard'
+                  : 'org-overview')
             : 'attendance',
         title: 'Get started',
         showBack: true,
@@ -319,19 +321,23 @@ class _OnboardingTourPageState extends State<OnboardingTourPage> {
           onPressed: () => context.push('/app/settings'),
         ),
       ),
-      const SizedBox(height: AppSpacing.md),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: AppButton(
-          // The tour's audience IS the freshly-signed-up super_admin (the owner).
-          // The Org overview now owns today's login view.
-          label: 'See today logins',
-          variant: AppButtonVariant.secondary,
-          icon: Icons.access_time_outlined,
-          keepLabelOnMobile: true,
-          onPressed: () => context.push('/app/org'),
+      // Hidden when the owner chose to hide the HR section (the Org overview is
+      // then not part of their app; the link would only bounce to the dashboard).
+      if (!context.watch<AppState>().ownerHrHidden) ...[
+        const SizedBox(height: AppSpacing.md),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AppButton(
+            // The tour's audience IS the freshly-signed-up super_admin (the owner).
+            // The Org overview now owns today's login view.
+            label: 'See today logins',
+            variant: AppButtonVariant.secondary,
+            icon: Icons.access_time_outlined,
+            keepLabelOnMobile: true,
+            onPressed: () => context.push('/app/org'),
+          ),
         ),
-      ),
+      ],
       const SizedBox(height: AppSpacing.lg),
       // One-line muted "on the way" caption — keeps the WhatsApp promise honest
       // (flagged, not the whole step). Same primary-tinted chip the old step used.

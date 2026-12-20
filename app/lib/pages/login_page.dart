@@ -127,6 +127,7 @@ class _LoginPageState extends State<LoginPage> {
         homeRouteFor(
           isCrmUser: appState.currentUser?.isCrmUser ?? false,
           role: appState.currentUser?.role ?? '',
+          hrHidden: appState.ownerHrHidden,
         ),
       );
     } on DioException catch (e) {
