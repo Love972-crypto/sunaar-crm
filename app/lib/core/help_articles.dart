@@ -221,6 +221,22 @@ Understand your funnel, team, and sources with built-in reports.
 
 Export any report as **CSV** or **PDF**; schedule a report to email itself on a cadence. (Admin-tier.)
 ''',
+  // ── Incentives (20-Dec-2026) ────────────────────────────────────────────────
+  'incentives': '''
+# Incentives
+
+What each CRM user earns on the bills they converted, one month at a time. (Owner and admin.)
+
+- **A bill is a customer** — showroom code + Customer ID. Each customer counts once, for all time; the entry made first is the one that counts.
+- **Split bills** — bills of the same customer within a day or two are added together.
+- **Big bill** — a large total counts as 2 or 3 bills.
+- **Slab** — the month's bill count picks one rate, paid on every bill of that month.
+- **Kitty** earns no incentive.
+
+Every entry of the month is listed with why it counted (**Counted**) or was left out (**Split bill**, **Duplicate**). Tap a person to see only their entries.
+
+**Rules** (owner only) changes the big-bill amounts and the rate per bill. **Conversion CSV** downloads every conversion entered between two dates.
+''',
   // ── Calls: reliability ──────────────────────────────────────────────────────
   'sync-health': '''
 # Call sync & recordings
