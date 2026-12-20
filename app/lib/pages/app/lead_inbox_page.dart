@@ -30,6 +30,7 @@ import '../../widgets/lead_stage_move.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/filter_bar.dart';
+import '../../widgets/lead_assign_sheet.dart';
 import '../../widgets/lead_distribute_sheet.dart';
 import '../../widgets/page_header.dart';
 import '../../widgets/paged_list_view.dart';
@@ -131,6 +132,52 @@ class _LeadInboxPageState extends State<LeadInboxPage>
   String _search = '';
   bool _didInitialFetch = false;
   int _requestSeq = 0;
+
+  // ── Choosing leads to hand over (20-Dec-2026, owner request) ─────────────
+  // Admin tier only. "Select" turns every row / card into a tick box; the ticked leads are then
+  // given to whichever CRM users the owner names (lead_assign_sheet.dart). Ticks survive paging,
+  // tab changes and filters on purpose — "Riya's leads, then two from the Won tab" is one batch.
+  bool _selecting = false;
+  final Set<String> _selectedIds = {};
+  // The rows the desktop table is showing right now, so "Select all shown" has something to tick.
+  List<Customer> _tablePage = const [];
+
+  bool get _canAssignLeads => const {
+    'super_admin',
+    'admin',
+  }.contains(context.read<AppState>().currentUser?.role ?? '');
+
+  void _toggleSelecting() => setState(() {
+    _selecting = !_selecting;
+    if (!_selecting) _selectedIds.clear();
+  });
+
+  void _toggleSelected(String id) => setState(() {
+    if (!_selectedIds.remove(id)) _selectedIds.add(id);
+  });
+
+  List<Customer> get _shownLeads => context.useDataTable ? _tablePage : _items;
+
+  void _selectAllShown() => setState(() {
+    _selectedIds.addAll(_shownLeads.map((c) => c.id));
+  });
+
+  Future<void> _assignSelected() async {
+    if (_selectedIds.isEmpty) return;
+    final changed = await showLeadAssignSheet(
+      context,
+      customerIds: _selectedIds.toList(),
+    );
+    if (!mounted || !changed) return;
+    setState(() {
+      _selecting = false;
+      _selectedIds.clear();
+    });
+    await _fetch(reset: true, silent: true);
+    await _loadFilterOptions();
+    await _loadStageCounts();
+    _tableController.refresh();
+  }
 
   @override
   void initState() {
@@ -409,6 +456,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       page: page,
       limit: limit,
     );
+    _tablePage = result.items;
     return PagedResult(result.items, result.total);
   }
 
@@ -887,6 +935,20 @@ class _LeadInboxPageState extends State<LeadInboxPage>
                 'admin',
               }.contains(context.watch<AppState>().currentUser?.role ?? ''))
                 AppButton(
+                  key: const ValueKey('leads-select'),
+                  label: _selecting ? 'Cancel' : 'Select',
+                  icon: _selecting
+                      ? Icons.close_rounded
+                      : Icons.checklist_rounded,
+                  variant: AppButtonVariant.secondary,
+                  forceIconOnly: context.isCompact,
+                  onPressed: _toggleSelecting,
+                ),
+              if (const {
+                'super_admin',
+                'admin',
+              }.contains(context.watch<AppState>().currentUser?.role ?? ''))
+                AppButton(
                   key: const ValueKey('leads-distribute'),
                   label: 'Distribute',
                   icon: Icons.groups_2_outlined,
@@ -948,6 +1010,70 @@ class _LeadInboxPageState extends State<LeadInboxPage>
               selected: _stageTab.index,
               onSelected: (int i) => setState(() => _stageTab.index = i),
             ),
+          ),
+          if (_selecting && _canAssignLeads) ...[
+            SizedBox(height: _bodyGap),
+            _selectionBar(),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// The strip that appears while leads are being chosen: how many are ticked, and what to do
+  /// with them. Figma draws this as the `Bulk selection bar` (`155:199`).
+  Widget _selectionBar() {
+    final colors = context.colors;
+    final n = _selectedIds.length;
+    return Container(
+      key: const ValueKey('leads-selection-bar'),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceElevated,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: colors.softBorder),
+      ),
+      child: Wrap(
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            n == 0
+                ? 'Tick the leads you want to give to someone'
+                : '$n ${n == 1 ? 'lead' : 'leads'} selected',
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w700,
+              fontSize: 13.5,
+            ),
+          ),
+          AppButton(
+            key: const ValueKey('leads-select-all-shown'),
+            label: 'Select all shown',
+            icon: Icons.done_all_rounded,
+            variant: AppButtonVariant.tertiary,
+            keepLabelOnMobile: true,
+            onPressed: _shownLeads.isEmpty ? null : _selectAllShown,
+          ),
+          if (n > 0)
+            AppButton(
+              key: const ValueKey('leads-select-clear'),
+              label: 'Clear',
+              icon: Icons.remove_done_rounded,
+              variant: AppButtonVariant.tertiary,
+              keepLabelOnMobile: true,
+              onPressed: () => setState(_selectedIds.clear),
+            ),
+          AppButton(
+            key: const ValueKey('leads-assign-selected'),
+            label: 'Assign to…',
+            icon: Icons.how_to_reg_outlined,
+            keepLabelOnMobile: true,
+            onPressed: n == 0 ? null : _assignSelected,
           ),
         ],
       ),
@@ -1053,11 +1179,15 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       // drawn 163 — 1290 in all. ACTION then takes 120 instead of 55 (see
       // below), so the tracks come to **1371**. The table scrolls inside the
       // card, as `284:1783` says.
-      minTableWidth: 1371,
+      // While leads are being chosen the frame's own 40-wide SELECT column (`281:12816`) is drawn,
+      // plus its 16 of gap.
+      minTableWidth: _selecting ? 1427 : 1371,
       countNoun: 'lead',
       countNounPlural: 'leads',
       controlBand: _searchField(),
-      onRowTap: (lead) => _openLead(lead.id),
+      // Choosing leads: the whole row ticks / unticks instead of opening the lead.
+      onRowTap: (lead) =>
+          _selecting ? _toggleSelected(lead.id) : _openLead(lead.id),
       loadErrorMessage: 'Could not load leads. Please try again.',
       emptyBuilder: (_) => _emptyState(embedded: true),
       // Bound by NAME, not by position: an indexed lookup silently shifts every
@@ -1068,6 +1198,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       // Those are a recorded owner order (16-Jul-2026), and an owner order
       // outranks an undrawn frame.
       columns: [
+        if (_selecting) const AnvColumn('', width: 40),
         AnvColumn(
           'NAME',
           flex: 1,
@@ -1179,6 +1310,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
   /// One widget per column, in `281:12815`'s order. The table owns the tracks
   /// and the row, so a cell is just its content.
   List<Widget> _leadCells(Customer lead) => <Widget>[
+    if (_selecting) _selectBox(lead),
     Text(
       lead.name.isEmpty ? 'Unnamed lead' : lead.name,
       maxLines: 1,
@@ -1223,6 +1355,17 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       ],
     ),
   ];
+
+  /// The tick box for one lead while leads are being chosen.
+  Widget _selectBox(Customer lead) => SizedBox(
+    width: 40,
+    height: 40,
+    child: Checkbox(
+      key: ValueKey('lead-select-${lead.id}'),
+      value: _selectedIds.contains(lead.id),
+      onChanged: (_) => _toggleSelected(lead.id),
+    ),
+  );
 
   Widget _tableText(String? value, {String fallback = '—'}) {
     final text = value?.trim();
@@ -1479,9 +1622,28 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       if (c.city != null && c.city!.isNotEmpty) c.city!,
     ].join('  •  ');
 
+    if (_selecting) {
+      // Choosing leads: a tick box beside the card, and a tap on the card ticks it too.
+      return Row(
+        children: [
+          _selectBox(c),
+          Expanded(
+            child: _leadCardBody(c, compact: compact, meta: meta),
+          ),
+        ],
+      );
+    }
+    return _leadCardBody(c, compact: compact, meta: meta);
+  }
+
+  Widget _leadCardBody(
+    Customer c, {
+    required bool compact,
+    required String meta,
+  }) {
     return AnvLeadCard(
       compact: compact,
-      onTap: () => _openLead(c.id),
+      onTap: () => _selecting ? _toggleSelected(c.id) : _openLead(c.id),
       initials: _initialsOf(c.name),
       name: c.name.isEmpty ? 'Unnamed lead' : c.name,
       meta: meta,

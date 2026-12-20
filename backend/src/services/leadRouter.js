@@ -3,6 +3,12 @@
 // Lead auto-assignment router (Day 111). Canonical rules: docs/leadassign.md.
 //
 // Picks an agent for a NEW lead:
+//   0. OWNER'S SOURCE RULE (20-Dec-2026): if the workspace says "leads from <source> go to these
+//      people" (tenants.settings.lead_source_routing) and at least one of them is still an active
+//      CRM user, the lead goes to one of THEM — fewest leads today first, then the order the owner
+//      listed them in. It is an explicit owner instruction, so attendance / leave / "Receives new
+//      leads" are NOT consulted. No rule for the source (or nobody usable) → the steps below run
+//      exactly as before.
 //   1. lead.city → that city's branch
 //   2. no/blank city OR no match → admin-configured "Default Lead Branch"
 //      (tenants.settings.default_lead_branch_id), else the is_default (Head Office) branch
@@ -162,9 +168,58 @@ async function firstSuperAdmin(db, tenantId) {
   return rows[0] ? rows[0].id : null;
 }
 
+// The inbound sources an owner can write a routing rule for (the customer_sources.source tag each
+// ingest path stamps). Order = the order the settings screen lists them in.
+const ROUTABLE_SOURCES = [
+  { key: 'web_form', label: 'Website form' },
+  { key: 'webhook', label: 'Website / app webhook' },
+  { key: 'fb_lead_ads', label: 'Facebook & Instagram lead ads' },
+  { key: 'whatsapp_inbound', label: 'WhatsApp (new number)' },
+  { key: 'google_sheets', label: 'Google Sheets' },
+];
+const ROUTABLE_SOURCE_KEYS = new Set(ROUTABLE_SOURCES.map((s) => s.key));
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Step 0 — the owner's source rule. Returns { agentId, branchId } or null (no rule / nobody usable).
+async function pickBySourceRule(db, tenantId, source) {
+  if (!source || !ROUTABLE_SOURCE_KEYS.has(source)) return null;
+  // tenants is RLS-FREE → MUST filter by id explicitly.
+  const rule = await db.query(
+    `SELECT settings -> 'lead_source_routing' -> $2::text AS ids FROM anvatrix.tenants WHERE id = $1`,
+    [tenantId, source],
+  );
+  const raw = rule.rows[0] && rule.rows[0].ids;
+  const ids = Array.isArray(raw) ? raw.filter((v) => typeof v === 'string' && UUID_RE.test(v)) : [];
+  if (!ids.length) return null;
+  const { rows } = await db.query(
+    `SELECT u.id, u.branch_id
+       FROM anvatrix.users u
+       LEFT JOIN anvatrix.branches b ON b.id = u.branch_id AND b.tenant_id = u.tenant_id
+      WHERE u.tenant_id = $1 AND u.id = ANY($2::uuid[])
+        AND u.is_active = TRUE AND u.is_crm_user = TRUE
+      ORDER BY (
+        SELECT COUNT(*) FROM anvatrix.customers c
+         WHERE c.tenant_id = $1 AND c.assigned_agent_id = u.id AND c.deleted_at IS NULL
+           AND (c.created_at AT TIME ZONE COALESCE(b.timezone, 'Asia/Kolkata'))::date
+               = (now() AT TIME ZONE COALESCE(b.timezone, 'Asia/Kolkata'))::date
+      ) ASC, array_position($2::uuid[], u.id) ASC
+      LIMIT 1`,
+    [tenantId, ids],
+  );
+  return rows[0] ? { agentId: rows[0].id, branchId: rows[0].branch_id || null } : null;
+}
+
 // Resolve the branch + agent for a new lead. Guaranteed non-null agent unless the tenant has no
 // active users at all (then null → caller leaves it unassigned + logs).
-async function assignLead(db, { tenantId, city = null }) {
+// `source` is the inbound source tag (see ROUTABLE_SOURCES); omit it and step 0 is skipped.
+async function assignLead(db, { tenantId, city = null, source = null }) {
+  const ruled = await pickBySourceRule(db, tenantId, source);
+  if (ruled) {
+    // The lead sits in its owner's branch (so that branch's manager sees it); an owner with no
+    // branch falls back to the normal city / default-branch resolution.
+    const ruledBranch = ruled.branchId || (await resolveBranch(db, tenantId, city));
+    return { branchId: ruledBranch, agentId: ruled.agentId };
+  }
   const branchId = await resolveBranch(db, tenantId, city);
   let agentId = await pickFairShareAgent(db, tenantId, branchId);
   if (!agentId) agentId = await branchManager(db, tenantId, branchId);
@@ -177,4 +232,5 @@ async function assignLead(db, { tenantId, city = null }) {
 
 module.exports = {
   assignLead, resolveBranch, pickFairShareAgent, pickOnDutyAgent, branchManager, firstSuperAdmin,
+  pickBySourceRule, ROUTABLE_SOURCES,
 };

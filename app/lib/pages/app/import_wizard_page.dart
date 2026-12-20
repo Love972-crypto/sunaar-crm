@@ -12,11 +12,13 @@ import '../../core/theme.dart';
 import '../../models/import_preview.dart';
 import '../../models/import_run.dart';
 import '../../services/import_api.dart';
+import '../../state/app_state.dart';
 import '../../state/loading_controller.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_confirm.dart';
 import '../../widgets/app_searchable_select.dart';
 import '../../widgets/brand_loading_view.dart';
+import '../../widgets/lead_assign_sheet.dart';
 import '../../widgets/step_indicator.dart';
 import 'app_shell.dart';
 
@@ -142,6 +144,7 @@ class _ImportWizardPageState extends State<ImportWizardPage> {
   ImportValidation? _validation;
   ImportResult? _result;
   bool _undone = false;
+  bool _importAssigned = false; // the new leads were handed to chosen CRM users
   bool _loadingValidation = false;
   String? _validationError;
 
@@ -1155,6 +1158,27 @@ class _ImportWizardPageState extends State<ImportWizardPage> {
             '${r.errored} skipped (errors)',
             AppColors.error,
           ),
+        // 20-Dec-2026 (owner request): the leads an admin imports land unassigned — offer to hand
+        // them to one or several CRM users straight away.
+        if (r.imported > 0 && _canAssignImported) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppButton(
+            key: const ValueKey('import-assign-leads'),
+            label: _importAssigned ? 'Leads assigned' : 'Give these leads to…',
+            icon: _importAssigned
+                ? Icons.check_circle_outline
+                : Icons.how_to_reg_outlined,
+            variant: AppButtonVariant.secondary,
+            keepLabelOnMobile: true,
+            onPressed: _importAssigned ? null : () => _assignImported(r),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Choose one or more team members — the new leads are shared equally between them.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: colors.textSecondary, fontSize: 12.5),
+          ),
+        ],
         if (r.errored > 0 && r.errors.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           SizedBox(
@@ -1193,6 +1217,22 @@ class _ImportWizardPageState extends State<ImportWizardPage> {
         ],
       ],
     );
+  }
+
+  bool get _canAssignImported => const {
+    'super_admin',
+    'admin',
+  }.contains(context.read<AppState>().currentUser?.role ?? '');
+
+  Future<void> _assignImported(ImportResult r) async {
+    final run = _run;
+    if (run == null) return;
+    final changed = await showLeadAssignSheet(
+      context,
+      importRunId: run.id,
+      leadCount: r.imported,
+    );
+    if (changed && mounted) setState(() => _importAssigned = true);
   }
 
   Widget _resultRow(IconData icon, String text, Color color) {

@@ -350,6 +350,10 @@ class CustomerApi {
     List<String> customerIds = const [],
     String? fromAgentId,
     bool fromUnassigned = false,
+    // The still-unowned leads one import run brought in.
+    String? importRunId,
+    // Share THIS batch equally between the chosen people instead of levelling the whole book.
+    bool splitEvenly = false,
     int limit = 500,
   }) async {
     final res = await _client.dio.post(
@@ -359,6 +363,8 @@ class CustomerApi {
         if (customerIds.isNotEmpty) 'customer_ids': customerIds,
         'from_agent_id': ?fromAgentId,
         if (fromUnassigned) 'from_unassigned': true,
+        'import_run_id': ?importRunId,
+        if (splitEvenly) 'split_evenly': true,
         'limit': limit,
       },
     );
@@ -463,6 +469,8 @@ class CustomerApi {
     String? maritalStatus,
     Map<String, dynamic>? customFields,
     String? idempotencyKey,
+    // Admin tier only: hand the new lead straight to this person (null = the server's default).
+    String? assignedAgentId,
   }) async {
     final res = await _client.dio.post(
       '/v1/customers',
@@ -486,6 +494,8 @@ class CustomerApi {
         if (source != null && source.isNotEmpty) 'source': {'source': source},
         if (customFields != null && customFields.isNotEmpty)
           'custom_fields': customFields,
+        if (assignedAgentId != null && assignedAgentId.isNotEmpty)
+          'assigned_agent_id': assignedAgentId,
       },
       options: idempotencyKey == null
           ? null

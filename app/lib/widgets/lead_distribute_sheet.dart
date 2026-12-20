@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../core/snackbars.dart';
@@ -46,6 +47,24 @@ class _LeadDistributeSheetState extends State<_LeadDistributeSheet> {
   /// The source: a user id, or '' for the unassigned pile.
   String? _source;
   final Set<String> _targets = {};
+
+  /// "Only this many" (20-Dec-2026, owner request): move part of a book — "40 of Riya's leads" —
+  /// instead of all of it. Empty = everything (up to the 500-a-time ceiling), as before.
+  final _howMany = TextEditingController();
+
+  @override
+  void dispose() {
+    _howMany.dispose();
+    super.dispose();
+  }
+
+  /// How many leads this run will move: the typed number, capped by what is there and by 500.
+  int get _moving {
+    final cap = _available > 500 ? 500 : _available;
+    final typed = int.tryParse(_howMany.text.trim());
+    if (typed == null || typed <= 0) return cap;
+    return typed > cap ? cap : typed;
+  }
 
   @override
   void initState() {
@@ -120,6 +139,7 @@ class _LeadDistributeSheetState extends State<_LeadDistributeSheet> {
         agentIds: _targets.toList(),
         fromAgentId: _source!.isEmpty ? null : _source,
         fromUnassigned: _source!.isEmpty,
+        limit: _moving,
       );
       if (!mounted) return;
       if (result.assigned == 0) {
@@ -149,9 +169,7 @@ class _LeadDistributeSheetState extends State<_LeadDistributeSheet> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final summary = _summary;
-    final perPerson = _targets.isEmpty
-        ? 0
-        : (_available / _targets.length).ceil();
+    final perPerson = _targets.isEmpty ? 0 : (_moving / _targets.length).ceil();
 
     return AppSideSheetScaffold(
       title: 'Distribute leads',
@@ -211,6 +229,23 @@ class _LeadDistributeSheetState extends State<_LeadDistributeSheet> {
                         _targets.remove(value);
                       }),
                     ),
+                    const SizedBox(height: AppSpacing.md),
+                    TextField(
+                      key: const ValueKey('lead-distribute-how-many'),
+                      controller: _howMany,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(3),
+                      ],
+                      decoration: const InputDecoration(
+                        labelText: 'How many (optional)',
+                        hintText: 'All of them',
+                        helperText:
+                            'Leave empty to move all. Oldest leads move first.',
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -261,7 +296,7 @@ class _LeadDistributeSheetState extends State<_LeadDistributeSheet> {
                             ? 'Nothing to move'
                             : _targets.isEmpty
                             ? 'Choose who should receive them'
-                            : '$_available leads → ${_targets.length} people, about $perPerson each',
+                            : '$_moving leads → ${_targets.length} people, about $perPerson each',
                         style: TextStyle(
                           color: colors.textPrimary,
                           fontSize: 13.5,

@@ -32,6 +32,7 @@ import '../../widgets/brand_loading_view.dart';
 import '../../widgets/branding_card.dart';
 import '../../widgets/device_sync_setup.dart';
 import '../../widgets/image_upload_field.dart';
+import '../../widgets/lead_routing_rules_sheet.dart';
 import '../../widgets/liquid_glass.dart';
 import '../../widgets/movement_phone_readiness.dart';
 import '../../widgets/office_sim_sheet.dart';
@@ -1492,6 +1493,10 @@ class _SettingsPageState extends State<SettingsPage> {
         (widget: _workspaceCard(canEdit), weight: canEdit ? 9 : 5),
         // Owner-only: hide the HR section from the owner's own menu.
         if (me?.role == 'super_admin') (widget: _ownerMenuCard(), weight: 3),
+        // Admin tier: "leads from this source go to these people" (20-Dec-2026).
+        if (const {'super_admin', 'admin'}.contains(me?.role) &&
+            me?.isCrmUser == true)
+          (widget: _leadRoutingCard(), weight: 3),
         // Day 186 — white-label branding (brand color / logo / custom domain). Admin-only.
         if (canEdit) (widget: const BrandingCard(), weight: 8),
         (widget: _profileCard(me), weight: 8),
@@ -2175,6 +2180,32 @@ class _SettingsPageState extends State<SettingsPage> {
               'Your team keeps punching in and applying for leave as usual. '
               'Live Tracking, Assets and Employees stay visible.',
           onChanged: _saveHrHidden,
+        ),
+      ],
+    );
+  }
+
+  /// Admin-tier card: who receives the new leads from each source (website, Facebook,
+  /// WhatsApp…). The rules themselves live in a side sheet; a source with no rule keeps the
+  /// normal automatic assignment.
+  Widget _leadRoutingCard() {
+    return _card(
+      title: 'Lead routing',
+      subtitle:
+          'Send the new leads from a source — your website, Facebook, WhatsApp — '
+          'only to the team members you choose.',
+      icon: Icons.alt_route_rounded,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AppButton(
+            key: const ValueKey('settings-lead-routing-rules'),
+            label: 'Lead routing rules',
+            icon: Icons.alt_route_rounded,
+            variant: AppButtonVariant.secondary,
+            keepLabelOnMobile: true,
+            onPressed: () => showLeadRoutingRulesSheet(context),
+          ),
         ),
       ],
     );

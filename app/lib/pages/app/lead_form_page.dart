@@ -14,6 +14,7 @@ import '../../core/theme.dart';
 import '../../models/custom_field_def.dart';
 import '../../models/customer.dart';
 import '../../services/customer_api.dart';
+import '../../state/app_state.dart';
 import '../../state/loading_controller.dart';
 import '../../widgets/anv_form.dart';
 import '../../widgets/anv_form_card.dart';
@@ -23,6 +24,7 @@ import '../../widgets/brand_date_range_picker.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/dynamic_custom_field.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/lead_assign_sheet.dart';
 import 'app_shell.dart';
 
 // ── small date helpers (no `intl` dependency — match the hand-rolled pattern in
@@ -95,6 +97,12 @@ class _LeadFormPageState extends State<LeadFormPage> {
   String _source = 'manual';
   String? _phonePreview;
 
+  // "Assign to" (20-Dec-2026, owner request): an admin-tier user adding a lead by hand can give it
+  // straight to a CRM user. Empty list = the picker is not shown (not admin tier, or the team
+  // could not be loaded) and the lead is created exactly as before.
+  List<LeadAssignmentAgent> _assignees = const [];
+  String? _assignTo;
+
   // Personal fields.
   String? _gender;
   DateTime? _dob;
@@ -157,6 +165,21 @@ class _LeadFormPageState extends State<LeadFormPage> {
         _phonePreview = phonePreview(seedPhone);
       }
       if (seedName.isNotEmpty) _name.text = seedName;
+      _loadAssignees();
+    }
+  }
+
+  Future<void> _loadAssignees() async {
+    final role = context.read<AppState>().currentUser?.role ?? '';
+    if (!const {'super_admin', 'admin'}.contains(role)) return;
+    try {
+      final summary = await context.read<CustomerApi>().assignmentSummary();
+      if (!mounted) return;
+      final people = [...summary.agents]
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      setState(() => _assignees = people);
+    } catch (_) {
+      // Optional extra: without the team list the form simply has no picker.
     }
   }
 
@@ -293,6 +316,7 @@ class _LeadFormPageState extends State<LeadFormPage> {
             maritalStatus: _marital,
             customFields: _collectCustomFields(),
             idempotencyKey: _idemKey,
+            assignedAgentId: _assignTo,
           ),
         );
         successTitle = result.deduped ? 'Merged' : 'Lead added';
@@ -390,13 +414,19 @@ class _LeadFormPageState extends State<LeadFormPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
                         _formHeader(context, isEdit),
-                        const SizedBox(height: AnvComponentGeometry.formBodyGap),
+                        const SizedBox(
+                          height: AnvComponentGeometry.formBodyGap,
+                        ),
                         // The frame's order is Basic info, CRM, Personal — not the
                         // order the sections were written in.
                         _basicInfoSection(),
-                        const SizedBox(height: AnvComponentGeometry.formBodyGap),
+                        const SizedBox(
+                          height: AnvComponentGeometry.formBodyGap,
+                        ),
                         _crmSection(isEdit),
-                        const SizedBox(height: AnvComponentGeometry.formBodyGap),
+                        const SizedBox(
+                          height: AnvComponentGeometry.formBodyGap,
+                        ),
                         _personalSection(),
                         if (_fieldDefs.isNotEmpty) ...<Widget>[
                           const SizedBox(
@@ -404,7 +434,9 @@ class _LeadFormPageState extends State<LeadFormPage> {
                           ),
                           _industrySection(),
                         ],
-                        const SizedBox(height: AnvComponentGeometry.formBodyGap),
+                        const SizedBox(
+                          height: AnvComponentGeometry.formBodyGap,
+                        ),
                         _notesSection(),
                       ],
                     ),
@@ -445,12 +477,12 @@ class _LeadFormPageState extends State<LeadFormPage> {
 
     return AppShell(
       activeNav: 'leads',
-            // 532:2993 / 600:21130 / 600:20861 put the 24px title in the BODY on
-            // desktop and tablet, and 4070:9445 / 4072:9486 / 4076:10159 put a 16px
-            // one in the Top bar on mobile, where the body title is hidden. Every
-            // band draws it EXACTLY ONCE. AppShell always renders its own title, so
-            // the shell's is passed only where the frame puts it there — and a side
-            // sheet always has its own bar, so the body never repeats it (`D-386`).
+      // 532:2993 / 600:21130 / 600:20861 put the 24px title in the BODY on
+      // desktop and tablet, and 4070:9445 / 4072:9486 / 4076:10159 put a 16px
+      // one in the Top bar on mobile, where the body title is hidden. Every
+      // band draws it EXACTLY ONCE. AppShell always renders its own title, so
+      // the shell's is passed only where the frame puts it there — and a side
+      // sheet always has its own bar, so the body never repeats it (`D-386`).
       title: anvBandFor(MediaQuery.sizeOf(context).width).name == 'mobile'
           ? (isEdit ? 'Edit lead' : 'New lead')
           : null,
@@ -656,8 +688,27 @@ class _LeadFormPageState extends State<LeadFormPage> {
       title: 'CRM',
       columns: <List<Widget>>[
         <Widget>[_stageDropdown(), _temperatureDropdown()],
-        if (!isEdit) <Widget>[_sourceDropdown()],
+        if (!isEdit)
+          <Widget>[
+            _sourceDropdown(),
+            if (_assignees.isNotEmpty) _assignDropdown(),
+          ],
       ],
+    );
+  }
+
+  Widget _assignDropdown() {
+    return AnvSearchableSelect<String?>(
+      key: const ValueKey('lead-form-assign-to'),
+      value: _assignTo,
+      label: 'Assign to',
+      helper: 'They are notified as soon as the lead is saved.',
+      items: [
+        const AnvSearchableItem(null, 'Nobody yet (unassigned)'),
+        for (final a in _assignees)
+          AnvSearchableItem(a.id, leadAssigneeLabel(a)),
+      ],
+      onChanged: (v) => setState(() => _assignTo = v),
     );
   }
 
@@ -700,7 +751,6 @@ class _LeadFormPageState extends State<LeadFormPage> {
       ],
     );
   }
-
 
   Widget _phonePreviewLine() {
     if (_phonePreview == null) return const SizedBox(height: 6);

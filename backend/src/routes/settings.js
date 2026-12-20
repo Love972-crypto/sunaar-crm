@@ -30,6 +30,7 @@ const {
   tableReady,
 } = require('../services/whatsapp');
 const metaGraph = require('../services/metaGraph');
+const { ROUTABLE_SOURCES } = require('../services/leadRouter');
 const {
   shapeRecordingDisclosure,
   officeSimFilteringEnabled,
@@ -343,6 +344,102 @@ const HR_POLICY_KEYS = [
   'overtime_pre_approval', 'overtime_monthly_cap_hours', 'compoff_enabled',
   'photo_punch_enabled', 'daily_wage_basis_default',
 ];
+
+// ════════════════════════════════════════════════════════════════════════════════
+// Lead routing rules — "leads from <source> go to these people"  (20-Dec-2026)
+// ════════════════════════════════════════════════════════════════════════════════
+// Stored as tenants.settings.lead_source_routing = { "<source>": ["<userId>", …] } (JSON, no
+// migration). services/leadRouter consults it FIRST for every new inbound lead; a source with no
+// rule keeps the normal auto-assignment. Admin tier (the same tier that distributes leads).
+
+async function shapeLeadRouting(db, tenantId, settings) {
+  const stored = (settings && typeof settings.lead_source_routing === 'object'
+    && settings.lead_source_routing) || {};
+  const wanted = [...new Set(Object.values(stored).flat().filter((v) => typeof v === 'string'))];
+  const people = new Map();
+  if (wanted.length) {
+    const { rows } = await db.query(
+      `SELECT id, name, (is_active AND is_crm_user) AS usable
+         FROM anvatrix.users
+        WHERE tenant_id = $1 AND id::text = ANY($2::text[])`,
+      [tenantId, wanted]
+    );
+    for (const r of rows) people.set(r.id, r);
+  }
+  const rules = {};
+  for (const { key } of ROUTABLE_SOURCES) {
+    const ids = Array.isArray(stored[key]) ? stored[key] : [];
+    // A person who was deleted outright drops out; one who was deactivated (or lost CRM access)
+    // stays listed as not usable so the owner can see why the rule stopped applying to them.
+    rules[key] = ids.filter((id) => people.has(id)).map((id) => ({
+      id, name: people.get(id).name, usable: people.get(id).usable === true,
+    }));
+  }
+  return { sources: ROUTABLE_SOURCES, rules };
+}
+
+// ── GET /v1/settings/lead-routing ──────────────────────────────────────────────
+router.get('/lead-routing', authRequired, tenantContext, requireRole('super_admin', 'admin'),
+  async (req, res, next) => {
+    try {
+      const { rows } = await req.db.query(
+        `SELECT settings FROM anvatrix.tenants WHERE id = $1`, [req.auth.tenantId]
+      );
+      if (rows.length === 0) return res.status(404).json({ error: 'not_found' });
+      return res.json({ lead_routing: await shapeLeadRouting(req.db, req.auth.tenantId, rows[0].settings) });
+    } catch (e) {
+      return next(e);
+    }
+  });
+
+const leadRoutingSchema = z.object({
+  // The WHOLE rule set: a source that is absent or has an empty list has no rule.
+  rules: z.record(z.array(z.string().uuid()).max(20)),
+}).strict();
+
+// ── PUT /v1/settings/lead-routing ──────────────────────────────────────────────
+router.put('/lead-routing', authRequired, tenantContext, requireRole('super_admin', 'admin'),
+  async (req, res, next) => {
+    const parsed = leadRoutingSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'invalid_body', details: parsed.error.flatten() });
+    }
+    const allowed = new Set(ROUTABLE_SOURCES.map((s) => s.key));
+    const next_ = {};
+    for (const [key, ids] of Object.entries(parsed.data.rules)) {
+      if (!allowed.has(key)) {
+        return res.status(400).json({ error: 'invalid_body', details: { rules: `unknown source: ${key}` } });
+      }
+      const unique = [...new Set(ids)];
+      if (unique.length) next_[key] = unique;
+    }
+    try {
+      // Every person named must be an ACTIVE CRM user of this workspace — the same rule a bulk
+      // assignment applies, so a rule can never send leads somewhere nobody can see them.
+      const everyone = [...new Set(Object.values(next_).flat())];
+      if (everyone.length) {
+        const { rows: ok } = await req.db.query(
+          `SELECT id FROM anvatrix.users
+            WHERE tenant_id = $1 AND id = ANY($2::uuid[]) AND is_active = TRUE AND is_crm_user = TRUE`,
+          [req.auth.tenantId, everyone]
+        );
+        if (ok.length !== everyone.length) {
+          return res.status(400).json({ error: 'invalid_assignee', detail: 'every person must be an active CRM user' });
+        }
+      }
+      const { rows } = await req.db.query(
+        `UPDATE anvatrix.tenants
+            SET settings = jsonb_set(COALESCE(settings, '{}'::jsonb), '{lead_source_routing}', $2::jsonb, true)
+          WHERE id = $1
+          RETURNING settings`,
+        [req.auth.tenantId, JSON.stringify(next_)]
+      );
+      if (rows.length === 0) return res.status(404).json({ error: 'not_found' });
+      return res.json({ lead_routing: await shapeLeadRouting(req.db, req.auth.tenantId, rows[0].settings) });
+    } catch (e) {
+      return next(e);
+    }
+  });
 
 // ── GET /v1/settings/hr-policy ─────────────────────────────────────────────────
 // Read is open to any signed-in member: the employee punch/correction screen reads

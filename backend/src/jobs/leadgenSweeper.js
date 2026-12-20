@@ -330,7 +330,7 @@ async function createLead(client, {
     }
 
     // Route → branch + agent (guaranteed non-null agent unless tenant has no users).
-    const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city: mapped.city });
+    const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city: mapped.city, source: 'fb_lead_ads' });
 
     let customerId;
     let inserted;

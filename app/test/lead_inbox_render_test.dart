@@ -27,6 +27,7 @@ import 'support/g7_harness.dart';
 /// A CustomerApi that returns a fixed list immediately — no network.
 class _FakeCustomerApi extends CustomerApi {
   int distributeCalls = 0;
+  Map<String, Object?>? lastDistribute;
 
   @override
   Future<LeadAssignmentSummary> assignmentSummary() async =>
@@ -60,9 +61,16 @@ class _FakeCustomerApi extends CustomerApi {
     List<String> customerIds = const [],
     String? fromAgentId,
     bool fromUnassigned = false,
+    String? importRunId,
+    bool splitEvenly = false,
     int limit = 500,
   }) async {
     distributeCalls += 1;
+    lastDistribute = {
+      'agent_ids': agentIds,
+      'customer_ids': customerIds,
+      'split_evenly': splitEvenly,
+    };
     return const LeadDistributionResult(
       assigned: 76,
       perAgent: {'Gurjot Kaur': 38, 'Vidya Rani': 38},

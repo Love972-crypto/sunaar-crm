@@ -44,8 +44,10 @@ class _CapturingCustomerApi extends CustomerApi {
     String? maritalStatus,
     Map<String, dynamic>? customFields,
     String? idempotencyKey,
+    String? assignedAgentId,
   }) async {
     lastCreate = {
+      'assigned_agent_id': assignedAgentId,
       'name': name,
       'gender': gender,
       'dob': dob == null ? null : ymdString(dob),

@@ -15,6 +15,7 @@ import '../../models/customer.dart';
 import '../../models/stage_event.dart';
 import '../../models/task.dart';
 import '../../services/customer_api.dart';
+import '../../state/app_state.dart';
 import '../../state/loading_controller.dart';
 import 'calls_tab.dart';
 import '../../widgets/anv_record_card.dart';
@@ -25,6 +26,7 @@ import '../../widgets/app_text_field.dart';
 import '../../widgets/brand_date_range_picker.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/color_cards.dart';
+import '../../widgets/lead_assign_sheet.dart';
 import '../../widgets/lead_custom_field_schema_adapter.dart';
 import '../../widgets/stage_chip.dart';
 import '../../widgets/whatsapp_window_chip.dart';
@@ -151,6 +153,19 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
     if (d == null) return;
     final changed = await openEditLeadSheet(context, d.customer);
     if (changed == true && mounted) {
+      _changed = true;
+      widget.onChanged?.call(); // refresh the opener now, not on close
+      _load();
+    }
+  }
+
+  /// Admin tier: hand this one lead to another CRM user (20-Dec-2026, owner request).
+  Future<void> _reassign() async {
+    final changed = await showLeadAssignSheet(
+      context,
+      customerIds: [widget.id],
+    );
+    if (changed && mounted) {
       _changed = true;
       widget.onChanged?.call(); // refresh the opener now, not on close
       _load();
@@ -516,6 +531,22 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
             'Assigned to',
             c.assignedAgentName ?? 'Unassigned',
           ),
+          // Re-owning a lead is an admin-tier action — the same tier that can Distribute.
+          if (const {
+            'super_admin',
+            'admin',
+          }.contains(context.watch<AppState>().currentUser?.role ?? ''))
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AppButton(
+                key: const ValueKey('lead-reassign'),
+                label: c.assignedAgentName == null ? 'Assign' : 'Reassign',
+                icon: Icons.how_to_reg_outlined,
+                variant: AppButtonVariant.tertiary,
+                keepLabelOnMobile: true,
+                onPressed: _reassign,
+              ),
+            ),
         ]),
         // Personal details — only when at least one is set (no card full of "—").
         if (c.gender != null ||

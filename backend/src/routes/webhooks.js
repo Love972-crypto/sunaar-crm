@@ -252,7 +252,7 @@ async function logInbound(client, tenantId, msg, newLeads = null) {
     try {
       await assertLeadCapacity(client, tenantId);
       const name = (msg.profileName && msg.profileName.trim()) || `WA +${norm.e164.slice(-4)}`;
-      const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city: null });
+      const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city: null, source: 'whatsapp_inbound' });
       const { customer, inserted } = await upsertCustomerByPhone(client, {
         tenantId,
         name,

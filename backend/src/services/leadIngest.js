@@ -63,8 +63,8 @@ async function ingestWebFormLead(client, {
     throw e;
   }
 
-  // Route → branch + agent (city-based if present, else router fallback).
-  const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city });
+  // Route → branch + agent (the owner's source rule first, then city-based, else router fallback).
+  const { branchId, agentId } = await leadRouter.assignLead(client, { tenantId, city, source });
 
   let customerId;
   let inserted;

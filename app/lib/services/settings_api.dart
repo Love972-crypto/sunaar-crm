@@ -124,6 +124,30 @@ class SettingsApi {
     );
   }
 
+  /// `GET /v1/settings/lead-routing` (admin) — "leads from <source> go to these people".
+  Future<LeadRoutingRules> getLeadRouting() async {
+    final res = await _client.dio.get('/v1/settings/lead-routing');
+    return LeadRoutingRules.fromJson(
+      (res.data as Map<String, dynamic>)['lead_routing']
+          as Map<String, dynamic>,
+    );
+  }
+
+  /// `PUT /v1/settings/lead-routing` (admin) — replace the whole rule set. A source with an empty
+  /// list has no rule and keeps the normal automatic assignment.
+  Future<LeadRoutingRules> saveLeadRouting(
+    Map<String, List<String>> rules,
+  ) async {
+    final res = await _client.dio.put(
+      '/v1/settings/lead-routing',
+      data: {'rules': rules},
+    );
+    return LeadRoutingRules.fromJson(
+      (res.data as Map<String, dynamic>)['lead_routing']
+          as Map<String, dynamic>,
+    );
+  }
+
   /// `GET /v1/settings/notifications` — the signed-in user's push prefs + quiet hours.
   Future<NotificationPrefs> getNotificationPrefs() async {
     final res = await _client.dio.get('/v1/settings/notifications');
@@ -152,6 +176,59 @@ class SettingsApi {
     return NotificationPrefs.fromJson(
       (res.data as Map<String, dynamic>)['notifications']
           as Map<String, dynamic>,
+    );
+  }
+}
+
+/// One inbound lead source a routing rule can be written for.
+class LeadRoutingSource {
+  const LeadRoutingSource({required this.key, required this.label});
+  final String key;
+  final String label;
+}
+
+/// A person named in a routing rule. [usable] is false once they are deactivated or lose their
+/// CRM login — the rule then skips them.
+class LeadRoutingPerson {
+  const LeadRoutingPerson({
+    required this.id,
+    required this.name,
+    this.usable = true,
+  });
+  final String id;
+  final String name;
+  final bool usable;
+}
+
+/// The workspace's lead routing rules: for each source, who its new leads go to.
+class LeadRoutingRules {
+  const LeadRoutingRules({this.sources = const [], this.rules = const {}});
+
+  final List<LeadRoutingSource> sources;
+  final Map<String, List<LeadRoutingPerson>> rules;
+
+  factory LeadRoutingRules.fromJson(Map<String, dynamic> j) {
+    final rawRules = j['rules'];
+    return LeadRoutingRules(
+      sources: [
+        for (final s in ((j['sources'] as List?) ?? const []).whereType<Map>())
+          LeadRoutingSource(
+            key: '${s['key'] ?? ''}',
+            label: '${s['label'] ?? s['key'] ?? ''}',
+          ),
+      ],
+      rules: {
+        if (rawRules is Map)
+          for (final e in rawRules.entries)
+            '${e.key}': [
+              for (final p in ((e.value as List?) ?? const []).whereType<Map>())
+                LeadRoutingPerson(
+                  id: '${p['id'] ?? ''}',
+                  name: '${p['name'] ?? ''}',
+                  usable: p['usable'] != false,
+                ),
+            ],
+      },
     );
   }
 }

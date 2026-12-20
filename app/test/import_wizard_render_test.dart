@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:anvatrix_crm/core/theme.dart';
 import 'package:anvatrix_crm/models/import_preview.dart';
 import 'package:anvatrix_crm/models/import_run.dart';
+import 'package:anvatrix_crm/models/user.dart';
 import 'package:anvatrix_crm/pages/app/import_wizard_page.dart';
 import 'package:anvatrix_crm/services/api_client.dart';
 import 'package:anvatrix_crm/services/import_api.dart';
@@ -264,6 +265,58 @@ void main() {
     expect(find.text('Import complete'), findsOneWidget);
     expect(find.textContaining('2 new leads added'), findsOneWidget);
     expect(find.textContaining('1 existing updated'), findsOneWidget);
+    // Handing imported leads to chosen people is admin tier only (20-Dec-2026).
+    expect(find.byKey(const ValueKey('import-assign-leads')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'an admin is offered "Give these leads to…" once the import has added leads',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(900, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      final appState = AppState();
+      appState.updateCurrentUser(
+        AppUser(
+          id: 'admin-1',
+          tenantId: 't1',
+          name: 'Owner',
+          role: 'super_admin',
+          isCrmUser: true,
+        ),
+      );
+      await tester.pumpWidget(
+        _wrap(
+          appState,
+          const ImportWizardPage(
+            debugInitialRun: ImportRun(
+              id: 'imp1',
+              status: 'queued',
+              encoding: 'windows-1252',
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      Future<void> tapFilled(String label) async {
+        await tester.tap(find.widgetWithText(FilledButton, label));
+        await tester.pump();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+      }
+
+      await tapFilled('Continue'); // encoding → columns
+      await tapFilled('Continue'); // columns → dates
+      await tapFilled('Continue'); // dates → step 5
+      await tapFilled('Import 3 leads');
+      await tester.pump();
+
+      expect(find.text('Import complete'), findsOneWidget);
+      expect(find.byKey(const ValueKey('import-assign-leads')), findsOneWidget);
+      expect(find.text('Give these leads to…'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

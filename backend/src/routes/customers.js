@@ -914,12 +914,19 @@ const bulkAssignSchema = z.object({
   // …or describe them: everything one person holds, or everything nobody holds.
   from_agent_id: z.string().uuid().optional(),
   from_unassigned: z.boolean().optional(),
+  // …or (20-Dec-2026) the leads one import run brought in that nobody owns yet. Leads the import
+  // merged into an already-owned record keep their owner.
+  import_run_id: z.string().uuid().optional(),
   limit: z.coerce.number().int().min(1).max(500).optional().default(500),
   agent_ids: z.array(z.string().uuid()).min(1).max(50),
   only_if_unassigned: z.boolean().optional().default(false),
+  // 20-Dec-2026: share THIS batch equally between the chosen people ("give these 10 to my best
+  // two" → 5 and 5), ignoring what each already holds. Default (false) = level the whole book.
+  split_evenly: z.boolean().optional().default(false),
 }).strict().refine(
-  (d) => (d.customer_ids && d.customer_ids.length) || d.from_agent_id || d.from_unassigned === true,
-  'choose the leads: customer_ids, from_agent_id or from_unassigned',
+  (d) => (d.customer_ids && d.customer_ids.length) || d.from_agent_id || d.from_unassigned === true
+    || d.import_run_id,
+  'choose the leads: customer_ids, from_agent_id, from_unassigned or import_run_id',
 );
 
 router.post('/bulk-assign', authRequired, requireRole('super_admin', 'admin'), tenantContext, async (req, res, next) => {
@@ -950,7 +957,9 @@ router.post('/bulk-assign', authRequired, requireRole('super_admin', 'admin'), t
       ? { sql: 'AND id = ANY($2::uuid[])', params: [customerIds] }
       : parsed.data.from_agent_id
         ? { sql: 'AND assigned_agent_id = $2', params: [parsed.data.from_agent_id] }
-        : { sql: 'AND assigned_agent_id IS NULL', params: [] };
+        : parsed.data.import_run_id
+          ? { sql: 'AND import_run_id = $2 AND assigned_agent_id IS NULL', params: [parsed.data.import_run_id] }
+          : { sql: 'AND assigned_agent_id IS NULL', params: [] };
     const { rows: targets } = await req.db.query(
       `SELECT id, assigned_agent_id FROM anvatrix.customers
         WHERE tenant_id = $1 AND deleted_at IS NULL ${source.sql}
@@ -967,7 +976,8 @@ router.post('/bulk-assign', authRequired, requireRole('super_admin', 'admin'), t
 
     // Level the whole book, not just this batch: each lead goes to whoever is carrying the least
     // right now. Deterministic — ties break on the order the caller listed the agents in.
-    const load = new Map(agents.map((a) => [a.id, Number(a.held) || 0]));
+    // With split_evenly everyone starts from zero, so the batch itself is what gets shared.
+    const load = new Map(agents.map((a) => [a.id, parsed.data.split_evenly ? 0 : Number(a.held) || 0]));
     const order = agentIds.filter((id) => load.has(id));
     const plan = new Map(order.map((id) => [id, []]));
     for (const lead of pool) {

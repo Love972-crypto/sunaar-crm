@@ -77,7 +77,7 @@ describe('WhatsApp inbound lead → routed + agent notified (14-Sep-2026)', { co
     const logged = await logInbound(db.client, tenantId, inbound('wamid.route.1'), newLeads);
 
     assert.equal(logged, true);
-    assert.deepEqual(routed, [{ tenantId, city: null }], 'the lead went through the shared lead router once');
+    assert.deepEqual(routed, [{ tenantId, city: null, source: 'whatsapp_inbound' }], 'the lead went through the shared lead router once');
     assert.ok(db.state.customerInsert, 'a lead was created');
     assert.equal(db.state.customerInsert.params[6], AGENT_ID, 'assigned_agent_id = the routed agent');
     assert.equal(db.state.customerInsert.params[7], BRANCH_ID, 'branch_id = the routed branch');
