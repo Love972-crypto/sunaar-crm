@@ -1615,6 +1615,9 @@ router.post('/:id/tasks', authRequired, tenantContext, applyScope, idempotency, 
     // atomically with the task (a 5xx rolls both back). No-op when no due_at.
     await require('../services/reminders').schedule(req.db, task);
 
+    // The lead's "Next follow-up" follows its open tasks (same txn as the task itself).
+    await require('../services/followUpSync').syncNextFollowUp(req.db, tenantId, id);
+
     // Day 121 — task.created trigger. (Task CREATION lives HERE on the customer, NOT in
     // tasks.js, which only has GET + PATCH.) Emitted after the INSERT + reminders, before 201.
     await eventBus.emit(req, {

@@ -35,6 +35,7 @@ const logger = require('../logger');
 const eventBus = require('./eventBus');
 const leadRouter = require('./leadRouter');
 const reminders = require('./reminders');
+const { syncNextFollowUp } = require('./followUpSync');
 const { canSendWhatsApp } = require('./whatsappPolicy');
 const { consentGate } = require('./parentalConsent');
 const bsp = require('./bspClient');
@@ -271,6 +272,8 @@ async function actCreateTask(db, event, params, customerId) {
      params.type || null, dueAt]
   );
   await reminders.schedule(db, rows[0]); // no-op when due_at null / unassigned
+  // An automation-made follow-up counts too: keep the lead's "Next follow-up" in step.
+  if (dueAt) await syncNextFollowUp(db, event.tenant_id, customerId);
   return { status: 'done' };
 }
 

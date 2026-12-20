@@ -38,11 +38,38 @@ let running = false; // in-process overlap guard
 let active = null; // the in-flight tick() promise (so stop() can await it)
 
 // Notification copy + §7.8 event_type per kind.
-function copy(kind, taskTitle) {
+//
+// A task that hangs off a lead IS that lead's follow-up, so its reminder says so and names the
+// person to contact ("Follow-up due now: Amit Gupta") instead of the generic "Task due now"
+// (owner request, 20-Dec-2026). The event_type is unchanged, so a user's existing "Task
+// reminders" mute and quiet hours keep applying. A task with no (live) lead keeps the old copy.
+function copy(kind, taskTitle, customerName) {
   const body = taskTitle || 'Untitled task';
-  return kind === 'due'
-    ? { eventType: 'task.due_now', title: 'Task due now', body, priority: 'HIGH' }
-    : { eventType: 'task.due_1h', title: 'Task due soon', body, priority: 'MED' };
+  const who = customerName ? String(customerName).trim() : '';
+  if (kind === 'due') {
+    return {
+      eventType: 'task.due_now',
+      title: who ? `Follow-up due now: ${who}` : 'Task due now',
+      body,
+      priority: 'HIGH',
+    };
+  }
+  return {
+    eventType: 'task.due_1h',
+    title: who ? `Follow-up due soon: ${who}` : 'Task due soon',
+    body,
+    priority: 'MED',
+  };
+}
+
+// Where a tap lands. The lead itself (so the agent can call straight away) ONLY when the
+// reminder's recipient is that lead's owner — an agent's scope is their own leads, so linking
+// anyone else to the lead could open a "not found" page. Everyone else keeps the Tasks list.
+function deepLinkFor(row) {
+  if (row.customer_id && row.customer_live && row.customer_agent_id === row.user_id) {
+    return `anvatrix://leads/${row.customer_id}`;
+  }
+  return `anvatrix://tasks/${row.task_id}`;
 }
 
 // Bump a failed row's attempt counter in its OWN committed txn (the failing client
@@ -86,9 +113,13 @@ async function processOne({ tenantId } = {}) {
     // can't be re-claimed every tick and block rows behind it.
     const { rows } = await client.query(
       `SELECT r.id, r.tenant_id, r.user_id, r.task_id, r.kind, r.due_at_snapshot,
-              t.title, t.due_at, t.status
+              t.title, t.due_at, t.status, t.customer_id,
+              (c.id IS NOT NULL) AS customer_live, c.name AS customer_name,
+              c.assigned_agent_id AS customer_agent_id
          FROM anvatrix.task_reminders r
          JOIN anvatrix.tasks t ON t.id = r.task_id AND t.tenant_id = r.tenant_id
+         LEFT JOIN anvatrix.customers c
+           ON c.id = t.customer_id AND c.tenant_id = t.tenant_id AND c.deleted_at IS NULL
         WHERE r.status = 'pending' AND r.fire_at <= now()${tenantClause}
           AND (r.attempts = 0 OR r.fire_at < now() - (r.attempts * interval '1 minute'))
         ORDER BY r.fire_at, r.id
@@ -144,15 +175,21 @@ async function processOne({ tenantId } = {}) {
     );
     const tokens = tk.rows.map((x) => x.fcm_token);
 
-    const { eventType, title, body, priority } = copy(row.kind, row.title);
-    const deepLink = `anvatrix://tasks/${row.task_id}`;
+    const { eventType, title, body, priority } = copy(
+      row.kind,
+      row.title,
+      row.customer_live ? row.customer_name : null
+    );
+    const deepLink = deepLinkFor(row);
+    const payload = { task_id: row.task_id, kind: row.kind };
+    if (row.customer_live) payload.customer_id = row.customer_id;
 
     // Durable in-app notification (written regardless of push outcome).
     await client.query(
       `INSERT INTO anvatrix.notifications
          (tenant_id, user_id, event_type, title, body, deep_link, payload, priority)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [row.tenant_id, row.user_id, eventType, title, body, deepLink, { task_id: row.task_id, kind: row.kind }, priority]
+      [row.tenant_id, row.user_id, eventType, title, body, deepLink, payload, priority]
     );
 
     // Flip terminal BEFORE the network call, then COMMIT — releases the row lock and
@@ -259,4 +296,4 @@ async function stop() {
   running = false;
 }
 
-module.exports = { tick, processOne, start, stop };
+module.exports = { tick, processOne, start, stop, _test: { copy, deepLinkFor } };

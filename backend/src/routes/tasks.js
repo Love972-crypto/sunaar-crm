@@ -225,6 +225,12 @@ router.patch('/:id', authRequired, tenantContext, applyScope, async (req, res, n
       await reminders.reschedule(req.db, task);
     }
 
+    // The lead's "Next follow-up" follows its open tasks: a new due time, or the task being
+    // finished / cancelled / reopened, can all change which follow-up is next. Same txn.
+    if (task.customer_id && ('due_at' in data || 'status' in data)) {
+      await require('../services/followUpSync').syncNextFollowUp(req.db, req.auth.tenantId, task.customer_id);
+    }
+
     // Day 121 — task.completed trigger: only on a real (other → completed) transition.
     if (completedTransition && task.status === 'completed') {
       await eventBus.emit(req, {

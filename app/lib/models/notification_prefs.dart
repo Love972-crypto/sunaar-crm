@@ -29,6 +29,9 @@ class NotificationPrefs {
 /// category off mutes ALL its event_types (and on un-mutes them).
 const List<({String label, List<String> events})> kNotifCategories = [
   (label: 'Task reminders', events: ['task.due_now', 'task.due_1h']),
+  // The once-a-morning "Today's follow-ups" list (20-Dec-2026) — separate from the timed
+  // reminders above so someone can keep those and switch only the morning list off.
+  (label: 'Morning follow-up list', events: ['followup.reminder']),
   (label: 'SLA breach alerts', events: ['customer.sla_breach']),
   (
     label: 'Attendance reminders',

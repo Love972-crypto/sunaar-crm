@@ -88,7 +88,9 @@ const EVENT_CATALOGUE = {
   'lead.bulk_assigned': { priority: MED, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: false, label: 'Leads bulk-assigned' },
   'deal.won': { priority: MED, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: false, label: 'Deal won' },
   'note.mention': { priority: MED, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: false, label: 'Mentioned in a note' },
-  'followup.reminder': { priority: MED, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: false, label: 'Follow-up reminder' },
+  // LIVE since 20-Dec-2026: jobs/followupDigestSweeper.js sends the morning "Today's follow-ups"
+  // list under this event (it owns its own delivery, like the other sweepers).
+  'followup.reminder': { priority: MED, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: true, label: 'Follow-up reminder' },
   'target.milestone': { priority: LOW, channels: ['push', 'in_app'], bypassesQuietHours: false, producer: false, label: 'Target milestone' },
   'email.bounce': { priority: LOW, channels: ['in_app'], bypassesQuietHours: false, producer: false, label: 'Email bounced' },
   'daily.digest': { priority: LOW, channels: ['push'], bypassesQuietHours: false, producer: false, label: 'Daily digest' },

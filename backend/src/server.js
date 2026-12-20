@@ -110,6 +110,7 @@ const slaSweeper = require('./jobs/slaSweeper');
 const reportScheduleSweeper = require('./jobs/reportScheduleSweeper');
 const leadScoringSweeper = require('./jobs/leadScoringSweeper'); // D166 — rule-based lead scoring
 const importCleanupSweeper = require('./jobs/importCleanupSweeper');
+const followupDigestSweeper = require('./jobs/followupDigestSweeper'); // morning "Today's follow-ups" list
 const callRecordingCleanupSweeper = require('./jobs/callRecordingCleanupSweeper');
 const callRecordingExpirySweeper = require('./jobs/callRecordingExpirySweeper');
 const callLogRetentionSweeper = require('./jobs/callLogRetentionSweeper');
@@ -482,6 +483,8 @@ function start() {
   reminderSweeper.start();
   // Day 18 — SLA breach sweeper. Only here (inside start()) so test requires never spin a timer.
   slaSweeper.start();
+  // Morning follow-up list (20-Dec-2026). Only here (inside start()) so test requires never spin a timer.
+  followupDigestSweeper.start();
   // Day 177 — scheduled report-email sweeper. Only here (inside start()) so test requires never spin a timer.
   reportScheduleSweeper.start();
   // D166 — rule-based lead scoring sweeper (re-scores stale customers → customers.score_computed).
@@ -560,6 +563,7 @@ function start() {
         // connect() runs against a closing pool (stop() drains the active tick).
         await reminderSweeper.stop();
         await slaSweeper.stop();
+        await followupDigestSweeper.stop();
         await reportScheduleSweeper.stop();
         await leadScoringSweeper.stop();
         await importCleanupSweeper.stop();

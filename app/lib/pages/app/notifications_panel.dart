@@ -250,6 +250,8 @@ class _NotificationCard extends StatelessWidget {
   'customer.sla_breach' => (Icons.flag_rounded, _Tone.error),
   'task.due_now' => (Icons.notifications_active_rounded, _Tone.error),
   'task.due_1h' => (Icons.access_time_rounded, _Tone.warning),
+  // The morning "Today's follow-ups" list (20-Dec-2026).
+  'followup.reminder' => (Icons.event_note_rounded, _Tone.warning),
   'attendance.punch_in_reminder' => (Icons.login_rounded, _Tone.warning),
   'attendance.punch_out_reminder' => (Icons.logout_rounded, _Tone.warning),
   'attendance.correction_requested' => (

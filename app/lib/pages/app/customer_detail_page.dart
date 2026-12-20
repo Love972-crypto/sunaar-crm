@@ -23,6 +23,7 @@ import '../../widgets/app_button.dart';
 import '../../widgets/app_searchable_select.dart';
 import '../../widgets/app_side_sheet.dart';
 import '../../widgets/app_text_field.dart';
+import '../../widgets/app_time_picker_field.dart';
 import '../../widgets/brand_date_range_picker.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/color_cards.dart';
@@ -172,13 +173,16 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
     }
   }
 
-  Future<void> _addTask() async {
+  /// [followUp] opens the same dialog from the Profile tab's "Add follow-up": it is still an
+  /// ordinary task (so it gets the same reminders), just pre-titled for the lead.
+  Future<void> _addTask({bool followUp = false}) async {
     final api = context.read<CustomerApi>();
     final loader = context
         .read<LoadingController>(); // capture before the sheet await
+    final leadName = _detail?.customer.name.trim() ?? '';
     final result = await showAppFormDialog<_NewTask>(
       context,
-      child: const _AddTaskDialog(),
+      child: _AddTaskDialog(followUpFor: followUp ? leadName : null),
     );
     if (result == null) return;
     try {
@@ -193,7 +197,7 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
       if (!mounted) return;
       _changed = true;
       widget.onChanged?.call(); // refresh the opener now, not on close
-      AppSnack.success(context, 'Task added.');
+      AppSnack.success(context, followUp ? 'Follow-up added.' : 'Task added.');
       _load();
     } on DioException catch (e) {
       if (!mounted) return;
@@ -586,10 +590,25 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
             'Last contacted',
             _fmtDate(c.lastContactedAt),
           ),
+          // Date AND time: the reminders go out one hour before and at this time.
           _infoRow(
             Icons.notifications_outlined,
             'Next follow-up',
-            _fmtDate(c.nextFollowUpAt),
+            c.nextFollowUpAt == null
+                ? 'Not planned'
+                : _fmtDateTime(c.nextFollowUpAt),
+          ),
+          // Anyone who can open the lead can plan its follow-up (it is a task on the lead).
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AppButton(
+              key: const ValueKey('lead-add-follow-up'),
+              label: 'Add follow-up',
+              icon: Icons.add_alert_outlined,
+              variant: AppButtonVariant.tertiary,
+              keepLabelOnMobile: true,
+              onPressed: () => _addTask(followUp: true),
+            ),
           ),
         ]),
         if (c.tags.isNotEmpty) ...[
@@ -981,6 +1000,17 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
 }
 
 /// Data returned by the add-task form dialog.
+/// The time a freshly picked follow-up day starts with: 10:00 AM, or — for today, once that is
+/// no longer comfortably ahead — the next full hour, so the reminder is still to come.
+@visibleForTesting
+TimeOfDay defaultFollowUpTime(DateTime day, DateTime now) {
+  final isToday =
+      day.year == now.year && day.month == now.month && day.day == now.day;
+  if (!isToday || now.hour < 9) return const TimeOfDay(hour: 10, minute: 0);
+  if (now.hour >= 23) return const TimeOfDay(hour: 23, minute: 59);
+  return TimeOfDay(hour: now.hour + 1, minute: 0);
+}
+
 class _NewTask {
   const _NewTask({required this.title, this.type, this.dueAt});
   final String title;
@@ -989,7 +1019,11 @@ class _NewTask {
 }
 
 class _AddTaskDialog extends StatefulWidget {
-  const _AddTaskDialog();
+  const _AddTaskDialog({this.followUpFor});
+
+  /// Set when opened from "Add follow-up": the lead's name, used to pre-fill the title.
+  /// Null for the Tasks tab's plain "Add task".
+  final String? followUpFor;
 
   @override
   State<_AddTaskDialog> createState() => _AddTaskDialogState();
@@ -998,8 +1032,38 @@ class _AddTaskDialog extends StatefulWidget {
 class _AddTaskDialogState extends State<_AddTaskDialog> {
   final _title = TextEditingController();
   String _type = 'call';
-  DateTime? _due;
+  DateTime? _due; // the chosen DAY (time part unused)
+  TimeOfDay?
+  _time; // null until the day is chosen, then a sensible default the user can change
   bool _showError = false;
+
+  bool get _isFollowUp => widget.followUpFor != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final who = widget.followUpFor;
+    if (who != null) {
+      _title.text = who.isEmpty ? 'Follow up' : 'Follow up with $who';
+    }
+  }
+
+  /// Day + time as one local instant — what the reminders are scheduled from.
+  DateTime? get _dueAt {
+    final d = _due;
+    final t = _time;
+    if (d == null || t == null) return null;
+    return DateTime(d.year, d.month, d.day, t.hour, t.minute);
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showBrandTimePicker(
+      context,
+      initialTime: _time ?? const TimeOfDay(hour: 10, minute: 0),
+      helpText: 'Follow-up time',
+    );
+    if (picked != null && mounted) setState(() => _time = picked);
+  }
 
   @override
   void dispose() {
@@ -1016,7 +1080,12 @@ class _AddTaskDialogState extends State<_AddTaskDialog> {
       initial: _due ?? now,
       title: 'Due date',
     );
-    if (picked != null) setState(() => _due = picked);
+    if (picked != null) {
+      setState(() {
+        _due = picked;
+        _time ??= defaultFollowUpTime(picked, DateTime.now());
+      });
+    }
   }
 
   void _submit() {
@@ -1027,7 +1096,7 @@ class _AddTaskDialogState extends State<_AddTaskDialog> {
     }
     Navigator.of(
       context,
-    ).pop(_NewTask(title: _title.text.trim(), type: _type, dueAt: _due));
+    ).pop(_NewTask(title: _title.text.trim(), type: _type, dueAt: _dueAt));
   }
 
   @override
@@ -1051,7 +1120,7 @@ class _AddTaskDialogState extends State<_AddTaskDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'New task',
+                    _isFollowUp ? 'New follow-up' : 'New task',
                     style: TextStyle(
                       color: context.colors.textPrimary,
                       fontSize: context.sectionTitleSize,
@@ -1062,7 +1131,7 @@ class _AddTaskDialogState extends State<_AddTaskDialog> {
                   AppTextField(
                     controller: _title,
                     label: 'Title *',
-                    autofocus: true,
+                    autofocus: !_isFollowUp,
                     hint: 'e.g. Call to discuss requirements',
                     errorText: _showError && _title.text.trim().isEmpty
                         ? 'Title is required'
@@ -1139,13 +1208,39 @@ class _AddTaskDialogState extends State<_AddTaskDialog> {
                       );
                     },
                   ),
+                  // The time of day. It appears once a day is chosen (10:00 AM to start with)
+                  // because the reminders — one hour before and at the time — are set from it.
+                  if (_due != null && _time != null) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    AppButton(
+                      key: const ValueKey('task-due-time'),
+                      label: 'Time: ${formatTimeOfDay12(_time)}',
+                      icon: Icons.schedule_outlined,
+                      variant: AppButtonVariant.secondary,
+                      keepLabelOnMobile: true,
+                      fullWidth: true,
+                      onPressed: _pickTime,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6, left: 2),
+                      child: Text(
+                        'You get a reminder 1 hour before and at this time.',
+                        key: const ValueKey('task-due-reminder-note'),
+                        style: TextStyle(
+                          color: context.colors.textSecondary,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
           AppButton(
-            label: 'Add task',
+            key: const ValueKey('task-dialog-submit'),
+            label: _isFollowUp ? 'Add follow-up' : 'Add task',
             icon: Icons.check_rounded,
             keepLabelOnMobile: true,
             fullWidth: true,

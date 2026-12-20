@@ -360,6 +360,18 @@ const config = {
     sweeperEnabled: bool(env.REMINDER_SWEEPER_ENABLED, true),
   },
 
+  // Morning follow-up list (20-Dec-2026) — jobs/followupDigestSweeper.js. Once a day per company,
+  // at 09:30 in the company's own timezone, every person with follow-ups due that day gets ONE
+  // "Today's follow-ups" notification. Times are minutes after local midnight (570 = 09:30,
+  // 780 = 13:00): a company whose server was down at 09:30 still gets its list up to `until`,
+  // but never an afternoon "good morning". intEnv() floors the interval so a bad env can't hot-loop.
+  followupDigest: {
+    sweepIntervalMs: intEnv(env.FOLLOWUP_DIGEST_SWEEP_INTERVAL_MS, 300000, 1000), // 5 min
+    sendAtMinutes: intEnv(env.FOLLOWUP_DIGEST_AT_MINUTES, 570, 0, 1439),
+    untilMinutes: intEnv(env.FOLLOWUP_DIGEST_UNTIL_MINUTES, 780, 1, 1440),
+    sweeperEnabled: bool(env.FOLLOWUP_DIGEST_SWEEPER_ENABLED, true),
+  },
+
   // Day 177 — scheduled report-email sweeper. In-process setInterval (mirrors reminderSweeper). Each
   // tick claims due active report_schedules, emails the report as a CSV attachment, advances next_run_at.
   reportSchedules: {

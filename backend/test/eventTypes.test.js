@@ -64,14 +64,22 @@ describe('eventTypes — unknown events fall back safely (no throw, no strict gu
     assert.equal(m.bypassesQuietHours, false);
   });
 
-  it('the 11 deferred §7.8 events are catalogued but flagged producer:false', () => {
+  it('the deferred §7.8 events are catalogued but flagged producer:false', () => {
     for (const e of [
       'call.missed', 'whatsapp.reply', 'lead.temp_hot', 'task.overdue',
       'customer.birthday', 'customer.anniversary', 'lead.bulk_assigned', 'deal.won',
-      'note.mention', 'followup.reminder', 'target.milestone', 'email.bounce', 'daily.digest',
+      'note.mention', 'target.milestone', 'email.bounce', 'daily.digest',
     ]) {
       assert.ok(EVENT_CATALOGUE[e], `${e} is enumerated`);
       assert.equal(EVENT_CATALOGUE[e].producer, false, `${e} has no producer yet`);
     }
+  });
+
+  it('followup.reminder is live: the morning follow-up list produces it', () => {
+    const m = eventMeta('followup.reminder');
+    assert.equal(m.producer, true);
+    assert.equal(m.priority, 'MED');
+    assert.deepEqual(m.channels, ['push', 'in_app']);
+    assert.equal(m.bypassesQuietHours, false);
   });
 });
