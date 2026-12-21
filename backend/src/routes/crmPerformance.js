@@ -89,7 +89,8 @@ router.get('/', authRequired, tenantContext, async (req, res, next) => {
       // A personal view carries no rank: a rank would say how many people are above them.
       return res.json({ ...base, agents: rows.map((r) => ({ rank: null, ...r })), totals: null });
     }
-    return res.json({ ...base, agents: perf.rankRows(rows), totals: perf.sumRows(rows, LEADERBOARD_TOTALS) });
+    const team = perf.dropIdleOverseers(rows);
+    return res.json({ ...base, agents: perf.rankRows(team), totals: perf.sumRows(team, LEADERBOARD_TOTALS) });
   } catch (e) {
     return next(e);
   }
@@ -118,7 +119,7 @@ router.get('/daily', authRequired, tenantContext, async (req, res, next) => {
     const tasks = await perf.taskStats(req.db, { ...q, from: date, to: date });
     const book = await perf.leadBook(req.db, { ...q, day: date });
 
-    const rows = users.map((u) => {
+    const all = users.map((u) => {
       const c = perf.pick(calls, u.id, perf.EMPTY_CALLS);
       const t = perf.pick(tasks, u.id, perf.EMPTY_TASKS);
       const b = perf.pick(book, u.id, perf.EMPTY_BOOK);
@@ -143,6 +144,7 @@ router.get('/daily', authRequired, tenantContext, async (req, res, next) => {
       };
     }).sort((a, b) => (b.never_called + b.not_connected) - (a.never_called + a.not_connected)
       || String(a.name || '').localeCompare(String(b.name || '')));
+    const rows = mine ? all : perf.dropIdleOverseers(all);
 
     if (wantCsv) {
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');

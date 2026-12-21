@@ -19,7 +19,7 @@ const assert = require('node:assert/strict');
 const app = require('../src/server');
 const { adminPool, pool } = require('../src/db');
 const { signAccessToken } = require('../src/middleware/auth');
-const { addDays, monthRange, isRealYmd, rankRows, buildDailyCsv, hhmmss } = require('../src/services/crmPerformance');
+const { addDays, monthRange, isRealYmd, rankRows, dropIdleOverseers, buildDailyCsv, hhmmss } = require('../src/services/crmPerformance');
 
 const PREFIX = 'zzcp-';
 const RUN = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -64,6 +64,18 @@ async function sweep() {
 const noon = (daysAgo) => `${addDays(TODAY, -daysAgo)}T12:00:00+05:30`;
 
 describe('helpers', () => {
+  it('a team report leaves out an owner/admin/manager with nothing to show, never a CRM user', () => {
+    const z = { bills: 0, calls: 0, open_leads: 0, incentive_amount: 0 };
+    const kept = dropIdleOverseers([
+      { name: 'Owner', role: 'super_admin', ...z },
+      { name: 'Idle manager', role: 'manager', ...z, rank: 4 },
+      { name: 'Manager with a lead', role: 'manager', ...z, open_leads: 1 },
+      { name: 'Admin who called', role: 'admin', ...z, calls: 2 },
+      { name: 'Idle CRM user', role: 'user', ...z },
+    ]).map((r) => r.name);
+    assert.deepEqual(kept, ['Manager with a lead', 'Admin who called', 'Idle CRM user']);
+  });
+
   it('real calendar days only', () => {
     assert.equal(isRealYmd('2026-02-28'), true);
     assert.equal(isRealYmd('2026-02-30'), false);
@@ -340,9 +352,11 @@ describe('GET /v1/crm-performance — the month\'s leaderboard', () => {
     assert.equal(r.status, 200);
     assert.equal(r.json.scope, 'all');
     assert.equal(r.json.month, month);
-    // The three CRM users, and nobody else (owner and admin hold no leads and are not CRM users).
-    assert.deepEqual(r.json.agents.map((a) => a.name), ['ZZCP Karan', 'ZZCP Riya', 'ZZCP Manager']);
-    assert.deepEqual(r.json.agents.map((a) => a.rank), [1, 2, 3]);
+    // The two people who work leads, and nobody else: the owner and admin are not CRM users, and
+    // the manager — flagged as a CRM user but with no lead, call, follow-up or bill — is a row of
+    // zeros that a team report leaves out.
+    assert.deepEqual(r.json.agents.map((a) => a.name), ['ZZCP Karan', 'ZZCP Riya']);
+    assert.deepEqual(r.json.agents.map((a) => a.rank), [1, 2]);
 
     const karan = row(r.json.agents, ids.karan);
     assert.equal(karan.bills, 1);
@@ -364,15 +378,14 @@ describe('GET /v1/crm-performance — the month\'s leaderboard', () => {
     assert.equal(riya.not_connected, 2);
     assert.equal(riya.followups_done, 1);
 
-    const manager = row(r.json.agents, ids.manager);
-    assert.deepEqual([manager.bills, manager.calls, manager.open_leads], [0, 0, 0]);
+    assert.equal(r.json.agents.some((a) => a.agent_id === ids.manager), false);
     assert.equal(r.json.totals.never_called, 4);
     assert.equal(r.json.totals.bills, 1);
   });
 
   it('an admin sees the same board; a month with nothing is all zeros', async (t) => {
     if (!ready) return t.skip(SKIP);
-    assert.equal((await api('GET', '/v1/crm-performance', { token: tokens.admin })).json.agents.length, 3);
+    assert.equal((await api('GET', '/v1/crm-performance', { token: tokens.admin })).json.agents.length, 2);
     const old = await api('GET', '/v1/crm-performance?month=2020-01', { token: tokens.owner });
     assert.equal(old.status, 200);
     assert.equal(old.json.totals.calls, 0);
@@ -413,7 +426,7 @@ describe('GET /v1/crm-performance/daily — the daily report', () => {
     const r = await api('GET', '/v1/crm-performance/daily', { token: tokens.owner });
     assert.equal(r.status, 200);
     assert.equal(r.json.date, TODAY);
-    assert.deepEqual(r.json.agents.map((a) => a.name), ['ZZCP Riya', 'ZZCP Karan', 'ZZCP Manager']);
+    assert.deepEqual(r.json.agents.map((a) => a.name), ['ZZCP Riya', 'ZZCP Karan']);
     const riya = row(r.json.agents, ids.riya);
     assert.deepEqual(
       [riya.new_today, riya.new_today_called, riya.calls, riya.connected_calls, riya.talk_seconds,
@@ -432,7 +445,7 @@ describe('GET /v1/crm-performance/daily — the daily report', () => {
     assert.match(r.headers.get('content-type'), /text\/csv/);
     assert.match(r.headers.get('content-disposition'), new RegExp(`crm-daily-report-${TODAY}\\.csv`));
     const lines = r.text.replace(/^\uFEFF/, '').trim().split('\r\n');
-    assert.equal(lines.length, 4);
+    assert.equal(lines.length, 3);
     assert.ok(lines[1].startsWith(`"${TODAY}","ZZCP Riya","ZC-Riya","1","1","0","4","4","3","00:01:00"`));
     assert.equal((await api('GET', '/v1/crm-performance/daily?format=csv', { token: tokens.riya })).status, 403);
   });

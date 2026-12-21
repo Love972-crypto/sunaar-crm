@@ -246,6 +246,15 @@ function rankRows(rows) {
   return sorted.map((r, i) => ({ rank: i + 1, ...r }));
 }
 
+// The owner, admins and managers are usually flagged as CRM users without working a lead book.
+// A row of zeros for them is noise on a team report, so the team views leave it out. Anyone who
+// holds a lead, made a call, has a follow-up or a bill stays, whatever their role — and a plain
+// CRM user always stays: "has nothing and did nothing" is exactly what the owner wants to see.
+function dropIdleOverseers(rows) {
+  return rows.filter((r) => r.role === 'user'
+    || Object.entries(r).some(([k, v]) => typeof v === 'number' && k !== 'rank' && v !== 0));
+}
+
 function sumRows(rows, keys) {
   const t = {};
   for (const k of keys) t[k] = rows.reduce((n, r) => n + (Number(r[k]) || 0), 0);
@@ -296,5 +305,5 @@ function buildDailyCsv(date, rows) {
 module.exports = {
   CONNECTED, MONTH_RE, isRealYmd, addDays, monthRange,
   workspaceClock, crmUsers, leadBook, callStats, taskStats, dailySeries,
-  EMPTY_BOOK, EMPTY_CALLS, EMPTY_TASKS, pick, rankRows, sumRows, buildDailyCsv, hhmmss,
+  EMPTY_BOOK, EMPTY_CALLS, EMPTY_TASKS, pick, rankRows, dropIdleOverseers, sumRows, buildDailyCsv, hhmmss,
 };
