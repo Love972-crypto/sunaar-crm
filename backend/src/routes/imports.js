@@ -375,22 +375,39 @@ async function applyImportRow(db, tenantId, createdBy, importRunId, f, owner) {
          assigned_agent_id = COALESCE(c.assigned_agent_id, EXCLUDED.assigned_agent_id),
          branch_id        = COALESCE(c.branch_id, EXCLUDED.branch_id),
          last_contacted_at = now(), last_engaged_at = now(), updated_at = now()
-       RETURNING (xmax = 0) AS inserted`,
+       RETURNING c.id, (xmax = 0) AS inserted`,
       [...p, phone.e164, phone.type || null, importRunId, owner.assignedAgentId, owner.branchId]
     );
-    return { inserted: rows[0].inserted === true };
+    const inserted = rows[0].inserted === true;
+    // Only a NEW lead gets the file's source; a lead that already existed keeps its own history.
+    if (inserted) await recordImportSource(db, tenantId, rows[0].id, importRunId, f.source);
+    return { inserted };
   }
 
-  await db.query(
+  const { rows: made } = await db.query(
     `INSERT INTO anvatrix.customers
        (tenant_id, created_by, name, email, email_normalized,
         dob, doa, gender, city, state, pincode, country,
         lifecycle_stage, temperature, tags, notes, import_run_id, assigned_agent_id, branch_id,
         first_contacted_at, last_contacted_at, last_engaged_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19, now(), now(), now())`,
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19, now(), now(), now())
+     RETURNING id`,
     [...p, importRunId, owner.assignedAgentId, owner.branchId]
   );
+  await recordImportSource(db, tenantId, made[0].id, importRunId, f.source);
   return { inserted: true };
+}
+
+// The lead's source row (the "Source" cell of the Lead Inbox and the source reports read
+// customer_sources). 21-Dec-2026: the file's Source column used to be mapped and then dropped.
+async function recordImportSource(db, tenantId, customerId, importRunId, sourceText) {
+  const src = apply.importSourceFor(sourceText);
+  await db.query(
+    `INSERT INTO anvatrix.customer_sources
+       (tenant_id, customer_id, source, source_subtype, is_first_touch, is_last_touch, captured_at, metadata)
+     VALUES ($1, $2, $3, $4, TRUE, TRUE, now(), $5::jsonb)`,
+    [tenantId, customerId, src.source, src.source_subtype, JSON.stringify({ import_run_id: importRunId })]
+  );
 }
 
 // ── POST /v1/imports/:id/run ──────────────────────────────────────────────────

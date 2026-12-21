@@ -96,6 +96,7 @@ const whatsappBroadcastRoutes = require('./routes/whatsappBroadcasts');
 const messageRoutes = require('./routes/messages');
 const leadConversionRoutes = require('./routes/leadConversions'); // Conversion Details of a Won lead
 const incentiveRoutes = require('./routes/incentives'); // CRM incentive + Conversion report CSV
+const crmPerformanceRoutes = require('./routes/crmPerformance'); // leaderboard, daily report, per-CRM dashboard
 const eventsRoutes = require('./routes/events');
 const automationRoutes = require('./routes/automations'); // Day 123 — workflow automation rule CRUD
 // Day 131/136 — outbound tenant webhooks: subscription CRUD + delivery ledger (admin-tier).
@@ -319,6 +320,7 @@ app.use('/v1/customers', customerRoutes);
 app.use('/v1/customers', messageRoutes); // POST /:id/messages — gated WhatsApp send (§7.6 Day 74)
 app.use('/v1/customers', leadConversionRoutes); // GET/POST /:id/conversions — the bill of a Won lead
 app.use('/v1/incentives', incentiveRoutes); // monthly CRM incentive, its rules, Conversion report CSV
+app.use('/v1/crm-performance', crmPerformanceRoutes); // leaderboard, daily report, one CRM user's dashboard
 app.use('/v1/events', eventsRoutes); // SSE real-time change stream (services/realtime.js)
 app.use('/v1/automations', automationRoutes); // Day 123 — workflow automation rules (admin-tier)
 app.use('/v1/custom-fields', customFieldRoutes);

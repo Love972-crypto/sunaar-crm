@@ -178,3 +178,46 @@ describe('PATCH /v1/customers/:id — lead.assigned producer (Day 107 §7.8)', (
     assert.equal(after, before, 'no lead.assigned for a non-assignment patch');
   });
 });
+
+// 21-Dec-2026 — the lead form's "Assign to" said "they are notified as soon as the lead is saved",
+// but only a later reassign notified. Creating a lead for someone else now tells them.
+describe('POST /v1/customers — creating a lead for someone notifies them', () => {
+  it('an admin creates a lead assigned to an agent → that agent gets lead.assigned', async () => {
+    const before = (await leadAssignedRows(ids.agentA)).length;
+    const r = await api('POST', '/v1/customers', {
+      token: tokens.admin,
+      body: { name: 'ZZ9 Created For A', phone: '+919811100771', assigned_agent_id: ids.agentA },
+    });
+    assert.equal(r.status, 201);
+    assert.equal(r.json.customer.assigned_agent_id, ids.agentA);
+    const rows = await eventually(async () => {
+      const x = await leadAssignedRows(ids.agentA);
+      return x.length > before ? x : null;
+    });
+    assert.equal(rows.length, before + 1, 'exactly one new lead.assigned row');
+    assert.equal(rows[rows.length - 1].deep_link, `anvatrix://lead/${r.json.customer.id}`);
+  });
+
+  it('a CRM user creating their own lead is not notified about it', async () => {
+    const before = (await leadAssignedRows(ids.agentB)).length;
+    const r = await api('POST', '/v1/customers', {
+      token: tokens.agentB, body: { name: 'ZZ9 Own Lead', phone: '+919811100772' },
+    });
+    assert.equal(r.status, 201);
+    assert.equal(r.json.customer.assigned_agent_id, ids.agentB);
+    await new Promise((res) => setTimeout(res, 300));
+    assert.equal((await leadAssignedRows(ids.agentB)).length, before, 'no notification for a self-made lead');
+  });
+
+  it('an unassigned new lead notifies nobody', async () => {
+    const a = (await leadAssignedRows(ids.agentA)).length;
+    const b = (await leadAssignedRows(ids.agentB)).length;
+    const r = await api('POST', '/v1/customers', {
+      token: tokens.admin, body: { name: 'ZZ9 Nobody Lead', phone: '+919811100773' },
+    });
+    assert.equal(r.status, 201);
+    await new Promise((res) => setTimeout(res, 300));
+    assert.equal((await leadAssignedRows(ids.agentA)).length, a);
+    assert.equal((await leadAssignedRows(ids.agentB)).length, b);
+  });
+});

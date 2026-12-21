@@ -257,6 +257,9 @@ const listSchema = z.object({
   name: z.string().trim().min(1).max(120).optional(),
   phone: z.string().trim().min(1).max(30).optional(),
   email: z.string().trim().min(1).max(160).optional(),
+  // 21-Dec-2026 — the CRM performance dashboard's two "unconnected" piles, as a list the owner can
+  // act on (select → assign). Open leads only; same definitions as services/crmPerformance.js.
+  call_state: z.enum(['never_called', 'not_connected']).optional(),
   // D166/D167 — list ordering. 'recent' (default) = newest first; 'score' = hottest lead first.
   sort: z.enum(['recent', 'score']).default('recent'),
   page: z.coerce.number().int().min(1).default(1),
@@ -545,6 +548,13 @@ router.post('/', authRequired, tenantContext, idempotency, async (req, res, next
           source: (data.source && data.source.source) || 'manual',
         },
       });
+      // 21-Dec-2026 — the lead form's "Assign to" promises "they are notified as soon as the lead
+      // is saved", but only a later REASSIGN notified. Tell the chosen person here too — unless
+      // they made the lead themselves (a CRM user's own new lead is theirs by default).
+      const assignee = customer.assigned_agent_id;
+      if (assignee && assignee !== req.auth.userId) {
+        await notifySafe(req, () => notifyLeadAssigned(req, { recipients: [assignee], customer }));
+      }
     }
 
     const body = { customer, deduped: !inserted };
@@ -575,10 +585,22 @@ router.post('/', authRequired, tenantContext, idempotency, async (req, res, next
 function buildCustomerListWhere(req, filters, { skipStage = false } = {}) {
   const {
     stage, assigned_to: assignedTo, search, created_from: createdFrom, created_to: createdTo,
-    source, inbox_source: inboxSource, city, name, phone, email,
+    source, inbox_source: inboxSource, city, name, phone, email, call_state: callState,
   } = filters;
   const where = ['tenant_id = $1', 'deleted_at IS NULL'];
   const params = [req.auth.tenantId];
+  if (callState) {
+    // `id IN (subquery)` rather than a correlated EXISTS: the callers name the customers table
+    // differently (bare / aliased), and an unqualified `id` INSIDE the subquery would be the call's.
+    const dialled = `SELECT cl.customer_id FROM anvatrix.call_logs cl
+                      WHERE cl.tenant_id = $1 AND cl.customer_id IS NOT NULL AND cl.call_type = 'outgoing'`;
+    const connected = `SELECT cl.customer_id FROM anvatrix.call_logs cl
+                        WHERE cl.tenant_id = $1 AND cl.customer_id IS NOT NULL
+                          AND cl.call_type IN ('incoming','outgoing') AND cl.duration_seconds > 0`;
+    where.push(`lifecycle_stage IN ('lead', 'opportunity')`);
+    where.push(`id NOT IN (${connected})`);
+    where.push(callState === 'never_called' ? `id NOT IN (${dialled})` : `id IN (${dialled})`);
+  }
   if (stage && !skipStage) { params.push(stage); where.push(`lifecycle_stage = $${params.length}`); }
   if (assignedTo) {
     if (assignedTo === 'unassigned') {

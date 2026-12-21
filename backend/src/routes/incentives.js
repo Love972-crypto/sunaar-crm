@@ -25,6 +25,7 @@ const { tenantContext } = require('../middleware/tenantContext');
 const {
   validateRules, rulesFromSettings, classifyEntries, summarizeMonth, scopeToAgent, buildConversionCsv,
 } = require('../services/incentives');
+const { tableReady, tenantInfo, purchaseRows } = require('../services/incentiveData');
 
 const router = express.Router();
 
@@ -51,37 +52,6 @@ const SOURCE_LABELS = {
   phone_call: 'Phone',
   system: 'System',
 };
-
-async function tableReady(db) {
-  const { rows } = await db.query(`SELECT to_regclass('anvatrix.lead_conversions') IS NOT NULL AS ready`);
-  return rows[0].ready === true;
-}
-
-async function tenantInfo(db, tenantId) {
-  const { rows } = await db.query(
-    `SELECT t.settings, to_char(now() AT TIME ZONE ${TZ_SQL}, 'YYYY-MM') AS this_month
-       FROM anvatrix.tenants t WHERE t.id = $1`,
-    [tenantId]
-  );
-  return rows[0] || null;
-}
-
-// Every purchase entry of the workspace, oldest first — the duplicate rule is "for all time".
-async function purchaseRows(db, tenantId) {
-  const { rows } = await db.query(
-    `SELECT lc.id, lc.customer_id, c.name AS lead_name, lc.agent_id, u.name AS agent_name, u.emp_code,
-            COALESCE(b.code, lc.showroom_name) AS showroom_code, lc.store_customer_id, lc.customer_mobile,
-            lc.purchase_amount, lc.invoices, to_char(lc.bill_date, 'YYYY-MM-DD') AS bill_date, lc.created_at
-       FROM anvatrix.lead_conversions lc
-       JOIN anvatrix.customers c ON c.id = lc.customer_id AND c.tenant_id = lc.tenant_id
-       LEFT JOIN anvatrix.branches b ON b.id = lc.branch_id AND b.tenant_id = lc.tenant_id
-       LEFT JOIN anvatrix.users u ON u.id = lc.agent_id AND u.tenant_id = lc.tenant_id
-      WHERE lc.tenant_id = $1 AND lc.conversion_type IN ('purchase', 'both')
-      ORDER BY lc.created_at, lc.id`,
-    [tenantId]
-  );
-  return rows;
-}
 
 const publicRules = (r) => ({
   slabs: r.slabs,

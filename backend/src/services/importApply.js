@@ -111,4 +111,31 @@ function validateRow(fields) {
   return { ok: true };
 }
 
-module.exports = { parseDate, buildRow, validateRow, DATE_FIELDS, ENUM_FIELDS };
+// ── the file's "Source" column → a lead-source row (21-Dec-2026) ─────────────────
+// Until now the column was mapped and then dropped, so an imported lead had no source at all.
+// A name the app already knows becomes that source, so the lead shows and reports under it;
+// anything else is kept as a CSV import with the file's own wording as the subtype. Every
+// imported lead gets a source row — with no Source column it is simply "CSV import".
+const KNOWN_IMPORT_SOURCES = [
+  [/^(facebook|fb)( ?(ads?|lead ?ads?|leads?))?$/, 'fb_lead_ads'],
+  [/^(facebook )?messenger$/, 'facebook_message'],
+  [/^(instagram|insta|ig)( ?dm)?$/, 'instagram_dm'],
+  [/^(website|web|web ?form|website ?form|site)$/, 'web_form'],
+  [/^(whatsapp|whats app|wa)$/, 'whatsapp_inbound'],
+  [/^(google ?sheets?|sheets?)$/, 'google_sheets'],
+  [/^(referral|reference|referred|refer)$/, 'referral'],
+  [/^(phone|phone ?call|call|calling|tele ?calling)$/, 'phone_call'],
+  [/^(manual|walk ?in|walkin|direct)$/, 'manual'],
+];
+
+function importSourceFor(text) {
+  const raw = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if (!raw) return { source: 'excel_import', source_subtype: null };
+  const key = raw.toLowerCase().replace(/[_-]+/g, ' ');
+  for (const [re, code] of KNOWN_IMPORT_SOURCES) {
+    if (re.test(key)) return { source: code, source_subtype: 'import' };
+  }
+  return { source: 'excel_import', source_subtype: raw.slice(0, 60) };
+}
+
+module.exports = { parseDate, buildRow, validateRow, DATE_FIELDS, ENUM_FIELDS, importSourceFor };

@@ -62,3 +62,18 @@ test('validateRow — Name is required', () => {
   assert.equal(apply.validateRow({ phone: '999' }).ok, false);
   assert.equal(apply.validateRow({ name: '   ' }).ok, false);
 });
+
+// 21-Dec-2026 — the file's "Source" column becomes the lead's source instead of being dropped.
+test('importSourceFor: known names map to the app\'s sources, anything else is kept as written', () => {
+  assert.deepEqual(apply.importSourceFor('Facebook'), { source: 'fb_lead_ads', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('  fb ads '), { source: 'fb_lead_ads', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('Instagram'), { source: 'instagram_dm', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('Website'), { source: 'web_form', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('WhatsApp'), { source: 'whatsapp_inbound', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('walk-in'), { source: 'manual', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('Referral'), { source: 'referral', source_subtype: 'import' });
+  assert.deepEqual(apply.importSourceFor('Exhibition  Ludhiana'), { source: 'excel_import', source_subtype: 'Exhibition Ludhiana' });
+  assert.deepEqual(apply.importSourceFor(''), { source: 'excel_import', source_subtype: null });
+  assert.deepEqual(apply.importSourceFor(undefined), { source: 'excel_import', source_subtype: null });
+  assert.equal(apply.importSourceFor('x'.repeat(200)).source_subtype.length, 60);
+});
