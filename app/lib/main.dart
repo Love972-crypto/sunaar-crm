@@ -59,6 +59,7 @@ import 'services/webhook_api.dart';
 import 'services/audit_log_api.dart';
 import 'services/parental_consent_api.dart';
 import 'services/incentive_api.dart';
+import 'services/crm_performance_api.dart';
 import 'services/source_performance_api.dart';
 import 'services/funnel_api.dart';
 import 'services/agent_productivity_api.dart';
@@ -428,6 +429,9 @@ class _AnvatrixAppState extends State<AnvatrixApp> {
         Provider<IncentiveApi>(
           create: (ctx) => IncentiveApi(ctx.read<ApiClient>()),
         ), // 20-Dec-2026 — CRM incentive
+        Provider<CrmPerformanceApi>(
+          create: (ctx) => CrmPerformanceApi(ctx.read<ApiClient>()),
+        ), // 21-Dec-2026 — leaderboard, daily report, per-CRM dashboard
         Provider<FunnelApi>(
           create: (ctx) => FunnelApi(ctx.read<ApiClient>()),
         ), // Day 171 — funnel report

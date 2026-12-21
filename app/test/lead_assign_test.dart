@@ -80,6 +80,7 @@ class _FakeCustomerApi extends CustomerApi {
     String? name,
     String? phone,
     String? email,
+    String? callState,
     String? city,
     String? sort,
     DateTime? createdFrom,
@@ -105,6 +106,7 @@ class _FakeCustomerApi extends CustomerApi {
     String? name,
     String? phone,
     String? email,
+    String? callState,
   }) async => const {};
 }
 

@@ -96,6 +96,8 @@ class _FakeCustomerApi extends CustomerApi {
   DateTime? lastCreatedTo;
   String? lastSource;
   String? lastSort;
+  String? lastCallState;
+  String? countsCallState;
 
   @override
   Future<CustomerPage> listInbox({
@@ -105,6 +107,7 @@ class _FakeCustomerApi extends CustomerApi {
     String? name,
     String? phone,
     String? email,
+    String? callState,
     String? city,
     String? sort,
     DateTime? createdFrom,
@@ -121,6 +124,7 @@ class _FakeCustomerApi extends CustomerApi {
     lastCreatedTo = createdTo;
     lastSource = source;
     lastSort = sort;
+    lastCallState = callState;
     return CustomerPage(
       items: items,
       page: page,
@@ -148,9 +152,11 @@ class _FakeCustomerApi extends CustomerApi {
     String? name,
     String? phone,
     String? email,
+    String? callState,
   }) async {
     countsSearch = search;
     countsCity = city;
+    countsCallState = callState;
     return stageCounts;
   }
 }
@@ -634,6 +640,7 @@ void main() {
     _FakeCustomerApi api,
     AppState appState, {
     double textScale = 1.0,
+    LeadInboxPage page = const LeadInboxPage(),
   }) async {
     await tester.pumpWidget(
       MultiProvider(
@@ -665,7 +672,7 @@ void main() {
             ).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: const LeadInboxPage(),
+          home: page,
         ),
       ),
     );
@@ -674,6 +681,84 @@ void main() {
       await tester.pump(const Duration(milliseconds: 80));
     }
   }
+
+  // 21-Dec-2026 (owner request): a CRM dashboard's "never called" / "not picked" number links
+  // here. The page must show exactly those leads — every stage, that person's — say so, and
+  // let the owner drop the filter.
+  for (final size in const [Size(1300, 900), Size(390, 844)]) {
+    testWidgets(
+      'a dashboard link opens the never-called leads of one person @ ${size.width.toInt()}px',
+      (tester) async {
+        await tester.binding.setSurfaceSize(size);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final appState = AppState();
+        final api = _FakeCustomerApi(ApiClient(appState));
+        await pumpInbox(
+          tester,
+          api,
+          appState,
+          page: const LeadInboxPage(
+            initialCallState: 'never_called',
+            initialAssignedTo: 'agent-7',
+          ),
+        );
+
+        expect(api.lastCallState, 'never_called');
+        expect(api.lastAssignedTo, 'agent-7');
+        expect(
+          api.lastStage,
+          isNull,
+          reason: 'these leads span Lead and Opportunity',
+        );
+        expect(api.countsCallState, 'never_called');
+        final chip = find.byKey(const ValueKey('lead-call-state-chip'));
+        expect(chip, findsOneWidget);
+        expect(find.textContaining('Never called'), findsOneWidget);
+
+        // ✕ on the chip goes back to the plain list.
+        await tester.tap(
+          find.descendant(of: chip, matching: find.byTooltip('Show all leads')),
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 80));
+        }
+        expect(
+          find.byKey(const ValueKey('lead-call-state-chip')),
+          findsNothing,
+        );
+        expect(api.lastCallState, isNull);
+        expect(api.countsCallState, isNull);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('an unknown call_state in the address is ignored', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1300, 900));
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final appState = AppState();
+    final api = _FakeCustomerApi(ApiClient(appState));
+    await pumpInbox(
+      tester,
+      api,
+      appState,
+      page: const LeadInboxPage(
+        initialCallState: 'whatever',
+        initialAssignedTo: 'x',
+      ),
+    );
+    expect(api.lastCallState, isNull);
+    expect(api.lastStage, 'lead');
+    expect(api.lastAssignedTo, isNull);
+    expect(find.byKey(const ValueKey('lead-call-state-chip')), findsNothing);
+  });
 
   testWidgets('opens on the untouched bucket and shows every stage with its count', (
     tester,

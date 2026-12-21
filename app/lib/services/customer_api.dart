@@ -299,6 +299,9 @@ class CustomerApi {
     String? name,
     String? phone,
     String? email,
+    // 21-Dec-2026: 'never_called' | 'not_connected' — the open leads behind a CRM dashboard's
+    // "not connected" numbers.
+    String? callState,
     String? sort,
     int page = 1,
     int limit = 50,
@@ -316,6 +319,7 @@ class CustomerApi {
         if (name != null && name.trim().isNotEmpty) 'name': name.trim(),
         if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
         if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
+        'call_state': ?callState,
         if (sort != null && sort.isNotEmpty) 'sort': sort,
         'page': page,
         'limit': limit,
@@ -391,6 +395,7 @@ class CustomerApi {
     String? name,
     String? phone,
     String? email,
+    String? callState,
   }) async {
     final res = await _client.dio.get(
       '/v1/customers/stage-counts',
@@ -404,6 +409,7 @@ class CustomerApi {
         if (name != null && name.trim().isNotEmpty) 'name': name.trim(),
         if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
         if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
+        'call_state': ?callState,
       },
     );
     final data = res.data;

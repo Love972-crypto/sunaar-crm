@@ -36,6 +36,7 @@ import '../../widgets/brand_date_range_picker.dart';
 import '../../widgets/brand_loading_view.dart';
 import '../../widgets/document_upload_field.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/crm_performance_view.dart';
 import '../../widgets/employee_assets_panel.dart';
 import '../../widgets/form_section.dart';
 import 'app_shell.dart';
@@ -111,6 +112,9 @@ class _UserDetailPageState extends State<UserDetailPage> {
   // Leave stay visible to manager/self (§7). isScrollable handles >5 on mobile.
   static final List<_TabSpec> _allTabs = [
     _TabSpec('overview', 'Overview', (_) => true),
+    // 21-Dec-2026 (owner request): a CRM user's performance dashboard, right on their profile.
+    // Owner/admin only (the server refuses anyone else), and only for people who work leads.
+    _TabSpec('crm', 'CRM', (canWrite) => canWrite),
     _TabSpec('job', 'Job', (_) => true),
     _TabSpec('compensation', 'Compensation', (canWrite) => canWrite),
     _TabSpec('documents', 'Documents', (_) => true),
@@ -629,6 +633,7 @@ class _UserDetailPageState extends State<UserDetailPage> {
     final tabs = _allTabs
         .where((t) => t.canSee(canWrite))
         .where((t) => !hrHidden || !_hrTabKeys.contains(t.key))
+        .where((t) => t.key != 'crm' || u.isCrmUser)
         .toList();
     final initialIndex = _initialIndexFor(tabs);
     // `23:347` (Desktop `23:256`) and `28:753` (Mobile `28:727`) — the record
@@ -762,6 +767,20 @@ class _UserDetailPageState extends State<UserDetailPage> {
         return _scrollTab([
           _overviewTab(context, u),
         ], maxWidth: _fullRouteMaxWidth);
+      case 'crm':
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _fullRouteMaxWidth),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.employee360GutterX,
+                vertical: AppSpacing.lg,
+              ),
+              child: CrmPerformanceView(userId: u.id, showPerson: false),
+            ),
+          ),
+        );
       case 'job':
         return _scrollTab([_jobTab(context, u)]);
       case 'compensation':

@@ -9,6 +9,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show PlatformException;
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,6 +23,7 @@ import '../../models/call_log_entry.dart';
 import '../../models/call_report_summary.dart';
 import '../../services/call_audio_player.dart';
 import '../../services/call_log_api.dart';
+import '../../state/app_state.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_chip.dart';
 import '../../widgets/app_navigation_visual.dart';
@@ -1578,6 +1580,11 @@ class _CallReportPageState extends State<CallReportPage>
     );
   }
 
+  bool _canOpenCrmDashboard(BuildContext context) {
+    final role = context.read<AppState>().currentUser?.role ?? '';
+    return role == 'super_admin' || role == 'admin';
+  }
+
   Widget _agentRow(AgentCallSummary a) {
     final colors = context.colors;
     final st = a.stats;
@@ -1588,7 +1595,10 @@ class _CallReportPageState extends State<CallReportPage>
         Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: null,
+            // 21-Dec-2026: owner/admin open that person's CRM dashboard from here.
+            onTap: _canOpenCrmDashboard(context)
+                ? () => context.go('/app/crm-performance/user/${a.agentId}')
+                : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,

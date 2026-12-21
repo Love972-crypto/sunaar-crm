@@ -1,6 +1,6 @@
 {
  "generatedFrom": "app/lib/core/router.dart + app/lib/pages/app/app_shell.dart",
- "routeCount": 128,
+ "routeCount": 130,
  "personas": [
   {
    "id": "anon",
@@ -53,18 +53,18 @@
  ],
  "reachablePerPersona": {
   "anon": 12,
-  "owner": 114,
-  "admin-crm": 124,
+  "owner": 116,
+  "admin-crm": 126,
   "admin-hr": 79,
-  "manager-crm": 71,
+  "manager-crm": 73,
   "manager-hr": 52,
-  "user-crm": 41,
+  "user-crm": 43,
   "user-hr": 27
  },
  "rows": [
   {
    "path": "/splash",
-   "line": 907,
+   "line": 909,
    "pages": [
     "SplashPage"
    ],
@@ -101,7 +101,7 @@
   },
   {
    "path": "/",
-   "line": 908,
+   "line": 910,
    "pages": [
     "LandingPage"
    ],
@@ -134,7 +134,7 @@
   },
   {
    "path": "/login",
-   "line": 909,
+   "line": 911,
    "pages": [
     "LoginPage"
    ],
@@ -174,7 +174,7 @@
   },
   {
    "path": "/signup",
-   "line": 914,
+   "line": 916,
    "pages": [],
    "aliasOnly": true,
    "activeNav": null,
@@ -209,7 +209,7 @@
   },
   {
    "path": "/signup/wizard",
-   "line": 915,
+   "line": 917,
    "pages": [
     "SignupWizardPage"
    ],
@@ -248,7 +248,7 @@
   },
   {
    "path": "/privacy",
-   "line": 919,
+   "line": 921,
    "pages": [
     "PrivacyPage"
    ],
@@ -281,7 +281,7 @@
   },
   {
    "path": "/terms",
-   "line": 923,
+   "line": 925,
    "pages": [
     "TermsPage"
    ],
@@ -314,7 +314,7 @@
   },
   {
    "path": "/security",
-   "line": 924,
+   "line": 926,
    "pages": [
     "SecurityPage"
    ],
@@ -347,7 +347,7 @@
   },
   {
    "path": "/dpa",
-   "line": 928,
+   "line": 930,
    "pages": [
     "DpaPage"
    ],
@@ -380,7 +380,7 @@
   },
   {
    "path": "/grievance",
-   "line": 929,
+   "line": 931,
    "pages": [
     "GrievancePage"
    ],
@@ -413,7 +413,7 @@
   },
   {
    "path": "/app/legal/privacy",
-   "line": 933,
+   "line": 935,
    "pages": [
     "PrivacyPage"
    ],
@@ -446,7 +446,7 @@
   },
   {
    "path": "/app/legal/terms",
-   "line": 942,
+   "line": 944,
    "pages": [
     "TermsPage"
    ],
@@ -479,7 +479,7 @@
   },
   {
    "path": "/app/legal/security",
-   "line": 951,
+   "line": 953,
    "pages": [
     "SecurityPage"
    ],
@@ -512,7 +512,7 @@
   },
   {
    "path": "/app/legal/dpa",
-   "line": 960,
+   "line": 962,
    "pages": [
     "DpaPage"
    ],
@@ -545,7 +545,7 @@
   },
   {
    "path": "/app/legal/grievance",
-   "line": 969,
+   "line": 971,
    "pages": [
     "GrievancePage"
    ],
@@ -578,7 +578,7 @@
   },
   {
    "path": "/app",
-   "line": 978,
+   "line": 983,
    "pages": [
     "LeadInboxPage"
    ],
@@ -615,7 +615,7 @@
   },
   {
    "path": "/app/onboarding",
-   "line": 982,
+   "line": 998,
    "pages": [
     "OnboardingTourPage"
    ],
@@ -654,7 +654,7 @@
   },
   {
    "path": "/app/attendance",
-   "line": 986,
+   "line": 1002,
    "pages": [
     "PunchInOutPage"
    ],
@@ -693,7 +693,7 @@
   },
   {
    "path": "/app/attendance/history",
-   "line": 990,
+   "line": 1006,
    "pages": [
     "MyAttendancePage"
    ],
@@ -730,7 +730,7 @@
   },
   {
    "path": "/app/attendance/register",
-   "line": 997,
+   "line": 1013,
    "pages": [
     "AttendanceRegisterPage"
    ],
@@ -770,7 +770,7 @@
   },
   {
    "path": "/app/attendance/permissions",
-   "line": 1004,
+   "line": 1020,
    "pages": [
     "AttendancePermissionsPage"
    ],
@@ -810,7 +810,7 @@
   },
   {
    "path": "/app/attendance/corrections",
-   "line": 1010,
+   "line": 1026,
    "pages": [
     "MyCorrectionsHistoryPage"
    ],
@@ -849,7 +849,7 @@
   },
   {
    "path": "/app/attendance/corrections/queue",
-   "line": 1014,
+   "line": 1030,
    "pages": [
     "PendingCorrectionsQueuePage"
    ],
@@ -888,7 +888,7 @@
   },
   {
    "path": "/app/attendance/corrections/:id",
-   "line": 1021,
+   "line": 1037,
    "pages": [
     "CorrectionDetailPage"
    ],
@@ -926,7 +926,7 @@
   },
   {
    "path": "/app/leave",
-   "line": 1029,
+   "line": 1045,
    "pages": [],
    "aliasOnly": true,
    "activeNav": null,
@@ -961,7 +961,7 @@
   },
   {
    "path": "/app/leave/balance",
-   "line": 1038,
+   "line": 1054,
    "pages": [
     "LeaveBalancePage"
    ],
@@ -1000,7 +1000,7 @@
   },
   {
    "path": "/app/leave/history",
-   "line": 1042,
+   "line": 1058,
    "pages": [
     "LeaveHistoryPage"
    ],
@@ -1039,7 +1039,7 @@
   },
   {
    "path": "/app/leave/queue",
-   "line": 1046,
+   "line": 1062,
    "pages": [
     "LeaveApprovalPage"
    ],
@@ -1078,7 +1078,7 @@
   },
   {
    "path": "/app/leave/balance-summary",
-   "line": 1050,
+   "line": 1066,
    "pages": [
     "LeaveBalanceSummaryPage"
    ],
@@ -1116,7 +1116,7 @@
   },
   {
    "path": "/app/leave/:id",
-   "line": 1054,
+   "line": 1070,
    "pages": [
     "LeaveDetailPage"
    ],
@@ -1154,7 +1154,7 @@
   },
   {
    "path": "/app/holidays",
-   "line": 1059,
+   "line": 1075,
    "pages": [
     "HolidayCalendarPage"
    ],
@@ -1194,7 +1194,7 @@
   },
   {
    "path": "/app/my-payslips",
-   "line": 1065,
+   "line": 1081,
    "pages": [
     "MyPayslipsPage"
    ],
@@ -1233,7 +1233,7 @@
   },
   {
    "path": "/app/dashboard",
-   "line": 1069,
+   "line": 1085,
    "pages": [
     "DashboardPage"
    ],
@@ -1272,7 +1272,7 @@
   },
   {
    "path": "/app/org",
-   "line": 1076,
+   "line": 1092,
    "pages": [
     "OrgOverviewPage"
    ],
@@ -1309,7 +1309,7 @@
   },
   {
    "path": "/app/hr-policy",
-   "line": 1081,
+   "line": 1097,
    "pages": [
     "HrPolicyPage"
    ],
@@ -1347,7 +1347,7 @@
   },
   {
    "path": "/app/movement/my",
-   "line": 1089,
+   "line": 1105,
    "pages": [
     "MyMovementPage"
    ],
@@ -1386,7 +1386,7 @@
   },
   {
    "path": "/app/movement/queue",
-   "line": 1093,
+   "line": 1109,
    "pages": [
     "MovementQueuePage"
    ],
@@ -1426,7 +1426,7 @@
   },
   {
    "path": "/app/movement/live",
-   "line": 1097,
+   "line": 1113,
    "pages": [
     "MovementLivePage"
    ],
@@ -1466,7 +1466,7 @@
   },
   {
    "path": "/app/movement/history",
-   "line": 1101,
+   "line": 1117,
    "pages": [
     "MovementHistoryPage"
    ],
@@ -1506,7 +1506,7 @@
   },
   {
    "path": "/app/movement/settings",
-   "line": 1105,
+   "line": 1121,
    "pages": [
     "MovementSettingsPage"
    ],
@@ -1545,7 +1545,7 @@
   },
   {
    "path": "/app/movement/:id",
-   "line": 1109,
+   "line": 1125,
    "pages": [
     "MovementDetailPage"
    ],
@@ -1584,7 +1584,7 @@
   },
   {
    "path": "/app/leave-types",
-   "line": 1115,
+   "line": 1131,
    "pages": [
     "LeaveTypesPage"
    ],
@@ -1623,7 +1623,7 @@
   },
   {
    "path": "/app/pipeline",
-   "line": 1119,
+   "line": 1135,
    "pages": [
     "PipelinePage"
    ],
@@ -1662,7 +1662,7 @@
   },
   {
    "path": "/app/tasks",
-   "line": 1123,
+   "line": 1139,
    "pages": [
     "TasksPage"
    ],
@@ -1701,7 +1701,7 @@
   },
   {
    "path": "/app/calls",
-   "line": 1127,
+   "line": 1143,
    "pages": [
     "CallLogsPage"
    ],
@@ -1743,7 +1743,7 @@
   },
   {
    "path": "/app/calls/sync-health",
-   "line": 1131,
+   "line": 1147,
    "pages": [
     "SyncHealthPage"
    ],
@@ -1782,7 +1782,7 @@
   },
   {
    "path": "/app/calls/coaching-queue",
-   "line": 1136,
+   "line": 1152,
    "pages": [
     "CoachingQueuePage"
    ],
@@ -1821,7 +1821,7 @@
   },
   {
    "path": "/app/calls/report",
-   "line": 1140,
+   "line": 1156,
    "pages": [
     "CallReportPage"
    ],
@@ -1858,7 +1858,7 @@
   },
   {
    "path": "/app/reports/source-performance",
-   "line": 1144,
+   "line": 1160,
    "pages": [
     "SourcePerformancePage"
    ],
@@ -1899,7 +1899,7 @@
   },
   {
    "path": "/app/incentives",
-   "line": 1149,
+   "line": 1165,
    "pages": [
     "IncentivesPage"
    ],
@@ -1935,8 +1935,88 @@
    }
   },
   {
+   "path": "/app/crm-performance",
+   "line": 1172,
+   "pages": [
+    "CrmPerformancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": "crm-performance",
+   "apis": [
+    "crm_performance_api"
+   ],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
+   "path": "/app/crm-performance/user/:id",
+   "line": 1176,
+   "pages": [
+    "CrmUserPerformancePage"
+   ],
+   "aliasOnly": false,
+   "activeNav": null,
+   "title": null,
+   "family": "Input flow",
+   "navId": null,
+   "apis": [],
+   "states": [
+    "loading",
+    "skeleton",
+    "empty",
+    "error",
+    "offline",
+    "timeout",
+    "permission-denied",
+    "success",
+    "invalid",
+    "partial",
+    "submitting",
+    "retry",
+    "unsaved-changes",
+    "keyboard-open"
+   ],
+   "access": {
+    "anon": "-> /login",
+    "owner": "YES",
+    "admin-crm": "YES",
+    "admin-hr": "-> /app/attendance",
+    "manager-crm": "YES",
+    "manager-hr": "-> /app/attendance",
+    "user-crm": "YES",
+    "user-hr": "-> /app/attendance"
+   }
+  },
+  {
    "path": "/app/reports/funnel",
-   "line": 1154,
+   "line": 1184,
    "pages": [
     "FunnelReportPage"
    ],
@@ -1973,7 +2053,7 @@
   },
   {
    "path": "/app/reports/crm",
-   "line": 1160,
+   "line": 1190,
    "pages": [
     "CrmReportsPage"
    ],
@@ -2008,7 +2088,7 @@
   },
   {
    "path": "/app/crm-settings",
-   "line": 1164,
+   "line": 1194,
    "pages": [
     "CrmSettingsPage"
    ],
@@ -2044,7 +2124,7 @@
   },
   {
    "path": "/app/reports/embed",
-   "line": 1170,
+   "line": 1200,
    "pages": [
     "EmbedManagerPage"
    ],
@@ -2081,7 +2161,7 @@
   },
   {
    "path": "/embed/:token",
-   "line": 1174,
+   "line": 1204,
    "pages": [
     "EmbedViewPage"
    ],
@@ -2118,7 +2198,7 @@
   },
   {
    "path": "/sso/callback",
-   "line": 1180,
+   "line": 1210,
    "pages": [
     "SsoCallbackPage"
    ],
@@ -2157,7 +2237,7 @@
   },
   {
    "path": "/app/reports/agent-productivity",
-   "line": 1187,
+   "line": 1217,
    "pages": [
     "AgentProductivityReportPage"
    ],
@@ -2194,7 +2274,7 @@
   },
   {
    "path": "/app/reports/sla-breach",
-   "line": 1192,
+   "line": 1222,
    "pages": [
     "SlaBreachReportPage"
    ],
@@ -2231,7 +2311,7 @@
   },
   {
    "path": "/app/reports/schedules",
-   "line": 1197,
+   "line": 1227,
    "pages": [
     "ReportSchedulesPage"
    ],
@@ -2269,7 +2349,7 @@
   },
   {
    "path": "/app/reports/custom",
-   "line": 1202,
+   "line": 1232,
    "pages": [
     "CustomReportsPage"
    ],
@@ -2306,7 +2386,7 @@
   },
   {
    "path": "/app/reports/daily-punch",
-   "line": 1210,
+   "line": 1240,
    "pages": [
     "DailyPunchReportPage"
    ],
@@ -2343,7 +2423,7 @@
   },
   {
    "path": "/app/reports/working-hours",
-   "line": 1214,
+   "line": 1244,
    "pages": [
     "WorkingHoursReportPage"
    ],
@@ -2380,7 +2460,7 @@
   },
   {
    "path": "/app/reports/leave-taken",
-   "line": 1218,
+   "line": 1248,
    "pages": [
     "LeaveTakenReportPage"
    ],
@@ -2417,7 +2497,7 @@
   },
   {
    "path": "/app/reports/corrections",
-   "line": 1222,
+   "line": 1252,
    "pages": [
     "CorrectionReportPage"
    ],
@@ -2454,7 +2534,7 @@
   },
   {
    "path": "/app/reports/overtime",
-   "line": 1226,
+   "line": 1256,
    "pages": [
     "OvertimeReportPage"
    ],
@@ -2491,7 +2571,7 @@
   },
   {
    "path": "/app/reports",
-   "line": 1233,
+   "line": 1263,
    "pages": [
     "ReportsPage"
    ],
@@ -2526,7 +2606,7 @@
   },
   {
    "path": "/app/whatsapp-broadcasts",
-   "line": 1237,
+   "line": 1267,
    "pages": [
     "WhatsAppBroadcastPage"
    ],
@@ -2562,7 +2642,7 @@
   },
   {
    "path": "/app/integrations",
-   "line": 1241,
+   "line": 1271,
    "pages": [
     "IntegrationsPage"
    ],
@@ -2598,7 +2678,7 @@
   },
   {
    "path": "/app/settings",
-   "line": 1245,
+   "line": 1275,
    "pages": [
     "SettingsPage"
    ],
@@ -2638,7 +2718,7 @@
   },
   {
    "path": "/app/settings/custom-fields",
-   "line": 1250,
+   "line": 1280,
    "pages": [
     "CustomFieldsPage"
    ],
@@ -2676,7 +2756,7 @@
   },
   {
    "path": "/app/settings/ai-agents",
-   "line": 1254,
+   "line": 1284,
    "pages": [
     "AiAgentsPage"
    ],
@@ -2715,7 +2795,7 @@
   },
   {
    "path": "/app/settings/security",
-   "line": 1258,
+   "line": 1288,
    "pages": [
     "SecuritySettingsPage"
    ],
@@ -2753,7 +2833,7 @@
   },
   {
    "path": "/app/settings/sso",
-   "line": 1262,
+   "line": 1292,
    "pages": [
     "SsoConfigPage"
    ],
@@ -2791,7 +2871,7 @@
   },
   {
    "path": "/app/settings/email-suppression",
-   "line": 1266,
+   "line": 1296,
    "pages": [
     "EmailSuppressionPage"
    ],
@@ -2830,7 +2910,7 @@
   },
   {
    "path": "/app/settings/whatsapp-templates",
-   "line": 1270,
+   "line": 1300,
    "pages": [
     "TemplateManagementPage"
    ],
@@ -2868,7 +2948,7 @@
   },
   {
    "path": "/app/settings/whatsapp-templates/new",
-   "line": 1274,
+   "line": 1304,
    "pages": [
     "SubmitTemplatePage"
    ],
@@ -2912,7 +2992,7 @@
   },
   {
    "path": "/app/settings/automations",
-   "line": 1281,
+   "line": 1311,
    "pages": [
     "WorkflowBuilderPage"
    ],
@@ -2950,7 +3030,7 @@
   },
   {
    "path": "/app/settings/automations/new",
-   "line": 1285,
+   "line": 1315,
    "pages": [
     "AutomationFormPage"
    ],
@@ -2989,7 +3069,7 @@
   },
   {
    "path": "/app/settings/automations/runs",
-   "line": 1297,
+   "line": 1327,
    "pages": [
     "AutomationRunsPage"
    ],
@@ -3027,7 +3107,7 @@
   },
   {
    "path": "/app/settings/automations/:id/edit",
-   "line": 1301,
+   "line": 1331,
    "pages": [
     "AutomationFormPage"
    ],
@@ -3066,7 +3146,7 @@
   },
   {
    "path": "/app/settings/whatsapp-connect",
-   "line": 1308,
+   "line": 1338,
    "pages": [
     "WhatsAppConnectPage"
    ],
@@ -3102,7 +3182,7 @@
   },
   {
    "path": "/app/settings/webhooks",
-   "line": 1314,
+   "line": 1344,
    "pages": [
     "WebhookSubscriptionsPage"
    ],
@@ -3140,7 +3220,7 @@
   },
   {
    "path": "/app/settings/webhook-deliveries",
-   "line": 1318,
+   "line": 1348,
    "pages": [
     "WebhookDeliveriesPage"
    ],
@@ -3179,7 +3259,7 @@
   },
   {
    "path": "/app/settings/audit-log",
-   "line": 1325,
+   "line": 1355,
    "pages": [
     "AuditLogPage"
    ],
@@ -3218,7 +3298,7 @@
   },
   {
    "path": "/app/settings/dpdp",
-   "line": 1340,
+   "line": 1370,
    "pages": [
     "DpdpDsrPage"
    ],
@@ -3256,7 +3336,7 @@
   },
   {
    "path": "/app/settings/data-export",
-   "line": 1344,
+   "line": 1374,
    "pages": [
     "DataExportPage"
    ],
@@ -3294,7 +3374,7 @@
   },
   {
    "path": "/app/social/facebook-connect",
-   "line": 1348,
+   "line": 1378,
    "pages": [
     "FacebookConnectPage"
    ],
@@ -3332,7 +3412,7 @@
   },
   {
    "path": "/app/social/instagram-connect",
-   "line": 1355,
+   "line": 1385,
    "pages": [
     "FacebookConnectPage"
    ],
@@ -3370,7 +3450,7 @@
   },
   {
    "path": "/app/social/inbox",
-   "line": 1363,
+   "line": 1393,
    "pages": [
     "SocialInboxPage"
    ],
@@ -3410,7 +3490,7 @@
   },
   {
    "path": "/app/social/instagram-inbox",
-   "line": 1369,
+   "line": 1399,
    "pages": [],
    "aliasOnly": true,
    "activeNav": null,
@@ -3445,7 +3525,7 @@
   },
   {
    "path": "/app/social/google-sheets-connect",
-   "line": 1373,
+   "line": 1403,
    "pages": [
     "GoogleSheetsConnectPage"
    ],
@@ -3483,7 +3563,7 @@
   },
   {
    "path": "/app/website-forms",
-   "line": 1377,
+   "line": 1407,
    "pages": [
     "WebsiteFormsPage"
    ],
@@ -3524,7 +3604,7 @@
   },
   {
    "path": "/app/lead-webhooks",
-   "line": 1381,
+   "line": 1411,
    "pages": [
     "LeadWebhooksPage"
    ],
@@ -3562,7 +3642,7 @@
   },
   {
    "path": "/app/webhooks",
-   "line": 1385,
+   "line": 1415,
    "pages": [
     "WebhooksPage"
    ],
@@ -3598,7 +3678,7 @@
   },
   {
    "path": "/app/settings/whatsapp-broadcasts",
-   "line": 1391,
+   "line": 1421,
    "pages": [],
    "aliasOnly": true,
    "activeNav": null,
@@ -3632,7 +3712,7 @@
   },
   {
    "path": "/app/billing",
-   "line": 1395,
+   "line": 1425,
    "pages": [
     "BillingPage"
    ],
@@ -3670,7 +3750,7 @@
   },
   {
    "path": "/app/billing/wa-usage",
-   "line": 1399,
+   "line": 1429,
    "pages": [
     "WaUsagePage"
    ],
@@ -3707,7 +3787,7 @@
   },
   {
    "path": "/app/billing/usage",
-   "line": 1404,
+   "line": 1434,
    "pages": [
     "UsagePage"
    ],
@@ -3745,7 +3825,7 @@
   },
   {
    "path": "/app/branches",
-   "line": 1409,
+   "line": 1439,
    "pages": [
     "BranchesPage"
    ],
@@ -3784,7 +3864,7 @@
   },
   {
    "path": "/app/branches/new",
-   "line": 1413,
+   "line": 1443,
    "pages": [
     "BranchFormPage"
    ],
@@ -3827,7 +3907,7 @@
   },
   {
    "path": "/app/assets",
-   "line": 1417,
+   "line": 1447,
    "pages": [
     "AssetManagementPage"
    ],
@@ -3866,7 +3946,7 @@
   },
   {
    "path": "/app/my-assets",
-   "line": 1427,
+   "line": 1457,
    "pages": [
     "MyAssetsPage"
    ],
@@ -3905,7 +3985,7 @@
   },
   {
    "path": "/app/branches/:id/edit",
-   "line": 1435,
+   "line": 1465,
    "pages": [
     "BranchFormPage"
    ],
@@ -3948,7 +4028,7 @@
   },
   {
    "path": "/app/branches/:id",
-   "line": 1442,
+   "line": 1472,
    "pages": [
     "BranchDetailPage"
    ],
@@ -3986,7 +4066,7 @@
   },
   {
    "path": "/app/users",
-   "line": 1447,
+   "line": 1477,
    "pages": [
     "UsersPage"
    ],
@@ -4025,7 +4105,7 @@
   },
   {
    "path": "/app/users/new",
-   "line": 1451,
+   "line": 1481,
    "pages": [
     "UserFormPage"
    ],
@@ -4071,7 +4151,7 @@
   },
   {
    "path": "/app/users/import",
-   "line": 1455,
+   "line": 1485,
    "pages": [
     "EmployeeImportPage"
    ],
@@ -4112,7 +4192,7 @@
   },
   {
    "path": "/app/users/:id",
-   "line": 1459,
+   "line": 1489,
    "pages": [
     "UserDetailPage"
    ],
@@ -4154,7 +4234,7 @@
   },
   {
    "path": "/app/departments",
-   "line": 1464,
+   "line": 1494,
    "pages": [
     "DepartmentsPage"
    ],
@@ -4194,7 +4274,7 @@
   },
   {
    "path": "/app/departments/new",
-   "line": 1472,
+   "line": 1502,
    "pages": [
     "DepartmentsPage"
    ],
@@ -4236,7 +4316,7 @@
   },
   {
    "path": "/app/designations",
-   "line": 1476,
+   "line": 1506,
    "pages": [
     "DesignationsPage"
    ],
@@ -4276,7 +4356,7 @@
   },
   {
    "path": "/app/designations/new",
-   "line": 1480,
+   "line": 1510,
    "pages": [
     "DesignationsPage"
    ],
@@ -4318,7 +4398,7 @@
   },
   {
    "path": "/app/shifts",
-   "line": 1484,
+   "line": 1514,
    "pages": [
     "ShiftsPage"
    ],
@@ -4357,7 +4437,7 @@
   },
   {
    "path": "/app/shifts/new",
-   "line": 1488,
+   "line": 1518,
    "pages": [
     "ShiftFormPage"
    ],
@@ -4398,7 +4478,7 @@
   },
   {
    "path": "/app/payroll/finalized",
-   "line": 1496,
+   "line": 1526,
    "pages": [
     "FinalizedPayrollPage"
    ],
@@ -4437,7 +4517,7 @@
   },
   {
    "path": "/app/payroll",
-   "line": 1500,
+   "line": 1530,
    "pages": [
     "PayrollOverviewPage",
     "ProcessPayrollPage"
@@ -4481,7 +4561,7 @@
   },
   {
    "path": "/app/payroll-groups",
-   "line": 1511,
+   "line": 1541,
    "pages": [
     "PayrollGroupsPage"
    ],
@@ -4522,7 +4602,7 @@
   },
   {
    "path": "/app/loan-advance",
-   "line": 1517,
+   "line": 1547,
    "pages": [
     "LoanAdvancePage"
    ],
@@ -4562,7 +4642,7 @@
   },
   {
    "path": "/app/arrears",
-   "line": 1523,
+   "line": 1553,
    "pages": [
     "ArrearsPage"
    ],
@@ -4602,7 +4682,7 @@
   },
   {
    "path": "/app/fnf",
-   "line": 1531,
+   "line": 1561,
    "pages": [
     "FnfSettlementPage"
    ],
@@ -4642,7 +4722,7 @@
   },
   {
    "path": "/app/import",
-   "line": 1537,
+   "line": 1567,
    "pages": [
     "ImportWizardPage"
    ],
@@ -4683,7 +4763,7 @@
   },
   {
    "path": "/app/import/consent",
-   "line": 1545,
+   "line": 1575,
    "pages": [
     "ConsentImportPage"
    ],
@@ -4724,7 +4804,7 @@
   },
   {
    "path": "/app/imports",
-   "line": 1550,
+   "line": 1580,
    "pages": [
     "ImportHistoryPage"
    ],
@@ -4763,7 +4843,7 @@
   },
   {
    "path": "/app/leads/new",
-   "line": 1565,
+   "line": 1595,
    "pages": [
     "LeadFormPage"
    ],
@@ -4804,7 +4884,7 @@
   },
   {
    "path": "/app/leads/:id/edit",
-   "line": 1569,
+   "line": 1599,
    "pages": [
     "LeadFormPage"
    ],
@@ -4845,7 +4925,7 @@
   },
   {
    "path": "/app/leads/:id/conversation",
-   "line": 1578,
+   "line": 1608,
    "pages": [
     "ConversationPage"
    ],
@@ -4885,7 +4965,7 @@
   },
   {
    "path": "/app/leads/:id/consent",
-   "line": 1590,
+   "line": 1620,
    "pages": [
     "ConsentManagerPage"
    ],
@@ -4924,7 +5004,7 @@
   },
   {
    "path": "/app/leads/:id",
-   "line": 1597,
+   "line": 1627,
    "pages": [
     "CustomerDetailPage"
    ],

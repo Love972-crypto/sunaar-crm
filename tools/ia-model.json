@@ -490,6 +490,18 @@
    ]
   },
   {
+   "id": "sales-performance",
+   "zone": "insight",
+   "label": "Performance",
+   "goal": "See who is working their leads and which leads nobody has connected: monthly leaderboard, daily report, one CRM user's dashboard.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/crm-performance",
+   "routes": [
+    "/app/crm-performance",
+    "/app/crm-performance/user/:id"
+   ]
+  },
+  {
    "id": "report-builder",
    "zone": "insight",
    "label": "Custom reports",

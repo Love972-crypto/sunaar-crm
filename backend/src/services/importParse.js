@@ -44,6 +44,8 @@ const ALIASES = {
   dob: ['dob', 'date of birth', 'birth date', 'birthdate', 'birthday'],
   doa: ['doa', 'anniversary', 'date of anniversary', 'anniversary date'],
   gender: ['gender', 'sex'],
+  // 21-Dec-2026: the downloadable lead template has a Tags column — map it without a manual step.
+  tags: ['tags', 'tag', 'labels', 'label'],
 };
 
 // ── encoding ─────────────────────────────────────────────────────────────────

@@ -1389,6 +1389,17 @@ class _NavList extends StatefulWidget {
         allowedRoles: {'super_admin', 'admin', 'manager', 'user'},
         isCrmOnly: true,
       ),
+      // Performance (21-Dec-2026, owner request) — owner/admin: the team's monthly leaderboard
+      // and daily report, and each CRM user's dashboard (who is NOT connecting their leads).
+      // Everyone else opens the same item and sees only their own dashboard.
+      _NavDest(
+        'crm-performance',
+        'Performance',
+        Icons.leaderboard_outlined,
+        enabled: true,
+        allowedRoles: {'super_admin', 'admin', 'manager', 'user'},
+        isCrmOnly: true,
+      ),
       _NavDest(
         'social-inbox',
         'Social Inbox',
@@ -2076,6 +2087,7 @@ class _NavList extends StatefulWidget {
     'source-performance': '/app/reports/source-performance',
     'crm-reports': '/app/reports/crm',
     'incentives': '/app/incentives',
+    'crm-performance': '/app/crm-performance',
     'crm-settings': '/app/crm-settings',
     'integrations': '/app/integrations',
     'whatsapp-broadcasts': '/app/whatsapp-broadcasts',
@@ -2131,6 +2143,7 @@ class _NavList extends StatefulWidget {
     'source-performance': AppColors.accentLime,
     'crm-reports': AppColors.primary,
     'incentives': AppColors.success,
+    'crm-performance': AppColors.accentViolet,
     'crm-settings': AppColors.tertiary,
     // Organization — hub + sub-group headers.
     'org-overview': AppColors.accentViolet,
@@ -3164,6 +3177,7 @@ class _MobileBottomNav extends StatelessWidget {
         'tasks',
         'crm-reports',
         'incentives',
+        'crm-performance',
         'movement-live',
         'users',
         'branches',
@@ -3246,6 +3260,7 @@ class _MobileBottomNav extends StatelessWidget {
       'source-performance',
       'crm-reports',
       'incentives',
+      'crm-performance',
       'sync-health',
       'coaching-queue',
       'users',

@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, ValueKey;
 import 'package:go_router/go_router.dart';
 
 import 'home_route.dart';
@@ -54,6 +54,7 @@ import '../pages/app/my_payslips_page.dart';
 import '../pages/app/call_logs_page.dart';
 import '../pages/app/call_report_page.dart';
 import '../pages/app/incentives_page.dart';
+import '../pages/app/crm_performance_page.dart';
 import '../pages/app/source_performance_page.dart';
 import '../pages/app/funnel_report_page.dart';
 import '../pages/app/crm_reports_page.dart';
@@ -134,6 +135,7 @@ const _crmSurfaceRoots = <String>{
   '/app/calls',
   '/app/reports/source-performance',
   '/app/incentives',
+  '/app/crm-performance',
   '/app/reports/funnel',
   '/app/reports/crm',
   '/app/reports/embed',
@@ -975,7 +977,21 @@ GoRouter createAppRouter(AppState appState) {
           child: GrievancePage(),
         ),
       ),
-      GoRoute(path: '/app', builder: (context, state) => const LeadInboxPage()),
+      // `?call_state=never_called|not_connected&assigned_to=<user>` (21-Dec-2026) opens the inbox
+      // on the leads behind a CRM dashboard's "not connected" numbers. The key makes a different
+      // link a fresh page, so the filter always matches the address.
+      GoRoute(
+        path: '/app',
+        builder: (context, state) {
+          final callState = state.uri.queryParameters['call_state'];
+          final assignedTo = state.uri.queryParameters['assigned_to'];
+          return LeadInboxPage(
+            key: ValueKey('lead-inbox-${callState ?? ''}-${assignedTo ?? ''}'),
+            initialCallState: callState,
+            initialAssignedTo: assignedTo,
+          );
+        },
+      ),
       // First-run welcome tour (Day 40). Reached once via the wizard's post-provision
       // go('/app/onboarding'); falls under `atApp` so the guard already lets a logged-in
       // user through and bounces an unauthenticated deep-link to /login. No special guard.
@@ -1149,6 +1165,20 @@ GoRouter createAppRouter(AppState appState) {
       GoRoute(
         path: '/app/incentives',
         builder: (context, state) => const IncentivesPage(),
+      ),
+      // Team performance (21-Dec-2026, owner request) — open to every signed-in role: the
+      // owner/admin get the leaderboard and the daily report for the whole team, everyone else
+      // their own dashboard. The server decides (`scope`, and 403 on someone else's dashboard).
+      GoRoute(
+        path: '/app/crm-performance',
+        builder: (context, state) => const CrmPerformancePage(),
+      ),
+      GoRoute(
+        path: '/app/crm-performance/user/:id',
+        builder: (context, state) => CrmUserPerformancePage(
+          userId: state.pathParameters['id']!,
+          date: state.uri.queryParameters['date'],
+        ),
       ),
       // Funnel report (Day 171) — owner/admin (guarded above). Declared before the bare '/app/reports'.
       GoRoute(

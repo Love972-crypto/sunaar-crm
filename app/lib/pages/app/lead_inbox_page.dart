@@ -46,7 +46,16 @@ import 'sheets.dart';
 const Key leadInboxBodyKey = ValueKey<String>('lead-inbox-body');
 
 class LeadInboxPage extends StatefulWidget {
-  const LeadInboxPage({super.key});
+  const LeadInboxPage({
+    super.key,
+    this.initialCallState,
+    this.initialAssignedTo,
+  });
+
+  /// `never_called` | `not_connected` (21-Dec-2026): open the inbox on the leads behind a CRM
+  /// dashboard's "not connected" numbers — every stage, optionally one person's ([initialAssignedTo]).
+  final String? initialCallState;
+  final String? initialAssignedTo;
 
   @override
   State<LeadInboxPage> createState() => _LeadInboxPageState();
@@ -82,7 +91,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
   late final TabController _stageTab = TabController(
     length: _stageTabs.length,
     vsync: this,
-    initialIndex: _defaultStageTab,
+    initialIndex: _opensOnCallState ? 0 : _defaultStageTab,
   );
   Map<String, int> _stageCounts = const {};
   int _stageCountsSeq = 0;
@@ -119,6 +128,13 @@ class _LeadInboxPageState extends State<LeadInboxPage>
   String? _city;
   String? _source;
   String? _assignedTo;
+
+  /// `never_called` | `not_connected` — set only by a link from a CRM dashboard; cleared with the
+  /// banner's ✕ or "Clear filters".
+  String? _callState;
+  bool get _opensOnCallState =>
+      widget.initialCallState == 'never_called' ||
+      widget.initialCallState == 'not_connected';
   DateTimeRange? _createdRange;
   // Per-column identity funnels (desktop table headers; contains-match,
   // applied server-side). Compact widths cover the same fields via search.
@@ -182,6 +198,12 @@ class _LeadInboxPageState extends State<LeadInboxPage>
   @override
   void initState() {
     super.initState();
+    if (_opensOnCallState) {
+      // These leads sit in Lead AND Opportunity (a first call moves a lead on), so show All.
+      _callState = widget.initialCallState;
+      _stage = null;
+      _assignedTo = widget.initialAssignedTo;
+    }
     _scroll.addListener(_onScroll);
     _stageTab.addListener(_onStageTabChanged);
     startAutoRefresh(); // live updates: a new inbound lead shows up without a manual refresh
@@ -251,6 +273,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       _city != null ||
       _source != null ||
       _assignedTo != null ||
+      _callState != null ||
       _createdRange != null ||
       _fName != null ||
       _fPhone != null ||
@@ -370,6 +393,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
         name: _fName,
         phone: _fPhone,
         email: _fEmail,
+        callState: _callState,
         sort: _sort,
         page: nextPage,
         limit: _limit,
@@ -452,6 +476,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       name: _fName,
       phone: _fPhone,
       email: _fEmail,
+      callState: _callState,
       sort: _sort,
       page: page,
       limit: limit,
@@ -535,6 +560,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
         name: _fName,
         phone: _fPhone,
         email: _fEmail,
+        callState: _callState,
       );
       if (!mounted || seq != _stageCountsSeq) return;
       setState(() => _stageCounts = counts);
@@ -653,12 +679,34 @@ class _LeadInboxPageState extends State<LeadInboxPage>
       _city = null;
       _source = null;
       _assignedTo = null;
+      _callState = null;
       _createdRange = null;
       _fName = null;
       _fPhone = null;
       _fEmail = null;
     });
     _reloadCompactData();
+  }
+
+  /// Says which slice a CRM-dashboard link opened, with a way out of it.
+  Widget _callStateBanner() {
+    final never = _callState == 'never_called';
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: AppChip(
+        key: const ValueKey('lead-call-state-chip'),
+        label: never
+            ? 'Never called — open leads with no outgoing call'
+            : 'Called, not picked — open leads nobody answered',
+        icon: never ? Icons.phone_disabled_rounded : Icons.phone_missed_rounded,
+        deleteTooltip: 'Show all leads',
+        onDeleted: () {
+          setState(() => _callState = null);
+          _reloadCompactData();
+          _loadStageCounts();
+        },
+      ),
+    );
   }
 
   Future<void> _openAddLead() async {
@@ -1011,6 +1059,10 @@ class _LeadInboxPageState extends State<LeadInboxPage>
               onSelected: (int i) => setState(() => _stageTab.index = i),
             ),
           ),
+          if (_callState != null) ...[
+            SizedBox(height: _bodyGap),
+            _callStateBanner(),
+          ],
           if (_selecting && _canAssignLeads) ...[
             SizedBox(height: _bodyGap),
             _selectionBar(),
@@ -1162,6 +1214,7 @@ class _LeadInboxPageState extends State<LeadInboxPage>
         _stage,
         _source,
         _assignedTo,
+        _callState,
         _createdRange?.start,
         _createdRange?.end,
         _fName,

@@ -222,6 +222,21 @@ Understand your funnel, team, and sources with built-in reports.
 Export any report as **CSV** or **PDF**; schedule a report to email itself on a cadence. (Admin-tier.)
 ''',
   // ── Incentives (20-Dec-2026) ────────────────────────────────────────────────
+  // ── Performance (21-Dec-2026) ──────────────────────────────────────────
+  'crm-performance': '''
+# Performance
+
+Who is working their leads, and which leads nobody has connected yet.
+
+- **Connected** — the lead has at least one call that was picked up (talk time above zero).
+- **Never called** — an open lead with no outgoing call at all.
+- **Called, not picked** — the lead was dialled but nobody ever answered.
+- **First call / follow-up call** — a call to a lead for the first time, or to a lead that was already called on an earlier day.
+
+**Leaderboard** (owner and admin) ranks the CRM team for a month by the bills that counted for incentive, with calls, connected calls, talk time and follow-ups done. **Daily report** shows one day per person — new leads and how many were called, follow-ups due and done — and downloads as CSV. Tap a person to open their dashboard; from there **See never called** opens exactly those leads so they can be reassigned.
+
+A CRM user sees **My performance** — only their own dashboard.
+''',
   'incentives': '''
 # Incentives
 

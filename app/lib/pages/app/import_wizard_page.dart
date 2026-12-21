@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/responsive.dart';
+import '../../core/save_bytes.dart';
 import '../../core/snackbars.dart';
 import '../../core/theme.dart';
 import '../../models/import_preview.dart';
@@ -21,6 +23,14 @@ import '../../widgets/brand_loading_view.dart';
 import '../../widgets/lead_assign_sheet.dart';
 import '../../widgets/step_indicator.dart';
 import 'app_shell.dart';
+
+/// The downloadable lead import template (header + two example rows). The byte-order mark makes
+/// Excel open it as UTF-8.
+@visibleForTesting
+const String leadImportTemplateCsv =
+    '\uFEFFName,Phone,Email,City,State,Pincode,Source,Notes,Tags\r\n'
+    'Asha Rao (example - delete this row),9876543210,asha@example.com,Ludhiana,Punjab,141001,Facebook,Interested in a bridal set,bridal;gold\r\n'
+    'Rohit Verma (example - delete this row),9812345678,,Chandigarh,Punjab,,Exhibition,Asked for a call back in the evening,\r\n';
 
 /// The wizard's max-width cap — the 720px column the whole flow is centred in.
 /// Keyed as the REFERENCE for the rendered-gutter check: this page deliberately
@@ -620,8 +630,40 @@ class _ImportWizardPageState extends State<ImportWizardPage> {
             ),
           ],
         ),
+        const SizedBox(height: AppSpacing.lg),
+        // 21-Dec-2026 (owner request): a ready-made file, so nobody has to guess the columns.
+        Text(
+          'Not sure about the format? Download the template, fill one lead per row and upload it here. '
+          'Only Name is required; a 10-digit mobile number is enough for Phone.',
+          style: TextStyle(color: context.colors.textSecondary, fontSize: 12.5),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppButton(
+          key: const ValueKey('import-download-template'),
+          label: 'Download template',
+          icon: Icons.file_download_outlined,
+          variant: AppButtonVariant.secondary,
+          keepLabelOnMobile: true,
+          onPressed: _downloadTemplate,
+        ),
       ],
     );
+  }
+
+  /// The lead import template: every column the importer maps on its own, plus two example rows
+  /// (delete them before uploading). Kept in step with services/importParse.js ALIASES.
+  Future<void> _downloadTemplate() async {
+    try {
+      await saveBytes(
+        name: 'lead-import-template',
+        bytes: Uint8List.fromList(utf8.encode(leadImportTemplateCsv)),
+        ext: 'csv',
+        mime: 'text/csv',
+      );
+      if (mounted) AppSnack.success(context, 'Template downloaded.');
+    } catch (_) {
+      if (mounted) AppSnack.error(context, 'Could not download the template.');
+    }
   }
 
   // Step 1 — encoding ------------------------------------------------------------
