@@ -451,16 +451,18 @@ class _LeaderboardTabState extends State<_LeaderboardTab> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${r.calls} calls · ${r.connectedCalls} connected · '
+                    '${perfCount(r.calls, 'call')} · ${r.connectedCalls} connected · '
                     '${formatDurationHms(r.talkSeconds)} talk · '
-                    '${r.followupsDone} follow-ups done',
+                    '${perfCount(r.followupsDone, 'follow-up')} done',
                     style: TextStyle(color: colors.textTertiary, fontSize: 12),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    r.unconnected == 0
-                        ? '${r.openLeads} open leads · all connected'
-                        : '${r.openLeads} open leads · ${r.unconnected} not connected '
+                    r.openLeads == 0
+                        ? 'No open leads'
+                        : r.unconnected == 0
+                        ? '${perfCount(r.openLeads, 'open lead')} · all connected'
+                        : '${perfCount(r.openLeads, 'open lead')} · ${r.unconnected} not connected '
                               '(${r.neverCalled} never called, ${r.notConnected} not picked)',
                     style: TextStyle(
                       color: r.unconnected == 0
@@ -759,9 +761,10 @@ class _DailyTabState extends State<_DailyTab> {
               style: small,
             ),
             Text(
-              '${r.calls} calls · ${r.connectedCalls} connected · '
+              '${perfCount(r.calls, 'call')} · ${r.connectedCalls} connected · '
               '${formatDurationHms(r.talkSeconds)} talk · '
-              '${r.firstCallLeads} first calls · ${r.followupCalls} follow-up calls',
+              '${perfCount(r.firstCallLeads, 'first call')} · '
+              '${perfCount(r.followupCalls, 'follow-up call')}',
               style: small,
             ),
             Text(
@@ -770,9 +773,11 @@ class _DailyTabState extends State<_DailyTab> {
               style: small,
             ),
             Text(
-              r.unconnected == 0
-                  ? '${r.openLeads} open leads · all connected'
-                  : '${r.openLeads} open leads · never called ${r.neverCalled} · '
+              r.openLeads == 0
+                  ? 'No open leads'
+                  : r.unconnected == 0
+                  ? '${perfCount(r.openLeads, 'open lead')} · all connected'
+                  : '${perfCount(r.openLeads, 'open lead')} · never called ${r.neverCalled} · '
                         'not picked ${r.notConnected}',
               style: TextStyle(
                 color: r.unconnected == 0

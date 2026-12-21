@@ -247,12 +247,13 @@ function rankRows(rows) {
 }
 
 // The owner, admins and managers are usually flagged as CRM users without working a lead book.
-// A row of zeros for them is noise on a team report, so the team views leave it out. Anyone who
-// holds a lead, made a call, has a follow-up or a bill stays, whatever their role — and a plain
-// CRM user always stays: "has nothing and did nothing" is exactly what the owner wants to see.
+// With no lead book, no call and no bill, their row is noise on a team report (a stray task of
+// the owner's own is not CRM work), so the team views leave it out. Anyone who holds a lead, made
+// a call or has a counted bill stays, whatever their role — and a plain CRM user always stays:
+// "has nothing and did nothing" is exactly what the owner wants to see.
+const WORK_KEYS = ['bills', 'calls', 'open_leads', 'new_today', 'never_called', 'not_connected'];
 function dropIdleOverseers(rows) {
-  return rows.filter((r) => r.role === 'user'
-    || Object.entries(r).some(([k, v]) => typeof v === 'number' && k !== 'rank' && v !== 0));
+  return rows.filter((r) => r.role === 'user' || WORK_KEYS.some((k) => Number(r[k]) > 0));
 }
 
 function sumRows(rows, keys) {

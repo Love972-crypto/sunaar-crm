@@ -65,9 +65,10 @@ const noon = (daysAgo) => `${addDays(TODAY, -daysAgo)}T12:00:00+05:30`;
 
 describe('helpers', () => {
   it('a team report leaves out an owner/admin/manager with nothing to show, never a CRM user', () => {
-    const z = { bills: 0, calls: 0, open_leads: 0, incentive_amount: 0 };
+    const z = { bills: 0, calls: 0, open_leads: 0, incentive_amount: 0, followups_overdue: 0 };
     const kept = dropIdleOverseers([
       { name: 'Owner', role: 'super_admin', ...z },
+      { name: 'Owner with only a task of their own', role: 'super_admin', ...z, followups_overdue: 1 },
       { name: 'Idle manager', role: 'manager', ...z, rank: 4 },
       { name: 'Manager with a lead', role: 'manager', ...z, open_leads: 1 },
       { name: 'Admin who called', role: 'admin', ...z, calls: 2 },

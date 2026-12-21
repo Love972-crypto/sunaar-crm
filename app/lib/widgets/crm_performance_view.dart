@@ -41,6 +41,9 @@ String perfDayLabel(String ymd, {String? today}) {
   return ymd == today ? 'Today · $label' : label;
 }
 
+/// `1 call`, `2 calls` — a count with its noun.
+String perfCount(int n, String noun) => '$n ${n == 1 ? noun : '${noun}s'}';
+
 /// Where the leads behind an "unconnected" number are listed (the Lead Inbox, filtered).
 String perfLeadsLink(String callState, String agentId) =>
     '/app?call_state=$callState&assigned_to=$agentId';
@@ -498,7 +501,7 @@ class _CrmPerformanceViewState extends State<CrmPerformanceView> {
                   SizedBox(
                     width: 150,
                     child: Text(
-                      '${s.calls} calls · ${s.connectedCalls} connected',
+                      '${perfCount(s.calls, 'call')} · ${s.connectedCalls} connected',
                       textAlign: TextAlign.right,
                       style: TextStyle(color: colors.textPrimary, fontSize: 12),
                     ),
