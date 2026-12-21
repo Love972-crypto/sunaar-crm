@@ -8,6 +8,7 @@ import '../../core/save_bytes.dart';
 import '../../core/snackbars.dart';
 import '../../core/theme.dart';
 import '../../services/incentive_api.dart';
+import '../../state/app_state.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_chip.dart';
 import '../../widgets/app_navigation_visual.dart';
@@ -210,11 +211,20 @@ class _IncentivesPageState extends State<IncentivesPage> {
     );
   }
 
+  /// Personal view ("My incentive"): what the server said, or — before its first answer, and
+  /// when the month could not be loaded — what the signed-in role implies.
+  bool get _mine {
+    final d = _data;
+    if (d != null) return d.mine;
+    final role = context.read<AppState>().currentUser?.role ?? '';
+    return role != 'super_admin' && role != 'admin';
+  }
+
   Widget _header() {
     final colors = context.colors;
     final title = AppPageVisualTitle(
       child: Text(
-        _data?.mine == true ? 'My incentive' : 'Incentives',
+        _mine ? 'My incentive' : 'Incentives',
         style: TextStyle(
           color: colors.textPrimary,
           fontSize: context.pageTitleSize,
@@ -234,7 +244,7 @@ class _IncentivesPageState extends State<IncentivesPage> {
           onPressed: _editRules,
         ),
       // The Conversion report is the whole workspace's — not offered on a personal view.
-      if (d == null || !d.mine)
+      if (!_mine)
         AppButton(
           key: const ValueKey('incentives-export-conversions'),
           label: _exporting ? 'Preparing...' : 'Conversion CSV',

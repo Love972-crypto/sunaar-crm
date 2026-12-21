@@ -104,6 +104,16 @@ class _MineIncentiveApi extends _FakeIncentiveApi {
   }
 }
 
+/// A server that cannot answer (for example one still on the old, admin-only code).
+class _FailingIncentiveApi extends _FakeIncentiveApi {
+  _FailingIncentiveApi() : super(canEdit: false);
+
+  @override
+  Future<IncentiveMonth> getMonth({String? month}) async {
+    throw Exception('forbidden');
+  }
+}
+
 const _defaultRules = IncentiveRules(
   slabs: [
     IncentiveSlab(from: 0, rate: 50),
@@ -513,6 +523,25 @@ void main() {
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'a CRM user is never offered the CSV, even when loading fails',
+      (tester) async {
+        await _open(tester, _FailingIncentiveApi(), role: 'user');
+        expect(find.text('My incentive'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('incentives-export-conversions')),
+          findsNothing,
+        );
+        // …while the owner keeps it, as before.
+        await _open(tester, _FailingIncentiveApi());
+        expect(find.text('Incentives'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('incentives-export-conversions')),
+          findsOneWidget,
+        );
       },
     );
 
