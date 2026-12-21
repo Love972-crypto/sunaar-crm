@@ -2,7 +2,10 @@
 // CRM incentive + the Conversion report export — 20-Dec-2026, owner request.
 // ============================================================================
 //   GET /v1/incentives?month=YYYY-MM          the month's incentive per CRM user + every purchase
-//                                             entry of that month with why it counted or not
+//                                             entry of that month with why it counted or not.
+//                                             Owner/admin: the whole workspace (scope "all").
+//                                             Anyone else: ONLY their own row and entries (scope
+//                                             "mine") — 21-Dec-2026, owner request.
 //   GET /v1/incentives/rules                  the rules in force (defaults until the owner saves)
 //   PUT /v1/incentives/rules                  save them — the OWNER (super_admin) only
 //   GET /v1/incentives/conversions/export     the old site's Conversion report CSV (?from=&to=)
@@ -11,7 +14,8 @@
 // to the workspace's lead_conversions, so there is nothing to keep in step and no migration.
 // The rules live in tenants.settings.incentive_rules (JSON, merged in SQL like every other setting).
 //
-// Reads are owner/admin (a whole-workspace money view). The table arrives with
+// The whole-workspace money view, the rules endpoint and the CSV are owner/admin. Every other
+// signed-in user can read GET /v1/incentives, and gets their own incentive only. The table arrives with
 // db/migrate-lead-conversions.sql; until then every read answers `available: false`, never a 500.
 
 const express = require('express');
@@ -19,7 +23,7 @@ const express = require('express');
 const { authRequired, requireRole } = require('../middleware/auth');
 const { tenantContext } = require('../middleware/tenantContext');
 const {
-  validateRules, rulesFromSettings, classifyEntries, summarizeMonth, buildConversionCsv,
+  validateRules, rulesFromSettings, classifyEntries, summarizeMonth, scopeToAgent, buildConversionCsv,
 } = require('../services/incentives');
 
 const router = express.Router();
@@ -87,7 +91,7 @@ const publicRules = (r) => ({
 });
 
 // ── GET /v1/incentives ────────────────────────────────────────────────────────
-router.get('/', authRequired, tenantContext, ADMIN, async (req, res, next) => {
+router.get('/', authRequired, tenantContext, async (req, res, next) => {
   const asked = req.query.month;
   if (asked !== undefined && !MONTH_RE.test(String(asked))) {
     return res.status(400).json({ error: 'invalid_month' });
@@ -97,7 +101,14 @@ router.get('/', authRequired, tenantContext, ADMIN, async (req, res, next) => {
     if (!info) return res.status(404).json({ error: 'not_found' });
     const rules = rulesFromSettings(info.settings);
     const month = asked ? String(asked) : info.this_month;
-    const base = { month, rules: publicRules(rules), can_edit_rules: req.auth.role === 'super_admin' };
+    // Owner/admin see everyone; any other role sees only what is theirs.
+    const mine = !['super_admin', 'admin'].includes(req.auth.role);
+    const base = {
+      month,
+      rules: publicRules(rules),
+      can_edit_rules: req.auth.role === 'super_admin',
+      scope: mine ? 'mine' : 'all',
+    };
 
     if (!(await tableReady(req.db))) {
       return res.json({
@@ -130,12 +141,18 @@ router.get('/', authRequired, tenantContext, ADMIN, async (req, res, next) => {
         counted_value: e.counted_value,
         counted_bill_date: e.status === 'counted' ? null : e.counted_bill_date,
         counted_agent_name: e.status === 'counted' ? null : (kept && kept.agent_name) || null,
+        counted_agent_id: e.status === 'counted' ? null : (kept && kept.agent_id) || null,
         created_at: e.created_at,
       };
     }).sort((a, b) => (a.bill_date || '').localeCompare(b.bill_date || '')
       || (new Date(a.created_at) - new Date(b.created_at)));
 
-    return res.json({ ...base, available: true, agents, totals, entries });
+    if (mine) {
+      return res.json({ ...base, available: true, ...scopeToAgent({ agents, entries }, req.auth.userId) });
+    }
+    // The id was only needed to scope a personal view; the workspace view keeps its old shape.
+    const plain = entries.map(({ counted_agent_id: _id, ...e }) => e);
+    return res.json({ ...base, available: true, agents, totals, entries: plain });
   } catch (e) {
     return next(e);
   }

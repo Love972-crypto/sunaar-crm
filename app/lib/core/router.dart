@@ -632,14 +632,9 @@ GoRouter createAppRouter(AppState appState) {
           return '/app';
         }
       }
-      // Incentives (20-Dec-2026) — owner/admin only: a whole-workspace money view (the
-      // /v1/incentives routes are super_admin/admin).
-      if (loggedIn && loc.startsWith('/app/incentives')) {
-        final role = appState.currentUser?.role ?? '';
-        if (!const {'super_admin', 'admin'}.contains(role)) {
-          return '/app';
-        }
-      }
+      // Incentives — open to every signed-in role since 21-Dec-2026 (owner request): the
+      // owner/admin get the whole workspace, everyone else only their own incentive. The
+      // server decides which (GET /v1/incentives `scope`), so there is no role guard here.
       // Source Performance report (Day 119) — owner/admin only (whole-tenant strategic view).
       if (loggedIn && loc.startsWith('/app/reports/source-performance')) {
         final role = appState.currentUser?.role ?? '';

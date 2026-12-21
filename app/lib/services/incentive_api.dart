@@ -200,6 +200,7 @@ class IncentiveMonth {
     required this.rules,
     this.available = true,
     this.canEditRules = false,
+    this.mine = false,
     this.agents = const [],
     this.entries = const [],
     this.totalEntries = 0,
@@ -216,6 +217,10 @@ class IncentiveMonth {
 
   /// Only the owner may change the rules.
   final bool canEditRules;
+
+  /// True when this is one CRM user's own incentive (everyone except the owner and admins):
+  /// [agents] is then just that person, and [entries] only theirs.
+  final bool mine;
   final List<IncentiveAgent> agents;
   final List<IncentiveEntry> entries;
   final int totalEntries;
@@ -232,6 +237,7 @@ class IncentiveMonth {
       ),
       available: j['available'] != false,
       canEditRules: j['can_edit_rules'] == true,
+      mine: j['scope'] == 'mine',
       agents: [
         for (final a in (j['agents'] as List? ?? const []))
           IncentiveAgent.fromJson(Map<String, dynamic>.from(a as Map)),

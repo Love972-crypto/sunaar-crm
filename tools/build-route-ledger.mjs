@@ -113,7 +113,7 @@ function guard(loc, { role, crm, web }) {
   for (const p of ['/app/payroll', '/app/payroll-groups', '/app/loan-advance', '/app/arrears',
     '/app/fnf', '/app/integrations', '/app/social/facebook-connect', '/app/social/instagram-connect',
     '/app/social/google-sheets-connect', '/app/website-forms', '/app/lead-webhooks', '/app/webhooks',
-    '/app/reports/source-performance', '/app/incentives', '/app/reports/funnel', '/app/reports/schedules',
+    '/app/reports/source-performance', '/app/reports/funnel', '/app/reports/schedules',
     '/app/reports/custom', '/app/hr-policy'])
     if (sw(p)) return ADMIN.has(role) ? null : '/app';
 

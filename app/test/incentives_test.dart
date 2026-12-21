@@ -7,7 +7,9 @@
 //   • tapping a person shows only their entries; the arrows change the month;
 //   • only the owner sees "Rules"; the editor refuses a rule set that makes no sense and sends
 //     the rest (default ₹15,00,000 → 2 bills, ₹25,00,000 → 3 bills);
-//   • the Conversion CSV button is there for owner and admin.
+//   • the Conversion CSV button is there for owner and admin;
+//   • a CRM user (21-Dec-2026) gets "My incentive": only what the server sent for them, with
+//     no Rules, no CSV and nobody to tap.
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -38,6 +40,68 @@ class _FakeNotifs extends NotificationsController {
 
   @override
   Future<void> refreshUnread() async {}
+}
+
+/// What the server sends a CRM user: their own row and entries only (`scope: mine`).
+class _MineIncentiveApi extends _FakeIncentiveApi {
+  _MineIncentiveApi() : super(canEdit: false);
+
+  @override
+  Future<IncentiveMonth> getMonth({String? month}) async {
+    asked.add(month);
+    final m = month ?? '2026-01';
+    if (m != '2026-01') {
+      return IncentiveMonth(month: m, rules: rules, mine: true);
+    }
+    return IncentiveMonth(
+      month: m,
+      rules: rules,
+      mine: true,
+      totalEntries: 2,
+      totalBills: 3,
+      totalRemoved: 0,
+      totalAmount: 150,
+      agents: const [
+        IncentiveAgent(
+          agentId: 'riya',
+          name: 'Riya CRM',
+          entries: 2,
+          customers: 2,
+          bigBills: 1,
+          removed: 0,
+          bills: 3,
+          rate: 50,
+          amount: 150,
+        ),
+      ],
+      entries: const [
+        IncentiveEntry(
+          id: 'm1',
+          status: 'counted',
+          leadName: 'Anita Sharma',
+          agentId: 'riya',
+          agentName: 'Riya CRM',
+          uniqueId: 'CHK-001',
+          billDate: '2026-01-12',
+          purchaseAmount: 50000,
+          countedBills: 1,
+          countedValue: 50000,
+        ),
+        IncentiveEntry(
+          id: 'm2',
+          status: 'counted',
+          leadName: 'Bhavna Gill',
+          agentId: 'riya',
+          agentName: 'Riya CRM',
+          uniqueId: 'CHK-002',
+          billDate: '2026-01-12',
+          purchaseAmount: 1600000,
+          countedBills: 2,
+          countedValue: 1600000,
+        ),
+      ],
+    );
+  }
 }
 
 const _defaultRules = IncentiveRules(
@@ -409,6 +473,60 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('incentives-edit-rules')), findsNothing);
+    });
+
+    testWidgets(
+      'a CRM user sees "My incentive": own numbers, no Rules, no CSV',
+      (tester) async {
+        await _open(tester, _MineIncentiveApi(), role: 'user');
+        expect(find.text('My incentive'), findsOneWidget);
+        expect(find.text('This month'), findsOneWidget);
+        expect(find.text('By CRM user'), findsNothing);
+        expect(find.text('My purchase entries'), findsOneWidget);
+        expect(find.textContaining('3 bills × ₹50'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('incentive-entry-m1')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('incentive-entry-m2')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('incentives-export-conversions')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey('incentives-edit-rules')),
+          findsNothing,
+        );
+        expect(
+          find.text('Tap a person above to see only their entries.'),
+          findsNothing,
+        );
+        // Their own row is not a filter: tapping it changes nothing.
+        await tester.tap(find.byKey(const ValueKey('incentive-agent-riya')));
+        await _settle(tester);
+        expect(find.text('My purchase entries'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('incentive-entry-m1')),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('a CRM user\'s empty month speaks to them', (tester) async {
+      await _open(tester, _MineIncentiveApi(), role: 'user');
+      await _tap(tester, find.byKey(const ValueKey('incentives-next-month')));
+      expect(find.text('No purchase bills in February 2026'), findsOneWidget);
+      expect(
+        find.text(
+          'Your bills appear here once you save the conversion details of a Won lead.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('My incentive'), findsOneWidget);
     });
 
     testWidgets('the owner edits the big-bill rule and it is saved', (

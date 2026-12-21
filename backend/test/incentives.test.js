@@ -451,6 +451,7 @@ before(async () => {
   tokens.admin = mint(ids.admin, ids.tenantA, 'admin');
   tokens.manager = mint(ids.manager, ids.tenantA, 'manager');
   tokens.riya = mint(ids.riya, ids.tenantA, 'user');
+  tokens.karan = mint(ids.karan, ids.tenantA, 'user');
   tokens.ownerB = mint(ids.ownerB, ids.tenantB, 'super_admin');
 
   await new Promise((resolve) => { server = app.listen(0, resolve); });
@@ -523,10 +524,64 @@ describe('GET /v1/incentives', () => {
     assert.equal((await api('GET', '/v1/incentives?month=jan', { token: tokens.owner })).status, 400);
   });
 
-  it('is owner/admin only; another company sees none of it', async (t) => {
+  it('the workspace view says so, and keeps its shape', async (t) => {
     if (!ready) return t.skip(SKIP);
-    assert.equal((await api('GET', '/v1/incentives?month=2026-01', { token: tokens.manager })).status, 403);
-    assert.equal((await api('GET', '/v1/incentives?month=2026-01', { token: tokens.riya })).status, 403);
+    const r = await api('GET', '/v1/incentives?month=2026-01', { token: tokens.owner });
+    assert.equal(r.json.scope, 'all');
+    assert.ok(r.json.entries.every((e) => !('counted_agent_id' in e)), 'the scoping id is not sent out');
+  });
+
+  // 21-Dec-2026, owner request: every CRM user sees their own incentive — and only their own.
+  it('a CRM user sees only their own incentive', async (t) => {
+    if (!ready) return t.skip(SKIP);
+    const r = await api('GET', '/v1/incentives?month=2026-01', { token: tokens.riya });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.scope, 'mine');
+    assert.equal(r.json.can_edit_rules, false);
+    assert.equal(r.json.rules.slabs.length > 0, true, 'they can read the slabs they are paid by');
+    // Same numbers the owner sees for Riya: 3 bills x Rs 50.
+    assert.equal(r.json.agents.length, 1);
+    assert.equal(r.json.agents[0].agent_id, ids.riya);
+    assert.deepEqual([r.json.agents[0].bills, r.json.agents[0].rate, r.json.agents[0].amount], [3, 50, 150]);
+    assert.deepEqual(r.json.totals, { entries: 3, customers: 2, big_bills: 1, removed: 1, bills: 3, amount: 150 });
+    assert.equal(r.json.entries.length, 3);
+    assert.ok(r.json.entries.every((e) => e.agent_id === ids.riya), 'no entry of anyone else');
+    const text = JSON.stringify(r.json);
+    assert.equal(text.includes(ids.karan), false, 'the other CRM user is nowhere in the answer');
+    assert.equal(text.includes('ZZIN karan'), false);
+    assert.ok(r.json.entries.every((e) => !('counted_agent_id' in e)));
+  });
+
+  it('a duplicate does not tell a CRM user whose bill it repeats', async (t) => {
+    if (!ready) return t.skip(SKIP);
+    const r = await api('GET', '/v1/incentives?month=2026-01', { token: tokens.karan });
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.json.totals.bills, r.json.totals.removed, r.json.totals.amount], [4, 1, 200]);
+    const dup = r.json.entries.find((e) => e.status === 'duplicate');
+    assert.equal(dup.agent_id, ids.karan);
+    assert.equal(dup.counted_agent_name, null, 'Riya is not named to Karan');
+    assert.equal(dup.counted_bill_date, '2026-01-12', 'but the date of the bill it repeats is shown');
+    assert.equal(JSON.stringify(r.json).includes('ZZIN riya'), false);
+    // Their own repeat is their own business: February's duplicate of Riya's own bill names her.
+    const feb = await api('GET', '/v1/incentives?month=2026-02', { token: tokens.riya });
+    assert.equal(feb.json.entries.length, 1);
+    assert.equal(feb.json.entries[0].status, 'duplicate');
+    assert.equal(feb.json.entries[0].counted_agent_name, 'ZZIN riya');
+    assert.deepEqual([feb.json.totals.bills, feb.json.totals.amount], [0, 0]);
+  });
+
+  it('someone with no bills gets an empty personal view, not an error', async (t) => {
+    if (!ready) return t.skip(SKIP);
+    const r = await api('GET', '/v1/incentives?month=2026-01', { token: tokens.manager });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.scope, 'mine');
+    assert.deepEqual(r.json.agents, []);
+    assert.deepEqual(r.json.entries, []);
+    assert.deepEqual(r.json.totals, { entries: 0, customers: 0, big_bills: 0, removed: 0, bills: 0, amount: 0 });
+  });
+
+  it('needs a login; another company sees none of it', async (t) => {
+    if (!ready) return t.skip(SKIP);
     assert.equal((await api('GET', '/v1/incentives?month=2026-01')).status, 401);
     const other = await api('GET', '/v1/incentives?month=2026-01', { token: tokens.ownerB });
     assert.equal(other.status, 200);

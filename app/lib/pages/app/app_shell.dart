@@ -1378,13 +1378,15 @@ class _NavList extends StatefulWidget {
         isCrmOnly: true,
       ),
       // Incentives (20-Dec-2026, owner request) — what each CRM user earns on the bills they
-      // converted, the owner's rules, and the Conversion report CSV. Owner/admin only.
+      // converted, the owner's rules, and the Conversion report CSV. Owner/admin see the
+      // whole workspace; since 21-Dec-2026 a manager / CRM user opens the same page and
+      // sees only their own incentive (the server scopes it).
       _NavDest(
         'incentives',
         'Incentives',
         Icons.payments_outlined,
         enabled: true,
-        allowedRoles: {'super_admin', 'admin'},
+        allowedRoles: {'super_admin', 'admin', 'manager', 'user'},
         isCrmOnly: true,
       ),
       _NavDest(

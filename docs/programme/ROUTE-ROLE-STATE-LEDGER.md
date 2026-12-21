@@ -49,12 +49,12 @@ are behaviourally distinct — every design gate must cover all 7, not 4.
 | super_admin (owner) | 114 | 13 | 90% |
 | admin - CRM | 124 | 3 | 98% |
 | admin - HR-only | 79 | 48 | 62% |
-| manager - CRM | 70 | 57 | 55% |
+| manager - CRM | 71 | 56 | 56% |
 | manager - HR-only | 52 | 75 | 41% |
-| user - CRM | 40 | 87 | 31% |
+| user - CRM | 41 | 86 | 32% |
 | user - HR-only | 27 | 100 | 21% |
 
-Sum of **authenticated** persona-route pairs to design and verify: **506**
+Sum of **authenticated** persona-route pairs to design and verify: **508**
 (before breakpoint and state multipliers).
 
 ## 4. Deduplication (approved-baseline §02 ESTIMATION RULE)
@@ -148,7 +148,7 @@ Applied to every route, additionally: **responsive** (desktop / tablet / mobile)
 | 47 | `/app/calls/coaching-queue` | CoachingQueuePage | Data operation | `coaching-queue` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `call_log_api` |
 | 48 | `/app/calls/report` | CallReportPage | Content surface | `call-report` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | W² | ⇢ /app/attendance | `call_log_api` |
 | 49 | `/app/reports/source-performance` | SourcePerformancePage | Input flow | `source-performance` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `source_performance_api` |
-| 50 | `/app/incentives` | IncentivesPage | Content surface | `incentives` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `incentive_api` |
+| 50 | `/app/incentives` | IncentivesPage | Content surface | `incentives` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | `incentive_api` |
 | 51 | `/app/reports/funnel` | FunnelReportPage | Content surface | — | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | `funnel_api` |
 | 52 | `/app/reports/crm` | CrmReportsPage | Content surface | `crm-reports` | ⇢ /login | Y | Y | ⇢ /app/attendance | Y | ⇢ /app/attendance | ⇢ /app | ⇢ /app/attendance | — |
 | 53 | `/app/crm-settings` | CrmSettingsPage | Configuration | `crm-settings` | ⇢ /login | Y | Y | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | ⇢ /app/attendance | — |

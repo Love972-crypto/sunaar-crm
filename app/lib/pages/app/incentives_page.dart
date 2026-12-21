@@ -214,7 +214,7 @@ class _IncentivesPageState extends State<IncentivesPage> {
     final colors = context.colors;
     final title = AppPageVisualTitle(
       child: Text(
-        'Incentives',
+        _data?.mine == true ? 'My incentive' : 'Incentives',
         style: TextStyle(
           color: colors.textPrimary,
           fontSize: context.pageTitleSize,
@@ -233,15 +233,17 @@ class _IncentivesPageState extends State<IncentivesPage> {
           keepLabelOnMobile: true,
           onPressed: _editRules,
         ),
-      AppButton(
-        key: const ValueKey('incentives-export-conversions'),
-        label: _exporting ? 'Preparing...' : 'Conversion CSV',
-        icon: Icons.download_rounded,
-        variant: AppButtonVariant.secondary,
-        keepLabelOnMobile: true,
-        loading: _exporting,
-        onPressed: _exporting ? null : _exportConversions,
-      ),
+      // The Conversion report is the whole workspace's — not offered on a personal view.
+      if (d == null || !d.mine)
+        AppButton(
+          key: const ValueKey('incentives-export-conversions'),
+          label: _exporting ? 'Preparing...' : 'Conversion CSV',
+          icon: Icons.download_rounded,
+          variant: AppButtonVariant.secondary,
+          keepLabelOnMobile: true,
+          loading: _exporting,
+          onPressed: _exporting ? null : _exportConversions,
+        ),
     ];
     return Padding(
       key: incentivesHeaderKey,
@@ -299,8 +301,9 @@ class _IncentivesPageState extends State<IncentivesPage> {
             EmptyState(
               icon: Icons.receipt_long_outlined,
               title: 'No purchase bills in ${incentiveMonthLabel(d.month)}',
-              message:
-                  'Bills appear here once a Won lead\'s conversion details are saved.',
+              message: d.mine
+                  ? 'Your bills appear here once you save the conversion details of a Won lead.'
+                  : 'Bills appear here once a Won lead\'s conversion details are saved.',
             ),
             const SizedBox(height: AppSpacing.xl),
             _rulesCard(d.rules),
@@ -384,22 +387,24 @@ class _IncentivesPageState extends State<IncentivesPage> {
   Widget _agentsCard(IncentiveMonth d) {
     final colors = context.colors;
     return AttendanceCard(
-      title: 'By CRM user',
-      trailing: AppChip(label: '${d.agents.length}', dense: true),
+      title: d.mine ? 'This month' : 'By CRM user',
+      trailing: d.mine
+          ? null
+          : AppChip(label: '${d.agents.length}', dense: true),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < d.agents.length; i++) ...[
             if (i > 0)
               Divider(height: 1, thickness: 1, color: colors.softBorder),
-            _agentRow(d.agents[i]),
+            _agentRow(d.agents[i], tappable: !d.mine),
           ],
         ],
       ),
     );
   }
 
-  Widget _agentRow(IncentiveAgent a) {
+  Widget _agentRow(IncentiveAgent a, {bool tappable = true}) {
     final colors = context.colors;
     final selected = _filterOn && _onlyAgentId == a.agentId;
     final parts = <String>[
@@ -414,15 +419,17 @@ class _IncentivesPageState extends State<IncentivesPage> {
           : Colors.transparent,
       child: InkWell(
         key: ValueKey('incentive-agent-${a.agentId ?? 'none'}'),
-        onTap: () => setState(() {
-          if (selected) {
-            _filterOn = false;
-            _onlyAgentId = null;
-          } else {
-            _filterOn = true;
-            _onlyAgentId = a.agentId;
-          }
-        }),
+        onTap: !tappable
+            ? null
+            : () => setState(() {
+                if (selected) {
+                  _filterOn = false;
+                  _onlyAgentId = null;
+                } else {
+                  _filterOn = true;
+                  _onlyAgentId = a.agentId;
+                }
+              }),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
@@ -485,25 +492,26 @@ class _IncentivesPageState extends State<IncentivesPage> {
       }
     }
     return AttendanceCard(
-      title: 'Purchase entries — $who',
+      title: d.mine ? 'My purchase entries' : 'Purchase entries — $who',
       trailing: AppChip(label: '${list.length}', dense: true),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              0,
-              AppSpacing.lg,
-              AppSpacing.sm,
+          if (!d.mine)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.sm,
+              ),
+              child: Text(
+                _filterOn
+                    ? 'Tap the person again to see everyone.'
+                    : 'Tap a person above to see only their entries.',
+                style: TextStyle(color: colors.textTertiary, fontSize: 11.5),
+              ),
             ),
-            child: Text(
-              _filterOn
-                  ? 'Tap the person again to see everyone.'
-                  : 'Tap a person above to see only their entries.',
-              style: TextStyle(color: colors.textTertiary, fontSize: 11.5),
-            ),
-          ),
           for (var i = 0; i < list.length; i++) ...[
             Divider(height: 1, thickness: 1, color: colors.softBorder),
             _entryRow(list[i]),

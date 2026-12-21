@@ -269,6 +269,28 @@ function summarizeMonth(entries, month, rules) {
   return { agents, totals };
 }
 
+/**
+ * One CRM user's own view of a month (21-Dec-2026, owner request: every CRM user sees their own
+ * incentive). Takes the workspace-wide result — it has to be worked out workspace-wide, because
+ * the duplicate rule looks at everybody's bills — and keeps only that person's row and entries.
+ * Nothing about anyone else survives: not their totals, not their entries, and a duplicate does
+ * not say whose bill it repeats unless it is the person's own.
+ */
+function scopeToAgent({ agents, entries }, agentId) {
+  const mineAgents = agents.filter((a) => a.agent_id != null && a.agent_id === agentId);
+  const a = mineAgents[0];
+  const totals = a
+    ? { entries: a.entries, customers: a.customers, big_bills: a.big_bills, removed: a.removed, bills: a.bills, amount: a.amount }
+    : { entries: 0, customers: 0, big_bills: 0, removed: 0, bills: 0, amount: 0 };
+  const mineEntries = entries
+    .filter((e) => e.agent_id != null && e.agent_id === agentId)
+    .map(({ counted_agent_id: countedAgentId, ...e }) => ({
+      ...e,
+      counted_agent_name: countedAgentId === agentId ? e.counted_agent_name : null,
+    }));
+  return { agents: mineAgents, totals, entries: mineEntries };
+}
+
 // ── Conversion report CSV — the old site's export, column for column ──────────────────────────
 const CONVERSION_CSV_HEADERS = [
   'CRM Name', 'Emp Code', 'Lead Name', 'Mobile', 'Email', 'City', 'Source', 'Notes',
@@ -346,7 +368,7 @@ module.exports = {
   uniqueId,
   uniqueId2,
   classifyEntries,
-  summarizeMonth,
+  summarizeMonth, scopeToAgent,
   CONVERSION_CSV_HEADERS,
   buildConversionCsv,
 };
