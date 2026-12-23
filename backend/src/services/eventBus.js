@@ -98,6 +98,12 @@ const DOMAIN_EVENT_TYPES = new Set([
   'asset.recovery_proposed',
   'asset.recovery_employee_responded',
   'asset.recovery_decided',
+  // 23-Dec-2026 — ERP link. An admin put a showroom bill on a CRM person's account by hand, took
+  // one off, or cancelled a typed-in conversion. Payload: the bill key / conversion id and the
+  // reason typed; never the customer's name or mobile.
+  'erp_bill.credited',
+  'erp_bill.removed',
+  'conversion.voided',
 ]);
 
 function isKnownEventType(eventType) {

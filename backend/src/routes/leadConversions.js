@@ -27,10 +27,16 @@
 const express = require('express');
 const { z } = require('zod');
 
-const { authRequired } = require('../middleware/auth');
+const { authRequired, requireRole } = require('../middleware/auth');
 const { tenantContext } = require('../middleware/tenantContext');
 const { applyScope } = require('../middleware/scope');
 const { idempotency } = require('../middleware/idempotency');
+const { config } = require('../config');
+const logger = require('../logger');
+const eventBus = require('../services/eventBus');
+const erpSource = require('../services/erpSource');
+const { rulesFromSettings } = require('../services/incentives');
+const { voidConversion } = require('../services/erpLink');
 
 const router = express.Router();
 
@@ -130,8 +136,25 @@ function shape(r) {
     agent_name: r.agent_name || null,
     recorded_by: r.recorded_by,
     recorded_by_name: r.recorded_by_name || null,
+    // 'manual' = typed in on this form; 'erp' = put here by the ERP link from the showroom's bill.
+    source: r.source || 'manual',
     created_at: r.created_at,
   };
+}
+
+const ADMIN = requireRole('super_admin', 'admin');
+const isAdmin = (req) => req.auth.role === 'super_admin' || req.auth.role === 'admin';
+
+// 23-Dec-2026, owner decision — once the ERP link is on for this company, purchases come from
+// the showroom's own bills: staff no longer type a purchase in for a bill dated on or after the
+// day the link starts (the first day of rules.month_rule_from). Owner/admin still can, and a
+// kitty enrolment (which the link does not carry) stays open to everyone.
+// → null when anybody may type a purchase in, else the first bill date that is closed to staff.
+async function purchaseClosedFrom(req) {
+  if (!erpSource.isConfigured() || config.erp.tenantId !== req.auth.tenantId) return null;
+  const { rows } = await req.db.query(`SELECT settings FROM anvatrix.tenants WHERE id = $1`, [req.auth.tenantId]);
+  const rules = rulesFromSettings(rows[0] && rows[0].settings);
+  return rules.month_rule_from ? `${rules.month_rule_from}-01` : null;
 }
 
 const SELECT_SQL = `
@@ -171,9 +194,11 @@ router.get('/:id/conversions', authRequired, tenantContext, applyScope, async (r
     if (!lead) return res.status(404).json({ error: 'not_found' });
 
     const available = await tableReady(req.db);
+    const closedFrom = available ? await purchaseClosedFrom(req) : null;
     const data = available
       ? (await req.db.query(
-          `${SELECT_SQL} WHERE lc.tenant_id = $1 AND lc.customer_id = $2 ORDER BY lc.created_at, lc.id`,
+          `${SELECT_SQL} WHERE lc.tenant_id = $1 AND lc.customer_id = $2 AND lc.voided_at IS NULL
+            ORDER BY lc.created_at, lc.id`,
           [tenantId, id]
         )).rows.map(shape)
       : [];
@@ -193,6 +218,10 @@ router.get('/:id/conversions', authRequired, tenantContext, applyScope, async (r
       available,
       // The form opens only for a Won lead (owner decision, 20-Dec-2026).
       can_record: available && lead.lifecycle_stage === 'won',
+      // Set when purchases come from the ERP: staff cannot type in a bill dated from this day on.
+      purchase_closed_from: isAdmin(req) ? null : closedFrom,
+      purchases_from_erp: closedFrom != null,
+      can_cancel: isAdmin(req),
       lifecycle_stage: lead.lifecycle_stage,
     });
   } catch (e) {
@@ -224,6 +253,13 @@ router.post('/:id/conversions', authRequired, tenantContext, applyScope, idempot
     const lead = await visibleLead(req, id, { lock: true });
     if (!lead) return res.status(404).json({ error: 'not_found' });
     if (lead.lifecycle_stage !== 'won') return res.status(409).json({ error: 'lead_not_won' });
+
+    if (!isAdmin(req) && data.conversion_type !== 'kitty') {
+      const closedFrom = await purchaseClosedFrom(req);
+      if (closedFrom && data.bill_date >= closedFrom) {
+        return res.status(403).json({ error: 'purchase_comes_from_erp', closed_from: closedFrom });
+      }
+    }
 
     const br = await req.db.query(
       `SELECT id, name FROM anvatrix.branches WHERE tenant_id = $1 AND id = $2 AND is_active = TRUE`,
@@ -259,7 +295,7 @@ router.post('/:id/conversions', authRequired, tenantContext, applyScope, idempot
       `UPDATE anvatrix.customers c
           SET deal_value = (SELECT COALESCE(sum(lc.kitty_amount + lc.purchase_amount), 0)
                               FROM anvatrix.lead_conversions lc
-                             WHERE lc.tenant_id = $1 AND lc.customer_id = $2),
+                             WHERE lc.tenant_id = $1 AND lc.customer_id = $2 AND lc.voided_at IS NULL),
               updated_at = now()
         WHERE c.tenant_id = $1 AND c.id = $2`,
       [tenantId, id]
@@ -270,6 +306,49 @@ router.post('/:id/conversions', authRequired, tenantContext, applyScope, idempot
       [tenantId, ins.rows[0].id]
     );
     return res.status(201).json({ conversion: shape(rows[0]) });
+  } catch (e) {
+    return next(e);
+  }
+});
+
+// ── POST /v1/customers/:id/conversions/:conversionId/cancel ───────────────────
+// Owner/admin: take a wrong entry off. It is not deleted — it stops counting everywhere (the
+// lead's deal value, the incentive, the reports) and stays as a record with who and why. A bill
+// that came from the ERP is taken off on the ERP bills screen instead, so it is not put back.
+const cancelSchema = z.object({ reason: z.string().trim().min(3).max(300) }).strict();
+
+router.post('/:id/conversions/:conversionId/cancel', authRequired, tenantContext, ADMIN, async (req, res, next) => {
+  const { id, conversionId } = req.params;
+  if (!UUID_RE.test(id) || !UUID_RE.test(conversionId)) return res.status(400).json({ error: 'invalid_id' });
+  const parsed = cancelSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'invalid_body', details: parsed.error.flatten() });
+  const tenantId = req.auth.tenantId;
+  try {
+    const { rows } = await req.db.query(
+      `SELECT id, source, voided_at FROM anvatrix.lead_conversions
+        WHERE tenant_id = $1 AND customer_id = $2 AND id = $3 FOR UPDATE`,
+      [tenantId, id, conversionId]
+    );
+    if (!rows[0] || rows[0].voided_at) return res.status(404).json({ error: 'not_found' });
+    if (rows[0].source === 'erp') return res.status(409).json({ error: 'remove_on_erp_bills' });
+    await voidConversion(req.db, tenantId, conversionId, { by: req.auth.userId, reason: parsed.data.reason });
+    await req.db.query('SAVEPOINT conv_audit');
+    try {
+      await eventBus.insertEvent(req.db, {
+        tenantId,
+        eventType: 'conversion.voided',
+        entityType: 'customer',
+        entityId: id,
+        actorUserId: req.auth.userId,
+        payload: { conversion_id: conversionId, reason: parsed.data.reason },
+        source: 'human',
+      });
+      await req.db.query('RELEASE SAVEPOINT conv_audit');
+    } catch (e) {
+      await req.db.query('ROLLBACK TO SAVEPOINT conv_audit').catch(() => {});
+      logger.warn({ err: e.message }, '[conversions] audit event failed (isolated)');
+    }
+    return res.json({ ok: true });
   } catch (e) {
     return next(e);
   }

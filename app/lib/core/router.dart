@@ -55,6 +55,8 @@ import '../pages/app/call_logs_page.dart';
 import '../pages/app/call_report_page.dart';
 import '../pages/app/incentives_page.dart';
 import '../pages/app/crm_performance_page.dart';
+import '../pages/app/erp_bills_page.dart';
+import '../pages/app/calling_page.dart';
 import '../pages/app/source_performance_page.dart';
 import '../pages/app/funnel_report_page.dart';
 import '../pages/app/crm_reports_page.dart';
@@ -136,6 +138,7 @@ const _crmSurfaceRoots = <String>{
   '/app/reports/source-performance',
   '/app/incentives',
   '/app/crm-performance',
+  '/app/erp-bills',
   '/app/reports/funnel',
   '/app/reports/crm',
   '/app/reports/embed',
@@ -637,6 +640,16 @@ GoRouter createAppRouter(AppState appState) {
       // Incentives — open to every signed-in role since 21-Dec-2026 (owner request): the
       // owner/admin get the whole workspace, everyone else only their own incentive. The
       // server decides which (GET /v1/incentives `scope`), so there is no role guard here.
+      // Showroom bills (23-Dec-2026) — owner/admin only: every bill of the showroom billing and
+      // whose account it went on (the /v1/erp routes are super_admin/admin).
+      if (loggedIn && loc.startsWith('/app/erp-bills')) {
+        final role = appState.currentUser?.role ?? '';
+        if (!const {'super_admin', 'admin'}.contains(role)) {
+          return '/app';
+        }
+      }
+      // Calling (23-Dec-2026) — no role guard: owner/admin see everybody's calls, anybody else
+      // only the calls given to them (the server scopes it), or an empty desk.
       // Source Performance report (Day 119) — owner/admin only (whole-tenant strategic view).
       if (loggedIn && loc.startsWith('/app/reports/source-performance')) {
         final role = appState.currentUser?.role ?? '';
@@ -1179,6 +1192,17 @@ GoRouter createAppRouter(AppState appState) {
           userId: state.pathParameters['id']!,
           date: state.uri.queryParameters['date'],
         ),
+      ),
+      // Showroom bills (23-Dec-2026, owner request) — owner/admin (guarded above).
+      GoRoute(
+        path: '/app/erp-bills',
+        builder: (context, state) => const ErpBillsPage(),
+      ),
+      // Calling (23-Dec-2026, owner request) — the CRM-Lite desk: thank-you, birthday /
+      // anniversary and kitty-instalment calls.
+      GoRoute(
+        path: '/app/calling',
+        builder: (context, state) => const CallingPage(),
       ),
       // Funnel report (Day 171) — owner/admin (guarded above). Declared before the bare '/app/reports'.
       GoRoute(

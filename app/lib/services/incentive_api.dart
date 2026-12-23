@@ -49,12 +49,29 @@ class IncentiveRules {
     required this.slabs,
     required this.bigBillTiers,
     this.splitWindowDays = 2,
+    this.monthRuleFrom,
+    this.callRuleEnabled = true,
+    this.callRuleMaxDays = 0,
+    this.minBillAmount = 0,
     this.isDefault = true,
   });
 
   final List<IncentiveSlab> slabs;
   final List<BigBillTier> bigBillTiers;
   final int splitWindowDays;
+
+  /// `YYYY-MM` — the month the "first month" rule starts in, and from which showroom bills are
+  /// put on a CRM person's account by themselves (23-Dec-2026). Null = never.
+  final String? monthRuleFrom;
+
+  /// A showroom bill is only credited when its CRM person spoke to that number before the bill.
+  final bool callRuleEnabled;
+
+  /// …within this many days before the bill (0 = any time before).
+  final int callRuleMaxDays;
+
+  /// A showroom bill below this net amount is not credited (0 = any amount above zero).
+  final double minBillAmount;
 
   /// True until the owner saves a rule set of their own.
   final bool isDefault;
@@ -69,6 +86,10 @@ class IncentiveRules {
         BigBillTier.fromJson(Map<String, dynamic>.from(t as Map)),
     ],
     splitWindowDays: _int(j['split_window_days'] ?? 2),
+    monthRuleFrom: j['month_rule_from'] as String?,
+    callRuleEnabled: (j['call_rule'] as Map?)?['enabled'] != false,
+    callRuleMaxDays: _int((j['call_rule'] as Map?)?['max_days'] ?? 0),
+    minBillAmount: _num(j['min_bill_amount'] ?? 0),
     isDefault: j['is_default'] != false,
   );
 
@@ -76,6 +97,9 @@ class IncentiveRules {
     'slabs': [for (final s in slabs) s.toJson()],
     'big_bill_tiers': [for (final t in bigBillTiers) t.toJson()],
     'split_window_days': splitWindowDays,
+    'month_rule_from': monthRuleFrom,
+    'call_rule': {'enabled': callRuleEnabled, 'max_days': callRuleMaxDays},
+    'min_bill_amount': minBillAmount,
   };
 
   /// "0–24", "25–49", "100+" — the bill range slab [i] covers.
@@ -155,12 +179,17 @@ class IncentiveEntry {
     this.countedValue,
     this.countedBillDate,
     this.countedAgentName,
+    this.source = 'manual',
   });
 
   final String id;
 
-  /// counted | split | duplicate
+  /// counted | split | duplicate | later_month
   final String status;
+
+  /// `erp` when the bill came from the showroom's billing by itself, `manual` when typed in.
+  final String source;
+  bool get fromErp => source == 'erp';
   final String? customerId;
   final String leadName;
   final String? agentId;
@@ -191,6 +220,7 @@ class IncentiveEntry {
     countedValue: j['counted_value'] == null ? null : _num(j['counted_value']),
     countedBillDate: j['counted_bill_date'] as String?,
     countedAgentName: j['counted_agent_name'] as String?,
+    source: (j['source'] as String?) ?? 'manual',
   );
 }
 
@@ -215,7 +245,7 @@ class IncentiveMonth {
   /// False until the server's database has the conversions table.
   final bool available;
 
-  /// Only the owner may change the rules.
+  /// The owner and admins may change the rules.
   final bool canEditRules;
 
   /// True when this is one CRM user's own incentive (everyone except the owner and admins):
@@ -268,7 +298,7 @@ class IncentiveApi {
     return IncentiveMonth.fromJson(Map<String, dynamic>.from(res.data as Map));
   }
 
-  /// `PUT /v1/incentives/rules` — the whole rule set (owner only).
+  /// `PUT /v1/incentives/rules` — the whole rule set (owner / admin).
   Future<IncentiveRules> saveRules(IncentiveRules rules) async {
     final res = await _client.dio.put(
       '/v1/incentives/rules',

@@ -16,6 +16,7 @@ import '../../widgets/app_chip.dart';
 import '../../widgets/app_navigation_visual.dart';
 import '../../widgets/attendance_ui.dart';
 import '../../widgets/brand_loading_view.dart';
+import '../../widgets/calling_report_view.dart';
 import '../../widgets/crm_performance_view.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/page_header.dart';
@@ -128,7 +129,7 @@ class _CrmPerformancePageState extends State<CrmPerformancePage> {
                   const SizedBox(height: AppSpacing.md),
                   AnvWindowTabs(
                     key: const ValueKey('crm-performance-tabs'),
-                    tabs: const ['Leaderboard', 'Daily report'],
+                    tabs: const ['Leaderboard', 'Daily report', 'Calling report'],
                     selected: _tab,
                     onSelected: (i) => setState(() => _tab = i),
                   ),
@@ -148,7 +149,10 @@ class _CrmPerformancePageState extends State<CrmPerformancePage> {
                     )
                   : _tab == 0
                   ? _LeaderboardTab(api: widget.api)
-                  : _DailyTab(api: widget.api),
+                  : _tab == 1
+                  ? _DailyTab(api: widget.api)
+                  // CRM-Lite calling (23-Dec-2026): thank-you / birthday / kitty calls made.
+                  : const CallingReportView(),
             ),
           ),
         ],

@@ -502,6 +502,28 @@
    ]
   },
   {
+   "id": "sales-showroom-bills",
+   "zone": "insight",
+   "label": "Showroom bills",
+   "goal": "Check every bill of the showroom billing and whose account it went on, with the reason; put a bill on a lead or take it off by hand.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/erp-bills",
+   "routes": [
+    "/app/erp-bills"
+   ]
+  },
+  {
+   "id": "sales-calling",
+   "zone": "work",
+   "label": "Calling",
+   "goal": "Make the day's thank-you, birthday / anniversary and kitty-instalment calls and record how each went; owner/admin set who does which calling.",
+   "entry": "nav-leaf",
+   "primaryRoute": "/app/calling",
+   "routes": [
+    "/app/calling"
+   ]
+  },
+  {
    "id": "report-builder",
    "zone": "insight",
    "label": "Custom reports",

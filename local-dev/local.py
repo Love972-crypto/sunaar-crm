@@ -183,6 +183,13 @@ def setup():
 def api():
     pg()
     env = environment(runtime=True)
+    # Pretend ERP (seed-erp-demo.js): when its tables exist in this same dummy database, the
+    # ERP link reads them. Nothing outside 127.0.0.1 is ever contacted.
+    if psql(DEV_DB, "SELECT to_regclass('payments.v_bill_net') IS NOT NULL", True) == 't':
+        tenant = psql(DEV_DB, "SELECT id FROM anvatrix.tenants WHERE slug = 'sunaar-local-dev'", True)
+        if tenant:
+            env['ERP_DATABASE_URL'] = env['DATABASE_URL']
+            env['ERP_TENANT_ID'] = tenant
     node = shutil.which('node')
     # Bind to loopback only.
     run([node, '-e',

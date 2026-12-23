@@ -12,6 +12,7 @@ import '../../core/snackbars.dart';
 import '../../core/theme.dart';
 import '../../services/auth_api.dart';
 import '../../services/call_log_bridge.dart';
+import '../../services/calling_api.dart';
 import '../../services/call_sync_api.dart';
 import '../../services/movement_lifecycle_coordinator.dart';
 import '../../services/settings_api.dart';
@@ -425,6 +426,38 @@ class _AppShellState extends State<AppShell> {
     });
   }
 
+  /// The person whose calling duties were already asked for during this app run.
+  static String? _callingDutiesAskedFor;
+
+  /// CRM-Lite calling (23-Dec-2026): learn once per sign-in whether this person does thank-you /
+  /// birthday / kitty calling, so "Calling" appears in their menu. Owner/admin always have it.
+  /// Silent on failure — the menu item simply stays hidden.
+  void _ensureCallingDuties(AppState appState) {
+    final user = appState.currentUser;
+    if (user == null || appState.callingDutiesKnown) return;
+    if (const {'super_admin', 'admin'}.contains(user.role)) return;
+    if (_callingDutiesAskedFor == user.id) return;
+    _callingDutiesAskedFor = user.id;
+    CallingApi? api;
+    try {
+      api = context.read<CallingApi>();
+    } catch (_) {
+      api = null; // not provided (a widget test) — nothing to ask
+    }
+    if (api == null) return;
+    final asked = api;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final s = await asked.summary();
+        if (appState.currentUser?.id == user.id) {
+          appState.setCallingDuties(s.myDuties);
+        }
+      } catch (_) {
+        _callingDutiesAskedFor = null; // ask again on the next page
+      }
+    });
+  }
+
   /// The owner whose "hide the HR section" preference was already read from
   /// the workspace settings during this app run (one read per sign-in).
   static String? _ownerMenuSyncedFor;
@@ -467,6 +500,7 @@ class _AppShellState extends State<AppShell> {
     final colors = context.colors;
     final integrationStatus = context.watch<IntegrationStatusController?>();
     _ensureIntegrationStatus(integrationStatus);
+    _ensureCallingDuties(context.read<AppState>());
     final topBar = _TopBar(
       onLogout: _loggingOut ? null : _logout,
       activeNav: widget.activeNav,
@@ -605,6 +639,7 @@ class _AppShellState extends State<AppShell> {
       isAndroidApp: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
       integrationStatus: context.read<IntegrationStatusController?>(),
       hrHiddenForOwner: context.read<AppState>().ownerHrHidden,
+      hasCalling: context.read<AppState>().hasCallingDuty,
     );
     for (final vg in groups) {
       for (final d in vg.items) {
@@ -1400,6 +1435,27 @@ class _NavList extends StatefulWidget {
         allowedRoles: {'super_admin', 'admin', 'manager', 'user'},
         isCrmOnly: true,
       ),
+      // Showroom bills (23-Dec-2026, owner request) — owner/admin: every bill of the showroom
+      // billing and whose account it went on, with the reason; put one on / take one off by hand.
+      _NavDest(
+        'erp-bills',
+        'Showroom bills',
+        Icons.receipt_long_outlined,
+        enabled: true,
+        allowedRoles: {'super_admin', 'admin'},
+        isCrmOnly: true,
+      ),
+      // Calling (23-Dec-2026, owner request) — the CRM-Lite desk: thank-you, birthday /
+      // anniversary and kitty-instalment calls. Owner/admin always; anybody else only once
+      // they are given a calling duty (`callingOnly`).
+      _NavDest(
+        'calling',
+        'Calling',
+        Icons.phone_in_talk_outlined,
+        enabled: true,
+        allowedRoles: {'super_admin', 'admin', 'manager', 'user'},
+        callingOnly: true,
+      ),
       _NavDest(
         'social-inbox',
         'Social Inbox',
@@ -2088,6 +2144,8 @@ class _NavList extends StatefulWidget {
     'crm-reports': '/app/reports/crm',
     'incentives': '/app/incentives',
     'crm-performance': '/app/crm-performance',
+    'erp-bills': '/app/erp-bills',
+    'calling': '/app/calling',
     'crm-settings': '/app/crm-settings',
     'integrations': '/app/integrations',
     'whatsapp-broadcasts': '/app/whatsapp-broadcasts',
@@ -2144,6 +2202,8 @@ class _NavList extends StatefulWidget {
     'crm-reports': AppColors.primary,
     'incentives': AppColors.success,
     'crm-performance': AppColors.accentViolet,
+    'erp-bills': AppColors.accentLime,
+    'calling': AppColors.success,
     'crm-settings': AppColors.tertiary,
     // Organization — hub + sub-group headers.
     'org-overview': AppColors.accentViolet,
@@ -2237,9 +2297,14 @@ class _NavList extends StatefulWidget {
     required bool isCrm,
     required bool isAndroidApp,
     bool hideHr = false,
+    bool hasCalling = false,
   }) {
     final allowed =
         (d.allowedRoles == null || d.allowedRoles!.contains(role)) &&
+        (!d.callingOnly ||
+            hasCalling ||
+            role == 'super_admin' ||
+            role == 'admin') &&
         (!d.isCrmOnly || isCrm) &&
         (!d.androidOnly || isAndroidApp) &&
         (!d.isHrModule || !hideHr);
@@ -2253,6 +2318,7 @@ class _NavList extends StatefulWidget {
         isCrm: isCrm,
         isAndroidApp: isAndroidApp,
         hideHr: hideHr,
+        hasCalling: hasCalling,
       );
       if (v != null) kids.add(v);
     }
@@ -2280,6 +2346,7 @@ class _NavList extends StatefulWidget {
     required bool isAndroidApp,
     IntegrationStatusController? integrationStatus,
     bool hrHiddenForOwner = false,
+    bool hasCalling = false,
   }) {
     // The HR module is hidden for the OWNER only, and only when they opted in.
     final hideHr = hrHiddenForOwner && role == 'super_admin';
@@ -2302,6 +2369,7 @@ class _NavList extends StatefulWidget {
           isCrm: isCrm || role == 'super_admin',
           isAndroidApp: isAndroidApp,
           hideHr: hideHr,
+          hasCalling: hasCalling,
         );
         if (v != null) items.add(v);
       }
@@ -2387,6 +2455,7 @@ class _NavListState extends State<_NavList> {
       isAndroidApp: isAndroidApp,
       integrationStatus: widget.integrationStatus,
       hrHiddenForOwner: hrHidden,
+      hasCalling: appState.hasCallingDuty,
     );
     final palette = context.colors;
     final clayNavigation = widget.expanded || widget.isDrawer;
@@ -3068,6 +3137,7 @@ class _NavDest {
     this.isCrmOnly = false,
     this.androidOnly = false,
     this.isHrModule = false,
+    this.callingOnly = false,
     this.children,
     this.comingSoon = false,
     this.brand,
@@ -3084,6 +3154,10 @@ class _NavDest {
   /// CRM-surface tiles (Leads/Pipeline/Tasks/Dashboard) — hidden from an HR-only
   /// employee (isCrmUser=false) so their nav isn't cluttered with unusable screens.
   final bool isCrmOnly;
+
+  /// The CRM-Lite calling desk: shown to owner/admin always, to anybody else only while they
+  /// hold a calling duty (`AppState.hasCallingDuty`).
+  final bool callingOnly;
 
   /// Android-app-only tiles (e.g. own-device Call logs, which reads the phone's call log via a
   /// MethodChannel) — hidden on web / iOS where the page can't function.
@@ -3124,6 +3198,7 @@ class _NavDest {
     isCrmOnly: isCrmOnly,
     androidOnly: androidOnly,
     isHrModule: isHrModule,
+    callingOnly: callingOnly,
     children: kids,
     comingSoon: comingSoon,
     brand: brand,
@@ -3178,6 +3253,8 @@ class _MobileBottomNav extends StatelessWidget {
         'crm-reports',
         'incentives',
         'crm-performance',
+        'erp-bills',
+        'calling',
         'movement-live',
         'users',
         'branches',
@@ -3261,6 +3338,8 @@ class _MobileBottomNav extends StatelessWidget {
       'crm-reports',
       'incentives',
       'crm-performance',
+      'erp-bills',
+      'calling',
       'sync-health',
       'coaching-queue',
       'users',
@@ -3339,6 +3418,7 @@ class _MobileBottomNav extends StatelessWidget {
       isAndroidApp: isAndroidApp,
       integrationStatus: integrationStatus,
       hrHiddenForOwner: hrHidden,
+      hasCalling: appState.hasCallingDuty,
     );
 
     // Flatten to the visible NAVIGABLE leaves, de-duped, preserving group order.
@@ -3365,11 +3445,21 @@ class _MobileBottomNav extends StatelessWidget {
 
     // Primary picks: role-aware priority first, then any visible-but-unlisted
     // destination (keeps the result deterministic and exhaustive).
-    final priority = _priorityFor(
+    final basePriority = _priorityFor(
       isCrm: isCrm || role == 'super_admin',
       role: role,
       hrHidden: hrHidden,
     );
+    // Somebody whose job is the calling desk (CRM-Lite) gets Calling right after Punch In.
+    final callingFirst =
+        appState.hasCallingDuty && role != 'super_admin' && role != 'admin';
+    final priority = !callingFirst
+        ? basePriority
+        : [
+            if (basePriority.isNotEmpty) basePriority.first,
+            'calling',
+            ...basePriority.skip(1),
+          ];
     final ordered = <_NavDest>[
       for (final id in priority)
         if (byId.containsKey(id)) byId[id]!,

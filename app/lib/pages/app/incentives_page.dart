@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/date_format.dart';
@@ -30,7 +31,9 @@ import 'app_shell.dart';
 // as 2 or 3 bills. The page shows the result per person AND every entry of the month with why it
 // counted or was left out — so the owner can check the sum instead of trusting it.
 //
-// Also here: the owner's rules (edit), and the Conversion report CSV (the old site's export).
+// Also here: the rules (owner / admin edit), and the Conversion report CSV (the old site's export).
+// From the rules' start month (23-Dec-2026) bills arrive from the showroom billing by themselves;
+// "Showroom bills" opens the list of them.
 // ============================================================================
 
 const Key incentivesHeaderKey = ValueKey<String>('incentives-header');
@@ -242,6 +245,16 @@ class _IncentivesPageState extends State<IncentivesPage> {
           variant: AppButtonVariant.secondary,
           keepLabelOnMobile: true,
           onPressed: _editRules,
+        ),
+      // The showroom bills behind the incentive, each with why it was or was not credited.
+      if (d != null && d.canEditRules)
+        AppButton(
+          key: const ValueKey('incentives-open-erp-bills'),
+          label: 'Showroom bills',
+          icon: Icons.receipt_long_outlined,
+          variant: AppButtonVariant.secondary,
+          keepLabelOnMobile: true,
+          onPressed: () => context.go('/app/erp-bills'),
         ),
       // The Conversion report is the whole workspace's — not offered on a personal view.
       if (!_mine)
@@ -540,6 +553,7 @@ class _IncentivesPageState extends State<IncentivesPage> {
       ),
       'counted' => ('Counted', AppChipVariant.success),
       'split' => ('Split bill', AppChipVariant.info),
+      'later_month' => ('Later month', AppChipVariant.neutral),
       _ => ('Duplicate', AppChipVariant.warning),
     };
     final why = switch (e.status) {
@@ -548,6 +562,10 @@ class _IncentivesPageState extends State<IncentivesPage> {
       'counted' => null,
       'split' =>
         'Added to the bill of ${formatDate(e.countedBillDate)}'
+            '${e.countedAgentName == null ? '' : ' (${e.countedAgentName})'}',
+      'later_month' =>
+        'Only the month of the first purchase counts — this customer first bought on '
+            '${formatDate(e.countedBillDate)}'
             '${e.countedAgentName == null ? '' : ' (${e.countedAgentName})'}',
       _ =>
         'Customer already counted on ${formatDate(e.countedBillDate)}'
@@ -587,6 +605,7 @@ class _IncentivesPageState extends State<IncentivesPage> {
               formatDate(e.billDate),
               _rupees(e.purchaseAmount),
               if (e.agentName != null) e.agentName!,
+              if (e.fromErp) 'from billing',
             ].join(' · '),
             style: TextStyle(color: colors.textSecondary, fontSize: 12),
           ),
@@ -604,9 +623,18 @@ class _IncentivesPageState extends State<IncentivesPage> {
 
   Widget _rulesCard(IncentiveRules r) {
     final colors = context.colors;
+    final from = r.monthRuleFrom;
     final lines = <String>[
       'A bill is a customer (showroom code + Customer ID). Each customer counts once, for all time.',
-      'Bills of the same customer within ${r.splitWindowDays} days are split bills: their amounts are added together.',
+      if (from == null)
+        'Bills of the same customer within ${r.splitWindowDays} days are split bills: their amounts are added together.'
+      else ...[
+        'From ${incentiveMonthLabel(from)}: every bill of a customer in the month of their FIRST purchase is added together; purchases in later months do not count.',
+        'From ${incentiveMonthLabel(from)} bills come from the showroom billing by themselves'
+            '${r.callRuleEnabled ? ', for a new customer the CRM person spoke to before the bill${r.callRuleMaxDays > 0 ? ' (within ${r.callRuleMaxDays} days)' : ''}' : ''}'
+            '${r.minBillAmount > 0 ? ', of ${_rupees(r.minBillAmount)} or more' : ''}.',
+        'Before ${incentiveMonthLabel(from)}: bills within ${r.splitWindowDays} days are split bills, added together.',
+      ],
       for (final t in r.bigBillTiers)
         '${_rupees(t.amount)} or more counts as ${t.bills} bills.',
       [

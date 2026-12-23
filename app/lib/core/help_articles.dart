@@ -250,7 +250,39 @@ What each CRM user earns on the bills they converted, one month at a time. The o
 
 Every entry of the month is listed with why it counted (**Counted**) or was left out (**Split bill**, **Duplicate**). Tap a person to see only their entries.
 
-**Rules** (owner only) changes the big-bill amounts and the rate per bill. **Conversion CSV** (owner and admin) downloads every conversion entered between two dates.
+**Rules** (owner and admin) changes the big-bill amounts, the rate per bill and the showroom-bill settings. **Conversion CSV** (owner and admin) downloads every conversion entered between two dates.
+
+**From the start month set in Rules**, bills come from the showroom billing by themselves and only the month of a customer's first purchase counts: every bill of that month is added together, and purchases in later months show as **Later month**.
+''',
+  // ── Showroom bills + Calling (23-Dec-2026) ─────────────────────────────────────
+  'erp-bills': '''
+# Showroom bills
+
+Every bill made in the showroom billing, and whose account it went on. Owner and admin only.
+
+A bill is put on a CRM person **by itself** when all of this is true:
+
+- a lead in the CRM has the bill's mobile number;
+- the CRM person who holds that lead had a **connected call** with that number on or before the bill date;
+- the customer had **never bought before** that first conversation;
+- it is a real sale above zero (not an advance, not fully returned).
+
+Every other bill shows the reason: **No call before bill**, **Old customer**, **Later month**, **No lead**, **No usable number**, **Not a sale**.
+
+Open a bill to **Put on a lead**, **Take this bill off**, or **Hand back to the rules**. A hand decision needs a reason, shows a lock, and is left alone by the automatic rules until it is handed back.
+''',
+  'calling': '''
+# Calling
+
+Three calling lists, made by the system every morning from the showroom billing:
+
+- **Thank you** — everyone who bought yesterday. One call per customer, however many bills.
+- **Birthday / anniversary** — customers whose day is today.
+- **Kitty instalment** — customers with an instalment pending this month; the most pending first.
+
+Tap **Call**, then **Result** to record how it went. Whether the call was made and picked up is read from your phone's call log by itself.
+
+Owner and admin: **Who calls what** ticks the calling each person does — the list is shared equally among them — and **Give to** moves one call to somebody else. The **Calling report** is a tab of Team performance.
 ''',
   // ── Calls: reliability ──────────────────────────────────────────────────────
   'sync-health': '''

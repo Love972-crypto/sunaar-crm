@@ -301,7 +301,13 @@ BEGIN
     -- amounts, the showroom's customer id + mobile). Tenant sales data, read/written by
     -- routes/leadConversions.js on req.db (tenant_iso_). Omitting it = a SILENT cross-tenant leak
     -- of one company's sales. Created by migrate-lead-conversions.sql (beforeRls).
-    'lead_conversions'
+    'lead_conversions',
+    -- 23-Dec-2026 — ERP link. The mirror of the showroom ERP holds every customer's name, mobile,
+    -- birthday and every bill's value; the calling tables hold who was rung and what was said.
+    -- All tenant data: read on req.db by routes/erp.js + routes/calling.js, written by
+    -- jobs/erpSyncSweeper.js through the platform policy. Created by migrate-erp-link.sql (beforeRls).
+    'erp_customers','erp_bills','erp_kitty_accounts','erp_sync_state',
+    'calling_duties','calling_tasks'
   ] LOOP
     EXECUTE format('ALTER TABLE anvatrix.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE anvatrix.%I FORCE  ROW LEVEL SECURITY', t);

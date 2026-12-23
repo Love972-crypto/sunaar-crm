@@ -34,8 +34,20 @@ const DEFAULT_RULES = Object.freeze({
   big_bill_tiers: Object.freeze([
     Object.freeze({ amount: 1500000, bills: 2 }),
     Object.freeze({ amount: 2500000, bills: 3 }),
+    Object.freeze({ amount: 5000000, bills: 4 }),
   ]),
   split_window_days: 2,
+  // 23-Dec-2026, owner request — the "first month" rule. For a customer whose first bill is in
+  // this month or later, EVERY bill of that first calendar month is added up and the total
+  // decides the bill count; a bill in a later month is not counted. Customers whose first bill
+  // is in an earlier month keep the old rule (split bills within split_window_days), so no
+  // earlier month's incentive changes. null = the old rule for everybody.
+  month_rule_from: '2027-01',
+  // When bills come from the ERP by themselves (services/erpBillMatch.js): the CRM person must
+  // have spoken to the customer on or before the bill's date — any time before when max_days is
+  // 0, otherwise within that many days — and the bill must be above min_bill_amount.
+  call_rule: Object.freeze({ enabled: true, max_days: 0 }),
+  min_bill_amount: 0,
 });
 
 const MAX_TIERS = 5;
@@ -84,7 +96,28 @@ function validateRules(raw) {
   const win = raw.split_window_days === undefined ? DEFAULT_RULES.split_window_days : Number(raw.split_window_days);
   if (!isInt(win) || win < 0 || win > 7) return { error: 'invalid_split_window_days' };
 
-  return { rules: { slabs, big_bill_tiers: tiers, split_window_days: win } };
+  let monthFrom = raw.month_rule_from === undefined ? DEFAULT_RULES.month_rule_from : raw.month_rule_from;
+  if (monthFrom === '') monthFrom = null;
+  if (monthFrom !== null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(monthFrom))) return { error: 'invalid_month_rule_from' };
+
+  const callIn = raw.call_rule === undefined ? DEFAULT_RULES.call_rule : raw.call_rule;
+  if (!callIn || typeof callIn !== 'object' || typeof callIn.enabled !== 'boolean') return { error: 'invalid_call_rule' };
+  const maxDays = callIn.max_days === undefined ? 0 : Number(callIn.max_days);
+  if (!isInt(maxDays) || maxDays < 0 || maxDays > 3650) return { error: 'invalid_call_rule_days' };
+
+  const minBill = raw.min_bill_amount === undefined ? DEFAULT_RULES.min_bill_amount : Number(raw.min_bill_amount);
+  if (!(minBill >= 0) || minBill > 999999999999) return { error: 'invalid_min_bill_amount' };
+
+  return {
+    rules: {
+      slabs,
+      big_bill_tiers: tiers,
+      split_window_days: win,
+      month_rule_from: monthFrom,
+      call_rule: { enabled: callIn.enabled, max_days: maxDays },
+      min_bill_amount: Math.round(minBill * 100) / 100,
+    },
+  };
 }
 
 // The rules in force: what was saved, or the defaults when nothing valid is stored.
@@ -98,6 +131,9 @@ function rulesFromSettings(settings) {
     slabs: DEFAULT_RULES.slabs.map((s) => ({ ...s })),
     big_bill_tiers: DEFAULT_RULES.big_bill_tiers.map((t) => ({ ...t })),
     split_window_days: DEFAULT_RULES.split_window_days,
+    month_rule_from: DEFAULT_RULES.month_rule_from,
+    call_rule: { ...DEFAULT_RULES.call_rule },
+    min_bill_amount: DEFAULT_RULES.min_bill_amount,
     is_default: true,
   };
 }
@@ -154,7 +190,7 @@ function invoiceLines(row) {
  * rows: [{ id, agent_id, showroom_code, store_customer_id, customer_mobile, purchase_amount,
  *          bill_date 'YYYY-MM-DD', created_at, …anything else is passed through }]
  * Each returned entry carries: unique_id, unique_id_2, month (of its own bill date), status
- * ('counted' | 'split' | 'duplicate'), counted_bills (0 unless counted), counted_value (the
+ * ('counted' | 'split' | 'duplicate' | 'later_month'), counted_bills (0 unless counted), counted_value (the
  * combined value the bill count was decided on; counted only), counted_entry_id.
  *
  * The SAME invoice number entered again for the customer is a repeat entry, not a split part:
@@ -174,10 +210,16 @@ function classifyEntries(rows, rules) {
   for (const [key, list] of groups) {
     const kept = list[0];
     const keptDay = dayNumber(kept.bill_date);
+    // The "first month" rule: the customer's first bill is in/after rules.month_rule_from, so
+    // every bill of that calendar month is added in and a later month is not counted.
+    const keptMonth = kept.bill_date ? String(kept.bill_date).slice(0, 7) : null;
+    const monthRule = !!(rules.month_rule_from && keptMonth && keptMonth >= rules.month_rule_from);
     const isSplit = (r) => {
+      if (monthRule) return !!r.bill_date && String(r.bill_date).slice(0, 7) === keptMonth;
       const d = dayNumber(r.bill_date);
       return keptDay != null && d != null && Math.abs(d - keptDay) <= rules.split_window_days;
     };
+    const notCounted = monthRule ? 'later_month' : 'duplicate';
     // Invoice numbers already counted for this customer — a second entry of the same invoice
     // must not make the bill look bigger than it was.
     const seen = new Set(invoiceLines(kept).map((l) => l.key));
@@ -185,7 +227,7 @@ function classifyEntries(rows, rules) {
     const statusOf = new Map();
     for (let i = 1; i < list.length; i += 1) {
       const r = list[i];
-      if (!isSplit(r)) { statusOf.set(r, 'duplicate'); continue; }
+      if (!isSplit(r)) { statusOf.set(r, notCounted); continue; }
       const lines = invoiceLines(r);
       if (lines.length === 0) { paise += toPaise(r.purchase_amount); statusOf.set(r, 'split'); continue; }
       let fresh = 0;

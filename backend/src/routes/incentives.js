@@ -7,7 +7,7 @@
 //                                             Anyone else: ONLY their own row and entries (scope
 //                                             "mine") — 21-Dec-2026, owner request.
 //   GET /v1/incentives/rules                  the rules in force (defaults until the owner saves)
-//   PUT /v1/incentives/rules                  save them — the OWNER (super_admin) only
+//   PUT /v1/incentives/rules                  save them — owner or admin (23-Dec-2026, owner request)
 //   GET /v1/incentives/conversions/export     the old site's Conversion report CSV (?from=&to=)
 //
 // The incentive is CALCULATED, never stored: every read applies the rules (services/incentives.js)
@@ -30,7 +30,6 @@ const { tableReady, tenantInfo, purchaseRows } = require('../services/incentiveD
 const router = express.Router();
 
 const ADMIN = requireRole('super_admin', 'admin');
-const OWNER = requireRole('super_admin');
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const TZ_SQL = `COALESCE(NULLIF(t.settings->>'timezone', ''), 'Asia/Kolkata')`;
@@ -57,6 +56,9 @@ const publicRules = (r) => ({
   slabs: r.slabs,
   big_bill_tiers: r.big_bill_tiers,
   split_window_days: r.split_window_days,
+  month_rule_from: r.month_rule_from,
+  call_rule: r.call_rule,
+  min_bill_amount: r.min_bill_amount,
   is_default: r.is_default === true,
 });
 
@@ -76,7 +78,7 @@ router.get('/', authRequired, tenantContext, async (req, res, next) => {
     const base = {
       month,
       rules: publicRules(rules),
-      can_edit_rules: req.auth.role === 'super_admin',
+      can_edit_rules: req.auth.role === 'super_admin' || req.auth.role === 'admin',
       scope: mine ? 'mine' : 'all',
     };
 
@@ -107,6 +109,7 @@ router.get('/', authRequired, tenantContext, async (req, res, next) => {
         bill_date: e.bill_date,
         purchase_amount: e.purchase_amount,
         status: e.status,
+        source: e.entry_source || 'manual',
         counted_bills: e.counted_bills,
         counted_value: e.counted_value,
         counted_bill_date: e.status === 'counted' ? null : e.counted_bill_date,
@@ -140,11 +143,27 @@ router.get('/rules', authRequired, tenantContext, ADMIN, async (req, res, next) 
 });
 
 // ── PUT /v1/incentives/rules ──────────────────────────────────────────────────
-// The whole rule set. Owner only: it changes what every CRM user is paid.
-router.put('/rules', authRequired, tenantContext, OWNER, async (req, res, next) => {
-  const v = validateRules(req.body);
-  if (!v.rules) return res.status(400).json({ error: 'invalid_rules', detail: v.error });
+// The whole rule set. It changes what every CRM user is paid — owner or admin (the owner asked
+// on 23-Dec-2026 that an admin can change every one of these numbers too).
+// The showroom-bill settings (23-Dec-2026) that an app from before that day does not know about.
+const NEWER_RULE_KEYS = ['month_rule_from', 'call_rule', 'min_bill_amount'];
+
+router.put('/rules', authRequired, tenantContext, ADMIN, async (req, res, next) => {
   try {
+    // An older app (it sends only slabs / big-bill levels / split days) must not silently put the
+    // showroom-bill settings back to their defaults: whatever it leaves out stays as saved.
+    let body = req.body;
+    if (body && typeof body === 'object' && !Array.isArray(body) && NEWER_RULE_KEYS.some((k) => body[k] === undefined)) {
+      const { rows: cur } = await req.db.query(
+        `SELECT settings FROM anvatrix.tenants WHERE id = $1 FOR UPDATE`, [req.auth.tenantId]
+      );
+      if (cur.length === 0) return res.status(404).json({ error: 'not_found' });
+      const saved = rulesFromSettings(cur[0].settings);
+      body = { ...body };
+      for (const k of NEWER_RULE_KEYS) if (body[k] === undefined) body[k] = saved[k];
+    }
+    const v = validateRules(body);
+    if (!v.rules) return res.status(400).json({ error: 'invalid_rules', detail: v.error });
     const { rows } = await req.db.query(
       `UPDATE anvatrix.tenants
           SET settings = jsonb_set(COALESCE(settings, '{}'::jsonb), '{incentive_rules}', $2::jsonb, true)
@@ -186,7 +205,7 @@ router.get('/conversions/export', authRequired, tenantContext, ADMIN, async (req
          JOIN anvatrix.customers c ON c.id = lc.customer_id AND c.tenant_id = lc.tenant_id
          LEFT JOIN anvatrix.branches b ON b.id = lc.branch_id AND b.tenant_id = lc.tenant_id
          LEFT JOIN anvatrix.users u ON u.id = lc.agent_id AND u.tenant_id = lc.tenant_id
-        WHERE lc.tenant_id = $1
+        WHERE lc.tenant_id = $1 AND lc.voided_at IS NULL
           AND ($2::date IS NULL OR (lc.created_at AT TIME ZONE ${TZ_SQL})::date >= $2::date)
           AND ($3::date IS NULL OR (lc.created_at AT TIME ZONE ${TZ_SQL})::date <= $3::date)
         ORDER BY lc.created_at, lc.id`,

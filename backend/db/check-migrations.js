@@ -1669,6 +1669,73 @@ async function main() {
       }
     }
 
+    rows.push(['── ERP link + CRM-Lite calling (23-Dec-2026) ──', null]);
+    {
+      const erpTables = {
+        erp_customers: ['tenant_id', 'erp_customer_key', 'branch_code', 'cust_id', 'name', 'mobile10',
+          'birthday', 'anniversary', 'first_purchase_date', 'synced_at', 'do_not_contact'],
+        erp_bills: ['tenant_id', 'erp_bill_key', 'branch_code', 'invoice_no', 'bill_date',
+          'erp_customer_key', 'customer_name', 'mobile10', 'net_amount', 'is_sale', 'is_fully_returned',
+          'match_status', 'matched_customer_id', 'matched_agent_id', 'conversion_id', 'decided_at',
+          'locked_by', 'lock_reason', 'synced_at'],
+        erp_kitty_accounts: ['tenant_id', 'account_key', 'branch_code', 'cust_id', 'customer_name',
+          'mobile10', 'scheme_type', 'scheme_account_no', 'installment_amount', 'total_installments',
+          'paid_installments', 'pending_installments', 'draw_date', 'last_payment_date',
+          'is_actionable', 'synced_at'],
+        erp_sync_state: ['tenant_id', 'bills_from', 'bills_synced_at', 'masters_synced_at',
+          'tasks_built_for', 'last_error', 'last_error_at', 'counts', 'updated_at'],
+        calling_duties: ['tenant_id', 'user_id', 'kind', 'created_at'],
+        calling_tasks: ['id', 'tenant_id', 'kind', 'dedupe_key', 'due_date', 'customer_name', 'mobile10',
+          'erp_customer_key', 'branch_code', 'detail', 'assigned_to_user_id', 'status', 'outcome',
+          'note', 'completed_at', 'completed_by', 'created_at'],
+      };
+      for (const [table, cols] of Object.entries(erpTables)) {
+        const exists = await tableExists(table);
+        rows.push([`table  ${table}`, exists]);
+        if (!exists) continue;
+        rows.push([`cols   ${table} (all ${cols.length})`, await colsExist(table, cols)]);
+        const sec = (await c.query(
+          `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE oid = ('anvatrix.' || $1)::regclass`,
+          [table]
+        )).rows[0];
+        rows.push([`rls    ${table} ON + FORCED`, !!(sec && sec.relrowsecurity && sec.relforcerowsecurity)]);
+        rows.push([`policy tenant_iso_${table}`, (await c.query(
+          `SELECT EXISTS (SELECT 1 FROM pg_policies
+                           WHERE schemaname = 'anvatrix' AND tablename = $1
+                             AND policyname = 'tenant_iso_' || $1) AS x`,
+          [table]
+        )).rows[0].x]);
+      }
+      if (await tableExists('erp_bills')) {
+        rows.push(['check  erp_bills_status_chk', await constraintDefIncludesAll('erp_bills', 'erp_bills_status_chk',
+          ['pending', 'before_start', 'credited', 'no_lead', 'no_call', 'old_customer', 'later_month', 'not_a_sale', 'no_customer', 'removed'])]);
+        rows.push(['index  ix_erp_bills_status', await indexExists('ix_erp_bills_status')]);
+        rows.push(['index  ix_erp_bills_mobile', await indexExists('ix_erp_bills_mobile')]);
+      }
+      if (await tableExists('erp_customers')) {
+        rows.push(['index  ix_erp_customers_mobile', await indexExists('ix_erp_customers_mobile')]);
+        rows.push(['index  ix_erp_customers_birthday', await indexExists('ix_erp_customers_birthday')]);
+        rows.push(['index  ix_erp_customers_anniversary', await indexExists('ix_erp_customers_anniversary')]);
+      }
+      if (await tableExists('calling_tasks')) {
+        rows.push(['uniq   calling_tasks_dedupe_uq', await constraintExists('calling_tasks', 'calling_tasks_dedupe_uq')]);
+        rows.push(['check  calling_tasks_kind_chk', await constraintDefIncludesAll('calling_tasks', 'calling_tasks_kind_chk',
+          ['thank_you', 'birthday', 'anniversary', 'kitty'])]);
+        rows.push(['index  ix_calling_tasks_assignee', await indexExists('ix_calling_tasks_assignee')]);
+      }
+      if (await tableExists('calling_duties')) {
+        rows.push(['check  calling_duties_kind_chk', await constraintDefIncludesAll('calling_duties', 'calling_duties_kind_chk',
+          ['thank_you', 'celebration', 'kitty'])]);
+      }
+      if (await tableExists('lead_conversions')) {
+        rows.push(['cols   lead_conversions source / erp_bill_key / void (5)', await colsExist('lead_conversions',
+          ['source', 'erp_bill_key', 'voided_at', 'voided_by', 'void_reason'])]);
+        rows.push(['check  lead_conversions_source_chk', await constraintDefIncludesAll('lead_conversions',
+          'lead_conversions_source_chk', ['manual', 'erp'])]);
+        rows.push(['index  ux_lead_conversions_erp_bill', await indexExists('ux_lead_conversions_erp_bill')]);
+      }
+    }
+
     const { missing, warnings } = summarizeMigrationRows(rows);
     console.log('\n  Anvatrix migration status (Day 33–35)\n  ' + '─'.repeat(58));
     for (const [name, ok, severity = 'required'] of rows) {

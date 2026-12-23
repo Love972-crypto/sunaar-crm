@@ -364,7 +364,28 @@ void main() {
           {'amount': 2500000.0, 'bills': 3},
         ],
         'split_window_days': 2,
+        // The showroom-bill settings (23-Dec-2026) always travel with the rest.
+        'month_rule_from': null,
+        'call_rule': {'enabled': true, 'max_days': 0},
+        'min_bill_amount': 0.0,
       });
+      expect(
+        IncentiveRules.fromJson(const {
+          'slabs': [],
+          'big_bill_tiers': [],
+          'month_rule_from': '2027-01',
+          'call_rule': {'enabled': false, 'max_days': 30},
+          'min_bill_amount': 500,
+        }).toJson(),
+        {
+          'slabs': [],
+          'big_bill_tiers': [],
+          'split_window_days': 2,
+          'month_rule_from': '2027-01',
+          'call_rule': {'enabled': false, 'max_days': 30},
+          'min_bill_amount': 500.0,
+        },
+      );
     });
 
     test('the editor refuses a rule set that makes no sense', () {

@@ -97,6 +97,8 @@ const messageRoutes = require('./routes/messages');
 const leadConversionRoutes = require('./routes/leadConversions'); // Conversion Details of a Won lead
 const incentiveRoutes = require('./routes/incentives'); // CRM incentive + Conversion report CSV
 const crmPerformanceRoutes = require('./routes/crmPerformance'); // leaderboard, daily report, per-CRM dashboard
+const erpRoutes = require('./routes/erp'); // ERP link: mirrored showroom bills + the admin's decisions
+const callingRoutes = require('./routes/calling'); // CRM-Lite calling list, duties and report
 const eventsRoutes = require('./routes/events');
 const automationRoutes = require('./routes/automations'); // Day 123 — workflow automation rule CRUD
 // Day 131/136 — outbound tenant webhooks: subscription CRUD + delivery ledger (admin-tier).
@@ -114,6 +116,7 @@ const reportScheduleSweeper = require('./jobs/reportScheduleSweeper');
 const leadScoringSweeper = require('./jobs/leadScoringSweeper'); // D166 — rule-based lead scoring
 const importCleanupSweeper = require('./jobs/importCleanupSweeper');
 const followupDigestSweeper = require('./jobs/followupDigestSweeper'); // morning "Today's follow-ups" list
+const erpSyncSweeper = require('./jobs/erpSyncSweeper'); // ERP link: bills every 10 min, calling list daily
 const callRecordingCleanupSweeper = require('./jobs/callRecordingCleanupSweeper');
 const callRecordingExpirySweeper = require('./jobs/callRecordingExpirySweeper');
 const callLogRetentionSweeper = require('./jobs/callLogRetentionSweeper');
@@ -321,6 +324,8 @@ app.use('/v1/customers', messageRoutes); // POST /:id/messages — gated WhatsAp
 app.use('/v1/customers', leadConversionRoutes); // GET/POST /:id/conversions — the bill of a Won lead
 app.use('/v1/incentives', incentiveRoutes); // monthly CRM incentive, its rules, Conversion report CSV
 app.use('/v1/crm-performance', crmPerformanceRoutes); // leaderboard, daily report, one CRM user's dashboard
+app.use('/v1/erp', erpRoutes); // ERP bills: status, list, credit / remove / hand back, sync now
+app.use('/v1/calling', callingRoutes); // CRM-Lite: thank-you / birthday-anniversary / kitty calls
 app.use('/v1/events', eventsRoutes); // SSE real-time change stream (services/realtime.js)
 app.use('/v1/automations', automationRoutes); // Day 123 — workflow automation rules (admin-tier)
 app.use('/v1/custom-fields', customFieldRoutes);
@@ -491,6 +496,8 @@ function start() {
   slaSweeper.start();
   // Morning follow-up list (20-Dec-2026). Only here (inside start()) so test requires never spin a timer.
   followupDigestSweeper.start();
+  // ERP link (23-Dec-2026). Starts ONLY when ERP_DATABASE_URL + ERP_TENANT_ID are set.
+  erpSyncSweeper.start();
   // Day 177 — scheduled report-email sweeper. Only here (inside start()) so test requires never spin a timer.
   reportScheduleSweeper.start();
   // D166 — rule-based lead scoring sweeper (re-scores stale customers → customers.score_computed).
@@ -570,6 +577,7 @@ function start() {
         await reminderSweeper.stop();
         await slaSweeper.stop();
         await followupDigestSweeper.stop();
+        await erpSyncSweeper.stop();
         await reportScheduleSweeper.stop();
         await leadScoringSweeper.stop();
         await importCleanupSweeper.stop();

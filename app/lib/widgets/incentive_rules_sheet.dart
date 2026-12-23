@@ -18,6 +18,10 @@ import 'form_section.dart';
 //   • Big bill: "a customer whose purchase reaches ₹X counts as N bills" — one line per level
 //     (default ₹15,00,000 → 2 bills, ₹25,00,000 → 3 bills). Levels can be added and removed.
 //   • Slab rates: the rupees paid per bill for each bill range of the month.
+//   • Showroom bills (23-Dec-2026): the month from which bills come from the billing by
+//     themselves and only the customer's first month counts; whether a conversation before the
+//     bill is required (and within how many days); the smallest bill that counts.
+// Owner and admin can both edit.
 // Saved for the whole workspace; the incentive is re-worked from these the moment they change.
 // ============================================================================
 
@@ -35,6 +39,8 @@ Future<IncentiveRules?> showIncentiveRulesSheet(
 String? incentiveRulesProblem({
   required List<({String amount, String bills})> tiers,
   required List<String> rates,
+  String callDays = '0',
+  String minBill = '0',
 }) {
   final parsed = <({double amount, int bills})>[];
   for (final t in tiers) {
@@ -61,7 +67,47 @@ String? incentiveRulesProblem({
     final rate = double.tryParse(r.trim());
     if (rate == null || rate < 0) return 'Enter the rate for every slab.';
   }
+  final days = int.tryParse(callDays.trim().isEmpty ? '0' : callDays.trim());
+  if (days == null || days < 0 || days > 3650) {
+    return 'Days before the bill must be 0 to 3650 (0 = any time before).';
+  }
+  final min = double.tryParse(minBill.trim().isEmpty ? '0' : minBill.trim());
+  if (min == null || min < 0) return 'Enter the smallest bill amount (0 for any).';
   return null;
+}
+
+const _ruleMonths = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+/// `2027-01` → `January 2027`.
+@visibleForTesting
+String ruleMonthLabel(String month) {
+  final y = int.tryParse(month.substring(0, 4));
+  final m = int.tryParse(month.substring(5, 7));
+  if (y == null || m == null || m < 1 || m > 12) return month;
+  return '${_ruleMonths[m - 1]} $y';
+}
+
+/// The month [by] months away from [month] (`YYYY-MM`).
+@visibleForTesting
+String shiftRuleMonth(String month, int by) {
+  final d = DateTime(
+    int.parse(month.substring(0, 4)),
+    int.parse(month.substring(5, 7)) + by,
+  );
+  return '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}';
 }
 
 class _TierRow {
@@ -107,6 +153,25 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
   ];
   bool _working = false;
 
+  // Showroom bills.
+  late String? _monthFrom = widget.rules.monthRuleFrom;
+  late bool _callRule = widget.rules.callRuleEnabled;
+  late final _callDays = TextEditingController(
+    text: '${widget.rules.callRuleMaxDays}',
+  );
+  late final _minBill = TextEditingController(
+    text: _plain(widget.rules.minBillAmount),
+  );
+
+  /// The month offered when the switch is turned on: what was saved, else next month.
+  String get _defaultMonth {
+    final saved = widget.rules.monthRuleFrom;
+    if (saved != null) return saved;
+    final now = DateTime.now();
+    final next = DateTime(now.year, now.month + 1);
+    return '${next.year.toString().padLeft(4, '0')}-${next.month.toString().padLeft(2, '0')}';
+  }
+
   @override
   void dispose() {
     for (final t in _tiers) {
@@ -115,6 +180,8 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
     for (final r in _rates) {
       r.dispose();
     }
+    _callDays.dispose();
+    _minBill.dispose();
     super.dispose();
   }
 
@@ -123,6 +190,8 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
       for (final t in _tiers) (amount: t.amount.text, bills: t.bills.text),
     ],
     rates: [for (final r in _rates) r.text],
+    callDays: _callDays.text,
+    minBill: _minBill.text,
   );
 
   Future<void> _save() async {
@@ -144,6 +213,10 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
           ),
       ],
       splitWindowDays: widget.rules.splitWindowDays,
+      monthRuleFrom: _monthFrom,
+      callRuleEnabled: _callRule,
+      callRuleMaxDays: int.tryParse(_callDays.text.trim()) ?? 0,
+      minBillAmount: double.tryParse(_minBill.text.trim()) ?? 0,
     );
     setState(() => _working = true);
     try {
@@ -158,7 +231,7 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
       AppSnack.error(
         context,
         forbidden
-            ? 'Only the owner can change the incentive rules.'
+            ? 'Only the owner or an admin can change the incentive rules.'
             : 'Could not save the rules. Check the numbers and try again.',
       );
     } catch (_) {
@@ -232,6 +305,142 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
     );
   }
 
+  Widget _switchRow({
+    required Key key,
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    final colors = context.colors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: TextStyle(color: colors.textSecondary, fontSize: 12.5),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Switch(key: key, value: value, onChanged: onChanged),
+      ],
+    );
+  }
+
+  List<Widget> _showroomBills() {
+    final colors = context.colors;
+    final month = _monthFrom;
+    return [
+      _switchRow(
+        key: const ValueKey('incentive-erp-switch'),
+        title: 'Take bills from the showroom billing',
+        subtitle:
+            'Bills are put on the CRM person by themselves, and only the month of a '
+            'customer\'s first purchase counts. Staff stop typing purchases in.',
+        value: month != null,
+        onChanged: (on) =>
+            setState(() => _monthFrom = on ? _defaultMonth : null),
+      ),
+      if (month != null) ...[
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          'Starting from',
+          style: TextStyle(
+            color: colors.textSecondary,
+            fontWeight: FontWeight.w700,
+            fontSize: 12.5,
+          ),
+        ),
+        Row(
+          children: [
+            IconButton(
+              key: const ValueKey('incentive-erp-month-prev'),
+              tooltip: 'Earlier month',
+              icon: const Icon(Icons.chevron_left_rounded),
+              onPressed: () =>
+                  setState(() => _monthFrom = shiftRuleMonth(month, -1)),
+            ),
+            Expanded(
+              child: Text(
+                ruleMonthLabel(month),
+                key: const ValueKey('incentive-erp-month'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: colors.textPrimary,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            IconButton(
+              key: const ValueKey('incentive-erp-month-next'),
+              tooltip: 'Later month',
+              icon: const Icon(Icons.chevron_right_rounded),
+              onPressed: () =>
+                  setState(() => _monthFrom = shiftRuleMonth(month, 1)),
+            ),
+          ],
+        ),
+        Text(
+          'Months before this stay exactly as they were worked out.',
+          style: TextStyle(color: colors.textTertiary, fontSize: 12),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        _switchRow(
+          key: const ValueKey('incentive-call-switch'),
+          title: 'Only if they spoke before the bill',
+          subtitle:
+              'The CRM person who holds the lead must have a connected call with that '
+              'number on or before the bill date.',
+          value: _callRule,
+          onChanged: (on) => setState(() => _callRule = on),
+        ),
+        if (_callRule) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            key: const ValueKey('incentive-call-days'),
+            controller: _callDays,
+            label: 'Within how many days before the bill',
+            helper: '0 = any time before the bill',
+            icon: Icons.event_available_outlined,
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(4),
+            ],
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        AppTextField(
+          key: const ValueKey('incentive-min-bill'),
+          controller: _minBill,
+          label: 'Smallest bill that counts (₹)',
+          helper: '0 = any bill above zero',
+          icon: Icons.currency_rupee_rounded,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: _amountFormat,
+          onChanged: (_) => setState(() {}),
+        ),
+      ],
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -300,6 +509,15 @@ class _IncentiveRulesSheetState extends State<_IncentiveRulesSheet> {
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          FormSection(
+            title: 'Showroom bills',
+            icon: Icons.storefront_outlined,
+            subtitle:
+                'Which bills from the showroom billing are put on a CRM person\'s account.',
+            embedded: true,
+            children: _showroomBills(),
           ),
           const SizedBox(height: AppSpacing.lg),
           FormSection(

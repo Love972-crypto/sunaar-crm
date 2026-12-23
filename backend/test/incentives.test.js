@@ -41,8 +41,34 @@ const statusOf = (list) => list.map((e) => `${e.id.slice(-1)}:${e.status}:${e.co
 describe('incentive rules — defaults and validation', () => {
   it('defaults are the owner\'s numbers', () => {
     assert.deepEqual(DEFAULT_RULES.slabs.map((s) => [s.from, s.rate]), [[0, 50], [25, 75], [50, 100], [100, 125]]);
-    assert.deepEqual(DEFAULT_RULES.big_bill_tiers.map((t) => [t.amount, t.bills]), [[1500000, 2], [2500000, 3]]);
+    // 23-Dec-2026: the owner added a fourth step — ₹50,00,000 and above counts as 4 bills.
+    assert.deepEqual(DEFAULT_RULES.big_bill_tiers.map((t) => [t.amount, t.bills]),
+      [[1500000, 2], [2500000, 3], [5000000, 4]]);
+    assert.deepEqual(DEFAULT_RULES.call_rule, { enabled: true, max_days: 0 });
+    assert.equal(DEFAULT_RULES.min_bill_amount, 0);
+    assert.equal(DEFAULT_RULES.month_rule_from, '2027-01');
     assert.equal(RULES.is_default, true);
+  });
+
+  it('the new knobs: start month, call condition, minimum bill — kept when valid, refused when not', () => {
+    const base = { slabs: [{ from: 0, rate: 50 }], big_bill_tiers: [] };
+    const old = validateRules(base).rules;
+    // A rule set saved before these existed still loads, with the defaults filled in.
+    assert.deepEqual([old.month_rule_from, old.call_rule, old.min_bill_amount],
+      ['2027-01', { enabled: true, max_days: 0 }, 0]);
+    const r = validateRules({
+      ...base, month_rule_from: '2026-12', call_rule: { enabled: false, max_days: 30 }, min_bill_amount: 999.999,
+    }).rules;
+    assert.deepEqual([r.month_rule_from, r.call_rule, r.min_bill_amount], ['2026-12', { enabled: false, max_days: 30 }, 1000]);
+    assert.equal(validateRules({ ...base, month_rule_from: null }).rules.month_rule_from, null, 'null = the old rule for everybody');
+    assert.equal(validateRules({ ...base, month_rule_from: '' }).rules.month_rule_from, null);
+    const bad = (extra, why) => assert.equal(validateRules({ ...base, ...extra }).error, why);
+    bad({ month_rule_from: '2026-13' }, 'invalid_month_rule_from');
+    bad({ month_rule_from: 'Jan' }, 'invalid_month_rule_from');
+    bad({ call_rule: { enabled: 'yes' } }, 'invalid_call_rule');
+    bad({ call_rule: { enabled: true, max_days: -1 } }, 'invalid_call_rule_days');
+    bad({ call_rule: { enabled: true, max_days: 1.5 } }, 'invalid_call_rule_days');
+    bad({ min_bill_amount: -5 }, 'invalid_min_bill_amount');
   });
 
   it('nothing saved, or something broken saved → the defaults', () => {
@@ -96,7 +122,9 @@ describe('big bill — value to bill count', () => {
     const b = (v) => billsForValue(RULES, v);
     assert.deepEqual([0, 50000, 1499999.99].map(b), [1, 1, 1]);
     assert.deepEqual([1500000, 2499999.99].map(b), [2, 2]);
-    assert.deepEqual([2500000, 90000000].map(b), [3, 3]);
+    assert.deepEqual([2500000, 4999999.99].map(b), [3, 3]);
+    // 23-Dec-2026: from ₹50,00,000 → 4.
+    assert.deepEqual([5000000, 90000000].map(b), [4, 4]);
   });
 });
 
@@ -202,6 +230,68 @@ describe('classifyEntries — duplicates, split bills, big bills', () => {
     assert.equal(out[1].counted_entry_id, out[0].id);
     assert.equal(out[1].counted_bill_date, '2026-01-31');
     assert.deepEqual(out.map((e) => e.month), ['2026-01', '2026-02']);
+  });
+});
+
+describe('the "first month" rule (23-Dec-2026) — a customer\'s whole first month is one total', () => {
+  const NEW = { ...RULES, month_rule_from: '2027-01' };
+  let n = 0;
+  const bill = (date, amount, over = {}) => {
+    n += 1;
+    return entry({ bill_date: date, purchase_amount: amount, invoices: [{ number: `M-${n}`, amount }], ...over });
+  };
+
+  it('every bill of the first month is added up: 9 + 8 lakh three weeks apart → 17 lakh → 2 bills', () => {
+    const out = classifyEntries([bill('2027-01-03', 900000), bill('2027-01-25', 800000)], NEW);
+    assert.deepEqual(out.map((e) => [e.status, e.counted_bills]), [['counted', 2], ['split', 0]]);
+    assert.equal(out[0].counted_value, 1700000);
+    const { agents } = summarizeMonth(out, '2027-01', NEW);
+    assert.deepEqual([agents[0].bills, agents[0].customers, agents[0].big_bills], [2, 1, 1]);
+  });
+
+  it('the steps: above 0 → 1, 15 lakh → 2, 25 lakh → 3, 50 lakh → 4', () => {
+    const month = (...amounts) => classifyEntries(amounts.map((a, i) => bill(`2027-02-${String(2 + i * 9).padStart(2, '0')}`, a)), NEW)[0].counted_bills;
+    assert.equal(month(40000), 1);
+    assert.equal(month(1000000, 499999), 1);
+    assert.equal(month(1000000, 500000), 2);
+    assert.equal(month(1000000, 1000000, 500000), 3);
+    assert.equal(month(2000000, 2000000, 1000000), 4);
+    assert.equal(month(9000000), 4);
+  });
+
+  it('a bill in a LATER month is not counted — and says so', () => {
+    const out = classifyEntries([bill('2027-01-28', 900000), bill('2027-02-02', 800000)], NEW);
+    // Under the old rule these two (5 days apart) were NOT a split either; now the reason is the month.
+    assert.deepEqual(out.map((e) => [e.status, e.counted_bills]), [['counted', 1], ['later_month', 0]]);
+    const feb = summarizeMonth(out, '2027-02', NEW);
+    assert.deepEqual([feb.totals.bills, feb.totals.removed, feb.totals.amount], [0, 1, 0]);
+  });
+
+  it('31-Jan and 1-Feb: next day, but another month → not added (the old 2-day rule would have)', () => {
+    const rows = [bill('2027-01-31', 900000), bill('2027-02-01', 800000)];
+    assert.deepEqual(classifyEntries(rows, NEW).map((e) => e.status), ['counted', 'later_month']);
+    assert.deepEqual(classifyEntries(rows, { ...RULES, month_rule_from: null }).map((e) => e.status), ['counted', 'split']);
+  });
+
+  it('months BEFORE the start month are worked out exactly as before', () => {
+    const rows = [bill('2026-12-03', 900000), bill('2026-12-25', 800000), bill('2026-12-04', 700000)];
+    const out = classifyEntries(rows, NEW);
+    // Old rule: only the bill within 2 days is added (9 + 7 = 16 lakh → 2); the one 22 days later is a duplicate.
+    assert.deepEqual(out.map((e) => e.status), ['counted', 'duplicate', 'split']);
+    assert.deepEqual([out[0].counted_value, out[0].counted_bills], [1600000, 2]);
+  });
+
+  it('a customer first counted before the start stays on the old rule in later months too', () => {
+    const out = classifyEntries([bill('2026-12-30', 50000), bill('2027-01-15', 60000)], NEW);
+    assert.deepEqual(out.map((e) => e.status), ['counted', 'duplicate']);
+  });
+
+  it('the same invoice entered twice in the month is not added twice', () => {
+    const rows = [bill('2027-03-02', 900000), bill('2027-03-09', 900000, { invoices: [{ number: 'SAME-1', amount: 900000 }] }),
+      bill('2027-03-20', 900000, { invoices: [{ number: 'same -1', amount: 900000 }] })];
+    const out = classifyEntries(rows, NEW);
+    assert.deepEqual(out.map((e) => e.status), ['counted', 'split', 'duplicate']);
+    assert.equal(out[0].counted_value, 1800000);
   });
 });
 
@@ -510,7 +600,7 @@ describe('GET /v1/incentives', () => {
     if (!ready) return t.skip(SKIP);
     const r = await api('GET', '/v1/incentives?month=2026-02', { token: tokens.admin });
     assert.equal(r.status, 200);
-    assert.equal(r.json.can_edit_rules, false, 'an admin reads but does not edit the rules');
+    assert.equal(r.json.can_edit_rules, true, 'an admin can change the rules too (23-Dec-2026, owner request)');
     assert.deepEqual([r.json.totals.entries, r.json.totals.bills, r.json.totals.removed, r.json.totals.amount],
       [1, 0, 1, 0]);
   });
@@ -597,13 +687,51 @@ describe('incentive rules API', () => {
     split_window_days: 2,
   };
 
-  it('only the owner may change them', async (t) => {
+  it('a manager or a CRM user may not change them', async (t) => {
     if (!ready) return t.skip(SKIP);
-    assert.equal((await api('PUT', '/v1/incentives/rules', { token: tokens.admin, body: custom })).status, 403);
+    assert.equal((await api('PUT', '/v1/incentives/rules', { token: tokens.manager, body: custom })).status, 403);
     assert.equal((await api('PUT', '/v1/incentives/rules', { token: tokens.riya, body: custom })).status, 403);
     const r = await api('GET', '/v1/incentives/rules', { token: tokens.admin });
     assert.equal(r.status, 200);
     assert.equal(r.json.rules.is_default, true);
+    assert.equal((await api('GET', '/v1/incentives?month=2026-01', { token: tokens.manager })).json.can_edit_rules, false);
+  });
+
+  it('an ADMIN can change every number too (23-Dec-2026, owner request)', async (t) => {
+    if (!ready) return t.skip(SKIP);
+    const body = {
+      slabs: DEFAULT_RULES.slabs,
+      big_bill_tiers: [{ amount: 1500000, bills: 2 }, { amount: 2500000, bills: 3 }, { amount: 6000000, bills: 4 }],
+      split_window_days: 2,
+      month_rule_from: '2026-11',
+      call_rule: { enabled: true, max_days: 45 },
+      min_bill_amount: 500,
+    };
+    const saved = await api('PUT', '/v1/incentives/rules', { token: tokens.admin, body });
+    assert.equal(saved.status, 200);
+    assert.equal(saved.json.rules.is_default, false);
+    assert.deepEqual(saved.json.rules.big_bill_tiers[2], { amount: 6000000, bills: 4 });
+    assert.deepEqual([saved.json.rules.month_rule_from, saved.json.rules.call_rule, saved.json.rules.min_bill_amount],
+      ['2026-11', { enabled: true, max_days: 45 }, 500]);
+    const stored = async () => (await adminPool.query(
+      `SELECT settings->'incentive_rules'->>'month_rule_from' AS m FROM anvatrix.tenants WHERE id = $1`, [ids.tenantA])).rows[0].m;
+    await settled(stored, '2026-11');
+    // An app from before 23-Dec-2026 sends only the three old fields: the showroom-bill settings
+    // it does not know about stay exactly as saved (not back to their defaults).
+    const old = await api('PUT', '/v1/incentives/rules', {
+      token: tokens.owner,
+      body: { slabs: DEFAULT_RULES.slabs, big_bill_tiers: [{ amount: 1500000, bills: 2 }], split_window_days: 2 },
+    });
+    assert.equal(old.status, 200);
+    assert.deepEqual(
+      [old.json.rules.big_bill_tiers.length, old.json.rules.month_rule_from, old.json.rules.call_rule, old.json.rules.min_bill_amount],
+      [1, '2026-11', { enabled: true, max_days: 45 }, 500]);
+    // …and an explicit null still switches the link's start month off.
+    const off = await api('PUT', '/v1/incentives/rules', { token: tokens.admin, body: { ...body, month_rule_from: null } });
+    assert.deepEqual([off.status, off.json.rules.month_rule_from], [200, null]);
+    await settled(stored, null);
+    // Put it back so the tests below start from nothing saved.
+    await adminPool.query(`UPDATE anvatrix.tenants SET settings = settings - 'incentive_rules' WHERE id = $1`, [ids.tenantA]);
   });
 
   it('a rule set that makes no sense is refused with the reason', async (t) => {

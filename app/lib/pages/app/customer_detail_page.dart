@@ -22,6 +22,7 @@ import '../../state/loading_controller.dart';
 import 'calls_tab.dart';
 import '../../widgets/anv_record_card.dart';
 import '../../widgets/app_button.dart';
+import '../../widgets/app_confirm.dart';
 import '../../widgets/app_searchable_select.dart';
 import '../../widgets/app_side_sheet.dart';
 import '../../widgets/app_text_field.dart';
@@ -151,11 +152,55 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
       showrooms: info.showrooms,
       alreadyRecorded: info.items.length,
       previous: info.items.isEmpty ? null : info.items.last,
+      purchaseClosedFrom: info.purchaseClosedFrom,
     );
     if (saved && mounted) {
       _changed = true;
       widget.onChanged?.call(); // refresh the opener now, not on close
       _loadConversions();
+    }
+  }
+
+  /// Owner / admin: take a typed-in entry off (it stays as history, and no longer counts).
+  Future<void> _cancelConversion(LeadConversion v) async {
+    final answer = await showAppConfirm(
+      context,
+      title: 'Cancel this entry?',
+      message:
+          '${conversionTypeLabel(v.type)} of ₹${inr(v.totalAmount)} will no longer count for '
+          'the deal value or the incentive. It cannot be put back — it would have to be entered again.',
+      confirmLabel: 'Cancel entry',
+      cancelLabel: 'Keep it',
+      danger: true,
+      requireNote: true,
+      noteLabel: 'Reason',
+      noteHint: 'e.g. Entered twice',
+      icon: Icons.delete_outline,
+    );
+    if (!answer.confirmed || !mounted) return;
+    try {
+      await context.read<CustomerApi>().cancelConversion(
+        widget.id,
+        v.id,
+        reason: (answer.note ?? '').trim(),
+      );
+      if (!mounted) return;
+      AppSnack.success(context, 'Entry cancelled.');
+      _changed = true;
+      widget.onChanged?.call();
+      _load();
+    } on DioException catch (e) {
+      if (!mounted) return;
+      final data = e.response?.data;
+      final code = data is Map ? '${data['error'] ?? ''}' : '';
+      AppSnack.error(
+        context,
+        code == 'remove_on_erp_bills'
+            ? 'This bill came from the showroom billing. Take it off on the Showroom bills screen.'
+            : 'Could not cancel the entry.',
+      );
+    } catch (_) {
+      if (mounted) AppSnack.error(context, 'Could not cancel the entry.');
     }
   }
 
@@ -716,7 +761,9 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: Text(
-            'No conversion details yet. Record what this customer bought.',
+            info.purchaseClosedFrom != null
+                ? 'No bill yet. A purchase appears here by itself, from the showroom billing.'
+                : 'No conversion details yet. Record what this customer bought.',
             key: const ValueKey('lead-conversions-empty'),
             style: TextStyle(color: context.colors.textSecondary),
           ),
@@ -728,7 +775,9 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
       if (info.canRecord)
         AppButton(
           key: const ValueKey('lead-record-conversion'),
-          label: info.items.isEmpty
+          label: info.purchaseClosedFrom != null
+              ? 'Add a Kitty enrolment'
+              : info.items.isEmpty
               ? 'Add conversion details'
               : 'Record another purchase',
           icon: Icons.receipt_long_outlined,
@@ -787,7 +836,26 @@ class _CustomerDetailPageState extends State<CustomerDetailPage> {
             ),
           _infoRow(Icons.event_outlined, 'Bill date', _fmtDate(v.billDate)),
         ],
-        if (by.isNotEmpty) _infoRow(Icons.edit_note_outlined, 'Recorded', by),
+        if (v.fromErp)
+          _infoRow(
+            Icons.sync_alt_rounded,
+            'Source',
+            'Showroom billing${v.createdAt == null ? '' : ' · ${formatDateTime(v.createdAt)}'}',
+          )
+        else if (by.isNotEmpty)
+          _infoRow(Icons.edit_note_outlined, 'Recorded', by),
+        if (!v.fromErp && (_conversions?.canCancel ?? false))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AppButton(
+              key: ValueKey('lead-conversion-cancel-${v.id}'),
+              label: 'Cancel this entry',
+              icon: Icons.delete_outline,
+              variant: AppButtonVariant.tertiary,
+              keepLabelOnMobile: true,
+              onPressed: () => _cancelConversion(v),
+            ),
+          ),
         if (v.billUrl != null && v.billUrl!.isNotEmpty)
           Align(
             alignment: Alignment.centerLeft,

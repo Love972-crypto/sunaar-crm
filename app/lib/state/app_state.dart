@@ -72,6 +72,29 @@ class AppState extends ChangeNotifier {
     if (before != ownerHrHidden) notifyListeners();
   }
 
+  // CRM-Lite calling (23-Dec-2026): the calling duties the signed-in person holds, read once
+  // per sign-in by the app shell. Presentation-only — it decides whether "Calling" shows in the
+  // menu of somebody who is not an owner/admin; the server decides what they can read.
+  List<String> _callingDuties = const [];
+  String? _callingDutiesUserId;
+
+  /// True once [setCallingDuties] has run for the signed-in person.
+  bool get callingDutiesKnown =>
+      _currentUser != null && _callingDutiesUserId == _currentUser!.id;
+
+  /// The signed-in person does thank-you / birthday / kitty calling.
+  bool get hasCallingDuty => callingDutiesKnown && _callingDuties.isNotEmpty;
+
+  void setCallingDuties(List<String> duties) {
+    final user = _currentUser;
+    if (user == null) return;
+    final before = hasCallingDuty;
+    final wasKnown = callingDutiesKnown;
+    _callingDuties = List.unmodifiable(duties);
+    _callingDutiesUserId = user.id;
+    if (before != hasCallingDuty || !wasKnown) notifyListeners();
+  }
+
   /// Invoked at the END of [clear] (logout OR a failed-refresh dead session) so
   /// session-scoped services can re-arm. FcmService wires this in `main.dart` to
   /// re-enable push registration for the next login. Optional; null = no-op.
@@ -196,6 +219,8 @@ class AppState extends ChangeNotifier {
   /// production paths use [clearSafely] so movement ownership is fenced first.
   void clear() {
     _currentUser = null;
+    _callingDuties = const [];
+    _callingDutiesUserId = null;
     _currentTenantId = null;
     _accessToken = null;
     _refreshToken = null;

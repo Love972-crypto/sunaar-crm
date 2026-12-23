@@ -38,7 +38,7 @@ const MGR = new Set(['super_admin', 'admin', 'manager']);
 
 const CRM_SURFACE_ROOTS = [
   '/app/dashboard', '/app/pipeline', '/app/tasks', '/app/leads', '/app/calls',
-  '/app/reports/source-performance', '/app/incentives', '/app/crm-performance', '/app/reports/funnel', '/app/reports/crm',
+  '/app/reports/source-performance', '/app/incentives', '/app/crm-performance', '/app/erp-bills', '/app/reports/funnel', '/app/reports/crm',
   '/app/reports/embed', '/app/reports/agent-productivity', '/app/reports/sla-breach',
   '/app/reports/schedules', '/app/reports/custom', '/app/crm-settings',
   '/app/import', '/app/imports', '/app/settings/custom-fields',

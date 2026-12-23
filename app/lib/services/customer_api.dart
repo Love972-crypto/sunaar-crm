@@ -717,6 +717,20 @@ class CustomerApi {
     );
   }
 
+  /// `POST /v1/customers/:id/conversions/:conversionId/cancel` — owner/admin takes a typed-in
+  /// entry off (kept as history, no longer counted). A bill that came from the showroom billing
+  /// is taken off on the Showroom bills screen instead.
+  Future<void> cancelConversion(
+    String customerId,
+    String conversionId, {
+    required String reason,
+  }) async {
+    await _client.dio.post(
+      '/v1/customers/$customerId/conversions/$conversionId/cancel',
+      data: {'reason': reason},
+    );
+  }
+
   /// `POST /v1/customers/:id/tasks` — add a follow-up task to a customer.
   Future<void> addTask(
     String customerId, {

@@ -39,6 +39,7 @@ Future<bool> showLeadConversionSheet(
   required List<ConversionShowroom> showrooms,
   int alreadyRecorded = 0,
   LeadConversion? previous,
+  DateTime? purchaseClosedFrom,
 }) async {
   final done = await showAppSideSheet<bool>(
     context,
@@ -48,6 +49,7 @@ Future<bool> showLeadConversionSheet(
       showrooms: showrooms,
       alreadyRecorded: alreadyRecorded,
       previous: previous,
+      purchaseClosedFrom: purchaseClosedFrom,
     ),
   );
   return done == true;
@@ -70,6 +72,9 @@ Future<bool> offerLeadConversion(
     return false;
   }
   if (!context.mounted || !info.canRecord) return false;
+  // Purchases now arrive from the showroom billing by themselves: there is nothing to ask the
+  // person for at the moment of Won (a kitty can still be added from the lead's page).
+  if (info.purchaseClosedFrom != null) return false;
   return showLeadConversionSheet(
     context,
     customerId: customerId,
@@ -93,6 +98,7 @@ List<String> conversionFormMissing({
   required List<({String number, String amount})> invoices,
   required DateTime? billDate,
   required String billUrl,
+  DateTime? purchaseClosedFrom,
 }) {
   final missing = <String>[];
   if (storeCustomerId.trim().isEmpty) missing.add('Customer ID');
@@ -122,7 +128,13 @@ List<String> conversionFormMissing({
     if (numbers.toSet().length != numbers.length) {
       missing.add('Different invoice numbers');
     }
-    if (billDate == null) missing.add('Bill date');
+    if (billDate == null) {
+      missing.add('Bill date');
+    } else if (purchaseClosedFrom != null &&
+        !billDate.isBefore(purchaseClosedFrom)) {
+      // From that day the bill arrives from the showroom billing by itself.
+      missing.add('A bill date before ${formatDate(purchaseClosedFrom)}');
+    }
   }
   final url = billUrl.trim();
   if (url.isNotEmpty) {
@@ -163,7 +175,12 @@ class _LeadConversionSheet extends StatefulWidget {
     required this.showrooms,
     required this.alreadyRecorded,
     this.previous,
+    this.purchaseClosedFrom,
   });
+
+  /// Staff, once the showroom billing link is on: purchases dated from this day come from the
+  /// billing by themselves, so the form starts on Kitty and refuses such a bill date.
+  final DateTime? purchaseClosedFrom;
 
   final String customerId;
   final String customerName;
@@ -216,6 +233,7 @@ class _LeadConversionSheetState extends State<_LeadConversionSheet> {
     }
     // One showroom → nothing to choose.
     if (widget.showrooms.length == 1) _showroomId = widget.showrooms.first.id;
+    if (widget.purchaseClosedFrom != null) _type = 'kitty';
   }
 
   @override
@@ -253,6 +271,7 @@ class _LeadConversionSheetState extends State<_LeadConversionSheet> {
     ],
     billDate: _billDate,
     billUrl: _billUrl.text,
+    purchaseClosedFrom: widget.purchaseClosedFrom,
   );
 
   static double _sum(Iterable<TextEditingController> amounts) {
@@ -343,6 +362,8 @@ class _LeadConversionSheetState extends State<_LeadConversionSheet> {
       'invalid_showroom' =>
         'That showroom is no longer available. Choose another one.',
       'bill_date_in_future' => 'The bill date cannot be after today.',
+      'purchase_comes_from_erp' =>
+        'Purchase bills now come from the showroom billing by themselves. Only a Kitty can be added here.',
       'conversions_unavailable' =>
         'Conversion details are not switched on for this workspace yet.',
       'not_found' => 'You no longer have access to this lead.',
@@ -586,6 +607,16 @@ class _LeadConversionSheetState extends State<_LeadConversionSheet> {
                 ],
                 onChanged: (v) => setState(() => _type = v ?? _type),
               ),
+              if (widget.purchaseClosedFrom != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  'Purchase bills dated ${formatDate(widget.purchaseClosedFrom)} or later come '
+                  'from the showroom billing by themselves — you do not type them in. '
+                  'Add a Kitty enrolment here.',
+                  key: const ValueKey('conversion-purchase-closed'),
+                  style: TextStyle(color: colors.textSecondary, fontSize: 12.5),
+                ),
+              ],
               const SizedBox(height: AppSpacing.md),
               AppTextField(
                 key: const ValueKey('conversion-customer-id'),

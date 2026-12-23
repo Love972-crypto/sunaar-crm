@@ -221,6 +221,12 @@ const beforeRls = [
   // non-existent table aborts the RLS step). Additive (a new table only); FK only
   // tenants/customers/branches (base schema).
   'migrate-lead-conversions.sql',
+  // 23-Dec-2026 — ERP link: the mirror of the showroom ERP (erp_customers / erp_bills /
+  // erp_kitty_accounts / erp_sync_state), CRM-Lite calling (calling_duties / calling_tasks) and
+  // the source / void columns on lead_conversions. Six NEW tenant-scoped tables appended to the
+  // rls.sql FOREACH → MUST precede the RLS step. After migrate-lead-conversions.sql because it
+  // ALTERs that table. Additive; FK only tenants/customers/users (base schema).
+  'migrate-erp-link.sql',
 ];
 
 const afterRls = [

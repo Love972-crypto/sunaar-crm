@@ -60,6 +60,8 @@ import 'services/audit_log_api.dart';
 import 'services/parental_consent_api.dart';
 import 'services/incentive_api.dart';
 import 'services/crm_performance_api.dart';
+import 'services/erp_api.dart';
+import 'services/calling_api.dart';
 import 'services/source_performance_api.dart';
 import 'services/funnel_api.dart';
 import 'services/agent_productivity_api.dart';
@@ -432,6 +434,12 @@ class _AnvatrixAppState extends State<AnvatrixApp> {
         Provider<CrmPerformanceApi>(
           create: (ctx) => CrmPerformanceApi(ctx.read<ApiClient>()),
         ), // 21-Dec-2026 — leaderboard, daily report, per-CRM dashboard
+        Provider<ErpApi>(
+          create: (ctx) => ErpApi(ctx.read<ApiClient>()),
+        ), // 23-Dec-2026 — showroom bills (the billing link)
+        Provider<CallingApi>(
+          create: (ctx) => CallingApi(ctx.read<ApiClient>()),
+        ), // 23-Dec-2026 — CRM-Lite calling
         Provider<FunnelApi>(
           create: (ctx) => FunnelApi(ctx.read<ApiClient>()),
         ), // Day 171 — funnel report

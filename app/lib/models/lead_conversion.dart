@@ -116,9 +116,14 @@ class LeadConversion {
     this.agentName,
     this.recordedByName,
     this.createdAt,
+    this.source = 'manual',
   });
 
   final String id;
+
+  /// `erp` — put on by the showroom billing link; `manual` — typed in.
+  final String source;
+  bool get fromErp => source == 'erp';
   final String type; // kitty | purchase | both
   final String storeCustomerId;
   final String customerMobile;
@@ -169,6 +174,7 @@ class LeadConversion {
     agentName: j['agent_name'] as String?,
     recordedByName: j['recorded_by_name'] as String?,
     createdAt: DateTime.tryParse('${j['created_at'] ?? ''}')?.toLocal(),
+    source: (j['source'] as String?) ?? 'manual',
   );
 }
 
@@ -179,6 +185,9 @@ class LeadConversions {
     this.showrooms = const [],
     this.available = true,
     this.canRecord = false,
+    this.purchasesFromErp = false,
+    this.purchaseClosedFrom,
+    this.canCancel = false,
   });
 
   final List<LeadConversion> items;
@@ -189,6 +198,16 @@ class LeadConversions {
 
   /// True only for a Won lead.
   final bool canRecord;
+
+  /// The showroom billing link is on for this workspace (23-Dec-2026).
+  final bool purchasesFromErp;
+
+  /// For staff, once the link is on: a purchase with a bill date on or after this day cannot be
+  /// typed in — it arrives from the billing by itself. Null for owner/admin and when the link is off.
+  final DateTime? purchaseClosedFrom;
+
+  /// Owner / admin: may cancel a typed-in entry (with a reason).
+  final bool canCancel;
 
   factory LeadConversions.fromJson(Map<String, dynamic> j) => LeadConversions(
     items: [
@@ -201,6 +220,9 @@ class LeadConversions {
     ],
     available: j['available'] != false,
     canRecord: j['can_record'] == true,
+    purchasesFromErp: j['purchases_from_erp'] == true,
+    purchaseClosedFrom: _day(j['purchase_closed_from']),
+    canCancel: j['can_cancel'] == true,
   );
 }
 

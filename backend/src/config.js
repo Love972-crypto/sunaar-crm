@@ -372,6 +372,24 @@ const config = {
     sweeperEnabled: bool(env.FOLLOWUP_DIGEST_SWEEPER_ENABLED, true),
   },
 
+  // ERP link (23-Dec-2026) — services/erpSource.js + jobs/erpSyncSweeper.js. The showroom ERP's own
+  // PostgreSQL is READ (never written) and mirrored into this company's erp_* tables. Nothing runs
+  // until BOTH a connection string and the company (tenant) id are set, so every other install and
+  // every test stays untouched. Use a read-only login; the source also opens every connection
+  // with default_transaction_read_only=on as a second lock.
+  erp: {
+    databaseUrl: String(env.ERP_DATABASE_URL || '').trim(),
+    tenantId: String(env.ERP_TENANT_ID || '').trim(),
+    ssl: bool(env.ERP_DATABASE_SSL, false),
+    sweeperEnabled: bool(env.ERP_SYNC_ENABLED, true),
+    sweepIntervalMs: intEnv(env.ERP_SYNC_INTERVAL_MS, 600000, 10000), // 10 min, like the ERP's own pull
+    // Each pull re-reads this many days of bills, so a return made a few days later is seen.
+    recentDays: intEnv(env.ERP_SYNC_RECENT_DAYS, 7, 1, 62),
+    // Customers, kitty accounts and the day's calling list: once a day, from this local time
+    // (minutes after midnight; 390 = 06:30).
+    mastersAtMinutes: intEnv(env.ERP_MASTERS_AT_MINUTES, 390, 0, 1439),
+  },
+
   // Day 177 — scheduled report-email sweeper. In-process setInterval (mirrors reminderSweeper). Each
   // tick claims due active report_schedules, emails the report as a CSV attachment, advances next_run_at.
   reportSchedules: {
