@@ -258,6 +258,66 @@ void main() {
     expect(box.constraints.minHeight, AnvComponentGeometry.fieldHeight);
   });
 
+  // Found 22-Dec-2026 on Add department at a 1024x768 window: with the field
+  // low on the screen the panel flips upward, and it was laid out a whole
+  // screen above the field, so nobody could pick a branch.
+  testWidgets('a panel that flips UP stays on screen, just above the field', (
+    tester,
+  ) async {
+    const Size screen = Size(1024, 768);
+    for (final double top in <double>[100, 430, 520, 640]) {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = screen;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          home: AnvTheme(
+            child: Scaffold(
+              body: Padding(
+                padding: EdgeInsets.only(top: top, left: 24, right: 24),
+                child: AnvSearchableSelect<String?>(
+                  value: null,
+                  label: 'Manager',
+                  items: <AnvSearchableItem<String?>>[
+                    for (int i = 0; i < 40; i++)
+                      AnvSearchableItem<String?>('u$i', 'Person $i'),
+                  ],
+                  onChanged: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Rect trigger = tester.getRect(find.byType(InkWell).first);
+      await openIt(tester);
+
+      final Rect first = tester.getRect(find.text('Person 0'));
+      final Rect search = tester.getRect(find.byType(TextField).last);
+      for (final Rect r in <Rect>[first, search]) {
+        expect(
+          r.top >= 0 && r.bottom <= screen.height,
+          isTrue,
+          reason: 'field at y=$top: $r is off the ${screen.height} screen',
+        );
+      }
+      if (top > 400) {
+        // Flipped: the whole panel is above the field, not over it.
+        expect(search.bottom <= trigger.top, isTrue, reason: 'at y=$top');
+        expect(first.bottom <= trigger.top, isTrue, reason: 'at y=$top');
+      } else {
+        expect(first.top >= trigger.bottom, isTrue, reason: 'at y=$top');
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('escape closes the panel without choosing', (tester) async {
     final List<Object?> got = <Object?>[];
     await pump(tester, width: 1280, onChanged: got.add);

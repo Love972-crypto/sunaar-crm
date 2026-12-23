@@ -333,13 +333,15 @@ class _AnchoredPanel<T> extends StatelessWidget {
     final RenderBox? box = anchorContext.findRenderObject() as RenderBox?;
     final double width = box?.size.width ?? 280;
     final Size screen = MediaQuery.sizeOf(context);
-    final double anchorBottom =
-        (box?.localToGlobal(Offset.zero).dy ?? 0) + (box?.size.height ?? 0);
+    final double anchorTop = box?.localToGlobal(Offset.zero).dy ?? 0;
+    final double anchorBottom = anchorTop + (box?.size.height ?? 0);
     // Flip up when there is more room above. 320 is the panel's own comfortable
     // height, not a contract value — the contract fixes the ROW, not the count.
     final double below = screen.height - anchorBottom;
     final bool flip = below < 320 && anchorBottom > below;
-    final double maxHeight = math.max(160, (flip ? anchorBottom : below) - 24);
+    // A flipped panel grows UP from the trigger, so the room it has is what is
+    // above the field, not everything down to the field's bottom edge.
+    final double maxHeight = math.max(160, (flip ? anchorTop : below) - 24);
 
     return Stack(
       children: <Widget>[
@@ -355,8 +357,12 @@ class _AnchoredPanel<T> extends StatelessWidget {
           targetAnchor: flip ? Alignment.topLeft : Alignment.bottomLeft,
           followerAnchor: flip ? Alignment.bottomLeft : Alignment.topLeft,
           offset: Offset(0, flip ? -AnvSpace.s50 : AnvSpace.s50),
+          // The follower is as large as the overlay, so the panel must sit in
+          // the corner that is pinned to the trigger. Pinned bottom-left with
+          // the panel left at the top, a flipped list was laid out a whole
+          // screen above the field and never seen.
           child: Align(
-            alignment: Alignment.topLeft,
+            alignment: flip ? Alignment.bottomLeft : Alignment.topLeft,
             child: SizedBox(
               width: width,
               child: ConstrainedBox(
